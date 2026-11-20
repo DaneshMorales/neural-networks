@@ -1,4 +1,6 @@
 import torch
+from algebra import *
+
 
 def vonNeumannEntropy(rho : torch.Tensor) -> torch.Tensor:
     """
@@ -6,11 +8,15 @@ def vonNeumannEntropy(rho : torch.Tensor) -> torch.Tensor:
 
         Arguement:
             rho     : torch.Tensor of shape [dA, dA]
-                        Assumes Hermiotian and PSD
+                      Assumes Hermiotian and PSD
         
         Returns:    torch.Tensor
                         The von Neumann entropy base 2.
     """
+    rho = (rho + rho.conj().T) / 2                          # [dA, dA]
+    eigenvalues = torch.linalg.eigvalsh(rho).clamp(min=0)   # [dA]
+
+    return -(eigenvalues * torch.log2(eigenvalues.clamp(min=1e-14))).sum()
 
 
 def coherentInformation(rho_RB : torch.Tensor) -> torch.Tensor:
@@ -25,4 +31,7 @@ def coherentInformation(rho_RB : torch.Tensor) -> torch.Tensor:
         Returns    : torch.Tensor
                         CI computed by S(B) - S(RB)
     """
-    ...
+    rho_B = partialTrace(rho_RB)            # [dB, dB]
+    rho_RB2 = mergeTensor(rho_RB)     # [dR * dB, dR * dB]
+
+    return vonNeumannEntropy(rho_B) - vonNeumannEntropy(rho_RB2)
