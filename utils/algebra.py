@@ -1,5 +1,5 @@
 import torch
-
+import itertools
 
 
 def applyChannel_toPure(rho_RA : torch.Tensor,
@@ -50,3 +50,49 @@ def mergeTensor(rho_RA : torch.Tensor) -> torch.Tensor:
         Returns    : torch.Tensor of shape [dR * dA, dR * dA]
     """
     ...
+
+
+
+def inputLabels(m   : int,
+                n   : int, 
+                dR  : int = 2,
+                dA  : int = 2) -> torch.Tensor:
+    """
+        computes the full list of qudit bitstrings.
+        computes every qudit string for standard basis for R^otimes m A^otimes n.
+        The outputs are stored as 3d tensor of shape [dR**m, dA**n, n+m]
+         so that functiion f(dit-string) -> coefficients can easily be applied to
+         last axis to yield the channel input state psi of shape [dR**m, dA**n]
+        
+        Arguements:
+            m   : int
+                 Reference qudit count.
+            n   : int
+                 Input qudit count.
+            dR  : int   = 2
+                 Reference qudit size. Qubit by default.
+            dA  : int   = 2
+                 Input qudit size. Qubit by default.
+        
+        Returns : torch.Tensor [dR ** m, dA ** n, n + m]
+                 The qudit string corresponding to each R^otimes n A^otimes n basis.
+                 The index [i, j, :] holds qudit-string for \i>_R\j>_A standard basis.
+    """
+def inputLabels(m   : int,
+                n   : int, 
+                dR  : int = 2,
+                dA  : int = 2) -> torch.Tensor:
+    """
+        computes the full list of qudit bitstrings.
+
+        TODO clean up wording.
+            [dR ** m, dA ** n] matrix of int string tuple of length (n + m)
+    """
+    dA_labels = itertools.product(list(range(dA)), repeat = n)
+    dR_labels = itertools.product(list(range(dR)), repeat = m)
+    dRdA_labels = (itertools.product(dR_labels, [list(dA_labels)]))
+    # currently, is list of (R_labels, every A_label list)
+    # The next line adds each R_label to A_labels to form 3d list ready for torch tensor
+    dRdA_labels = [[ list(prex + sec) for sec in sec_list] for (prex, sec_list) in dRdA_labels]
+
+    return torch.tensor(dRdA_labels, dtype = torch.int16)
