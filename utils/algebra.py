@@ -56,43 +56,68 @@ def mergeTensor(rho_RA : torch.Tensor) -> torch.Tensor:
 def inputLabels(m   : int,
                 n   : int, 
                 dR  : int = 2,
-                dA  : int = 2) -> torch.Tensor:
+                dA  : int = 2,
+                encoding : str = "d-ary") -> torch.Tensor:
     """
-        computes the full list of qudit bitstrings.
-        computes every qudit string for standard basis for R^otimes m A^otimes n.
-        The outputs are stored as 3d tensor of shape [dR**m, dA**n, n+m]
-         so that functiion f(dit-string) -> coefficients can easily be applied to
-         last axis to yield the channel input state psi of shape [dR**m, dA**n]
-        
+        computes the full input label encoding for each standard basis of the
+         bipartide R^m A^n space. At [i, j, :] holds the floating point encoding
+         of \i>_R\j>_A standard basis.
+        Three options are available:
+            "d-ary"     = yields n+m length encoding of uniformly spaced fractions/
+            "bitstring" = each qudit d gets mapped to binary bit string.
+                          encoding length of m log dR + n log dA
+            "one-hot"   = one-hot encoding for each qudit d
+                          encoding length of m * dR + n * dA
+
         Arguements:
-            m   : int
+            m           : int
                  Reference qudit count.
-            n   : int
+            n           : int
                  Input qudit count.
-            dR  : int   = 2
+            dR          : int   = 2
                  Reference qudit size. Qubit by default.
-            dA  : int   = 2
+            dA          : int   = 2
                  Input qudit size. Qubit by default.
+            encoding    : str "d-ary" | "bitstring" | "one-hot" 
+                 encoding type.
         
         Returns : torch.Tensor [dR ** m, dA ** n, n + m]
                  The qudit string corresponding to each R^otimes n A^otimes n basis.
                  The index [i, j, :] holds qudit-string for \i>_R\j>_A standard basis.
     """
-def inputLabels(m   : int,
-                n   : int, 
-                dR  : int = 2,
-                dA  : int = 2) -> torch.Tensor:
-    """
-        computes the full list of qudit bitstrings.
+    if encoding == "d-ary":
+        A_options = torch.linspace(0, 1, dA).tolist()
+        R_options = torch.linspace(0, 1, dR).tolist()
 
-        TODO clean up wording.
-            [dR ** m, dA ** n] matrix of int string tuple of length (n + m)
-    """
-    dA_labels = itertools.product(list(range(dA)), repeat = n)
-    dR_labels = itertools.product(list(range(dR)), repeat = m)
+    elif encoding == "bitstring":
+        A_bitlength = int(torch.tensor(dA).log2().ceil())
+        R_bitlength = int(torch.tensor(dR).log2().ceil())
+        A_options = [f'{i:0{A_bitlength}b}' for i in range(dA)]
+        R_options = [f'{i:0{R_bitlength}b}' for i in range(dR)]
+
+    elif encoding == "one-hot":
+        # Generate One-Hot encoding by using identity matrix
+        A_options = torch.eye(dA, dA, dtype=torch.int).tolist()
+        A_options = [[str(b) for b in a] for a in A_options]
+        A_options = ["".join(a) for a in A_options]
+        R_options = torch.eye(dR, dR, dtype=torch.int).tolist()
+        R_options = [[str(b) for b in a] for a in R_options]
+        R_options = ["".join(a) for a in R_options]
+
+    dA_labels = itertools.product(A_options, repeat = n)
+    dR_labels = itertools.product(R_options, repeat = m)
     dRdA_labels = (itertools.product(dR_labels, [list(dA_labels)]))
     # currently, is list of (R_labels, every A_label list)
     # The next line adds each R_label to A_labels to form 3d list ready for torch tensor
     dRdA_labels = [[ list(prex + sec) for sec in sec_list] for (prex, sec_list) in dRdA_labels]
 
-    return torch.tensor(dRdA_labels, dtype = torch.int16)
+    # Above works even for using strings for bitstring and one-hot encodings
+    # Need just to merge back to int list
+    if encoding == "bitstring" or encoding == "one-hot":
+        # For the other options, currenrly holds list of bit-string
+        # need to merge them all to single list of 0 or 1
+        dRdA_labels = [ [ list("".join(col)) for col in row] for row in dRdA_labels]
+        dRdA_labels = [[[int(a) for a in b] for b in c] for c in dRdA_labels]
+
+    return torch.tensor(dRdA_labels, dtype = torch.float64)
+
