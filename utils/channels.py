@@ -15,10 +15,14 @@ def getPauliKraus(kraus_dist: torch.Tensor):
   return pauli_operators * kraus_dist.sqrt()[:, None, None]
 
 def getDepolKraus(p):
+  p = torch.as_tensor(p, dtype=torch.float64)
+  return getPauliKraus(torch.stack((1 - 3*p, p, p, p)))
   return getPauliKraus(torch.tensor([(1 - 3*p), p, p, p], dtype=torch.float64))
 
 def getTwoPKraus(p):
-  return getPauliKraus(torch.tensor([(1 - 2*p), p, 0, p], dtype=torch.float64))
+  p = torch.as_tensor(p, dtype=torch.float64)
+  return getPauliKraus(torch.stack(((1 - 2*p), p, 0, p)))
 
 def getIndepKraus(p):
-  return getPauliKraus(torch.tensor([(1-p)**2, p*(1-p), p**2, p*(1-p)], dtype=torch.float64))
+  p = torch.as_tensor(p, dtype=torch.float64)
+  return getPauliKraus(torch.stack(((1-p)**2, p*(1-p), p**2, p*(1-p))))
