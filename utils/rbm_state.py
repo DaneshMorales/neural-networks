@@ -5,7 +5,7 @@ import qucumber.utils.unitaries as unitaries
 from qucumber.nn_states import ComplexWaveFunction
 import qucumber
 
-def getState(nn_state : qucumber.ComplexWaveFunction, labels : torch.Tensor) -> torch.Tensor:
+def getState(nn_state : ComplexWaveFunction, labels : torch.Tensor) -> torch.Tensor:
     """
         returns bipartide pure R^m A^n state as [dR ** m, dA ** n] complex tensor.
 
