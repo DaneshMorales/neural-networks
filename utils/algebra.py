@@ -37,7 +37,8 @@ def applyChannel_toPure(psi_RA : torch.Tensor,
                         The qudit count on the A system, where channel is applied.
 
         Returns    : torch.Tensor [dR ** m, dR ** m, dB ** n, dB ** n]
-                        The channel output of (id_R otimes N^{\otimes n})(psi_RA)
+                        The channel output of (id_R otimes N^{otimes n})(rho_RA),
+                        where rho_RA = |psi_RA><psi_RA|.
     """
 
     joint_kraus = tensorPower(K, n)     # [r ** n, dB ** n, dA ** n]
