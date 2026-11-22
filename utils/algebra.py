@@ -5,7 +5,7 @@ def tensorPower(A: torch.Tensor,
                 n: int) -> torch.Tensor:
     """Compute the n-fold tensor (Kronecker) power of A,
        i.e. torch.kron applied to n copies of A.
-import itertools
+    import itertools
 
     Args:
         A:      Tensor of any shape [dim_0, dim_1, ...]. For a stack of matrices
@@ -82,7 +82,6 @@ def mergeTensor(rho_RA : torch.Tensor) -> torch.Tensor:
     rho_RA = rho_RA.reshape(dR*dA, dR*dA)      # [dR * dA, dR * dA]
 
     return rho_RA
-    ...
 
 
 
