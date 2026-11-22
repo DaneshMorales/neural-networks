@@ -1,4 +1,5 @@
 import torch
+import itertools
 
 def tensorPower(A: torch.Tensor,
                 n: int) -> torch.Tensor:
