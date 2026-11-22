@@ -9,7 +9,7 @@ def getState(nn_state : ComplexWaveFunction, labels : torch.Tensor) -> torch.Ten
     """
         returns bipartide pure R^m A^n state as [dR ** m, dA ** n] complex tensor.
 
-        Arguements:
+        Arguments:
             nn_state    : qucumber.ComplexWaveFunction
                 RBM model with nv = encoding_size visible layers
             labels      : torch.Tensor  [dR ** m, dA ** n, nv]
