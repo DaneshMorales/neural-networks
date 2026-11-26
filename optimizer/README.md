@@ -263,6 +263,7 @@ PSOPlotConfig = {
     ci_bins = 60 : int,                 # Number of CI bins; >= 2.
     ci_limits = None : (float, float) | None, # Fixed CI display range, or all observed values.
     weight_bands = True : bool,         # Mean-weight colors and variance thickness.
+    best_weight_background = False : bool, # Row background = best-so-far weight at each epoch.
     parameter_tensor = None : str | None, # Exact tensor name from optimizer.parameterInfo.
     parameter_range = None : (int, int) | None, # Global flat [start, stop) range.
     parameters_per_page = 24 : int | None, # Maximum visible scalars; >= 1. None shows all selected.
@@ -276,7 +277,9 @@ PSOPlotConfig = {
 ```python
 from optimizer import PSOPlotter
 
-pso_plotter = PSOPlotter(update_every=10, parameters_per_page=None)
+pso_plotter = PSOPlotter(
+    update_every=10, parameters_per_page=None, best_weight_background=True,
+)
 optimizer = generateOptimizer(model, psoConfig, objective=computeCI,
                               graphingPolicy=pso_plotter)
 history = optimizer.train(100)
@@ -297,6 +300,14 @@ pso_plotter.selectParameters(parameter_range=(0, 12)) # Global coordinates, stop
   its mean weight; vertical thickness is linear in its variance across particles
   (denominator N). A thin baseline keeps zero-variance weights visible. Labels give
   global index, tensor name, and local flat index. The legend gives variance values.
+- `best_weight_background=True` colors the row behind each band with that
+  parameter's weight in the best-so-far model at each epoch. The band still shows
+  the swarm mean/variance. Both colors use the same scale; automatic limits include
+  both sets of weights. Outlines keep bands visible when the colors agree. False
+  keeps the plain background. This flag has no effect when weight_bands=False.
+  Data comes from recorded best_position, including historical incumbents and
+  objective refreshes; the final best model is not painted over earlier epochs.
+  A new plotter can attach to existing optimizer history without retraining.
 - Tensor and global-range filters are intersected before paging. Page numbers are
   zero-based. `parameters_per_page=None` disables paging: show every selected
   parameter on page 0, with pageCount=1 after binding. With no tensor/range filter,

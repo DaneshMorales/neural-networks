@@ -16,6 +16,8 @@ class PSOPlotter(GraphingPolicy):
     histogram and the best CI curve overlaid. Optional trajectories retain particle
     identities. Secondary panel: flattened parameter versus epoch; color is mean
     weight, vertical band thickness is variance across particles (denominator N).
+    best_weight_background=True colors each row/epoch by the best-so-far model's
+    weight, behind the mean/variance band, using the same weight color scale.
 
     records: independent CPU copies of plot fields, including initial/refresh events.
     parameterInfo: named tensor shapes and flattened ranges from PSOOptimizer.
@@ -27,7 +29,8 @@ class PSOPlotter(GraphingPolicy):
 
     def __init__(self, *, update_every=10, ci_distribution=True,
                  particle_trajectories=False, ci_bins=60, ci_limits=None,
-                 weight_bands=True, parameter_tensor=None, parameter_range=None,
+                 weight_bands=True, best_weight_background=False,
+                 parameter_tensor=None, parameter_range=None,
                  parameters_per_page=24, parameter_page=0, weight_limits=None,
                  variance_limit=None, display=True):
         """Configure redraws, panels, and the displayed parameter selection.
@@ -37,6 +40,9 @@ class PSOPlotter(GraphingPolicy):
         paging and shows the entire filtered selection; only page 0 is valid.
         Toggles require bool, with at least one panel enabled. Limits are finite
         ordered (low, high) pairs; variance_limit is positive or None (automatic).
+        best_weight_background is bool; it affects only the weight-band panel.
+        False keeps the plain background. True reads recorded best_position,
+        including historical incumbents, rather than the best current particle.
         parameter_tensor is an exact tensor name or None. parameter_range is a
         GLOBAL flat [start, stop) integer range intersected with that tensor.
         Bounds/names/page are checked when binding, before train() takes a step.
@@ -53,7 +59,7 @@ class PSOPlotter(GraphingPolicy):
             self._integer('parameters_per_page', parameters_per_page, 1)
         elif parameter_page != 0:
             raise ValueError('parameter_page must be 0 when parameters_per_page=None.')
-        for value in [ci_distribution, particle_trajectories, weight_bands, display]:
+        for value in [ci_distribution, particle_trajectories, weight_bands, best_weight_background, display]:
             if not isinstance(value, bool):
                 raise TypeError('Panel toggles and display must be bool.')
         if not any([ci_distribution, particle_trajectories, weight_bands]):
@@ -62,6 +68,7 @@ class PSOPlotter(GraphingPolicy):
         self.update_every, self.ci_bins = update_every, ci_bins
         self.ci_distribution, self.particle_trajectories = ci_distribution, particle_trajectories
         self.weight_bands, self.display = weight_bands, display
+        self.best_weight_background = best_weight_background
         self.ci_limits = self._limits('ci_limits', ci_limits)
         self.weight_limits = self._limits('weight_limits', weight_limits)
         if variance_limit is not None:
@@ -179,6 +186,8 @@ class PSOPlotter(GraphingPolicy):
             fields = ['particle_objectives']
             if self.weight_bands:
                 fields.extend(['parameter_mean', 'parameter_variance'])
+                if self.best_weight_background:
+                    fields.append('best_position')
             point.update({key: row[key].detach().cpu().clone() for key in fields})
             self.records.append(point)
         if incoming:
@@ -328,12 +337,20 @@ class PSOPlotter(GraphingPolicy):
         axis.grid(alpha=0.12)
 
     def _draw_weights(self, axis, latest):
-        """Color each scalar's mean; thickness is linear variance with a visible zero-width floor."""
+        """Color each scalar's mean; thickness is variance, with optional best-weight background.
+
+        Automatic weight limits include both mean and incumbent values when the
+        background is enabled, across all selected parameters/pages and epochs.
+        Explicit limits apply to both. Outlined bands remain visible when colors
+        agree; zero variance retains the same thin baseline in either mode.
+        """
         from matplotlib.collections import PolyCollection
         from matplotlib.colors import Normalize
         from matplotlib.lines import Line2D
+        title = ('Best weights in background; mean / variance bands'
+                 if self.best_weight_background else 'Mean weights; band thickness = variance')
         axis.set(ylabel='Flattened parameters',
-                 title=f'Mean weights; band thickness = variance · page {self.parameter_page + 1}/{self.pageCount}')
+                 title=f'{title} · page {self.parameter_page + 1}/{self.pageCount}')
         self._band_key.clear()
         self._band_key.set_axis_off()
         self._colorbar_axes['weight_bands'].set_visible(bool(latest))
@@ -342,7 +359,12 @@ class PSOPlotter(GraphingPolicy):
             return
         means = torch.stack([row['parameter_mean'] for row in latest])
         variances = torch.stack([row['parameter_variance'] for row in latest])
-        limit = float(means[:, self._selected].abs().max()) or 1.0
+        limit = float(means[:, self._selected].abs().max())
+        best_weights = None
+        if self.best_weight_background:
+            best_weights = torch.stack([row['best_position'] for row in latest])
+            limit = max(limit, float(best_weights[:, self._selected].abs().max()))
+        limit = limit or 1.0
         self.weightLimits = self.weight_limits or (-limit, limit)
         observed_variance = float(variances[:, self._selected].max())
         self.varianceLimit = self.variance_limit if self.variance_limit is not None else observed_variance
@@ -350,6 +372,8 @@ class PSOPlotter(GraphingPolicy):
         epochs = torch.tensor([row['epoch'] for row in latest], dtype=torch.float64)
         labels = []
         axis.set_facecolor('#f3f4f6')
+        if best_weights is not None:
+            self._draw_best_weight_background(axis, epochs, best_weights, norm)
         for lane, index in enumerate(self.visibleParameters):
             ratio = (variances[:, index] / self.varianceLimit).clamp(0, 1) if self.varianceLimit else variances[:, index] * 0
             half = (0.08 + 0.80 * ratio) / 2
@@ -360,15 +384,20 @@ class PSOPlotter(GraphingPolicy):
                                     torch.stack([right, top], dim=1),
                                     torch.stack([left, top], dim=1)], dim=1)
             image = PolyCollection(vertices.numpy(), array=means[:, index].numpy(),
-                                   cmap='RdBu_r', norm=norm, edgecolors='none', rasterized=True)
+                                   cmap='RdBu_r', norm=norm, edgecolors='none', rasterized=True, zorder=1)
             axis.add_collection(image)
-            axis.step(epochs.numpy(), bottom.numpy(), where='mid', color='0.65', linewidth=0.25)
-            axis.step(epochs.numpy(), top.numpy(), where='mid', color='0.65', linewidth=0.25)
+            for edge in [bottom, top]:
+                if self.best_weight_background:
+                    axis.step(epochs.numpy(), edge.numpy(), where='mid', color='white', linewidth=1.05, zorder=2)
+                    axis.step(epochs.numpy(), edge.numpy(), where='mid', color='#414957', linewidth=0.28, zorder=3)
+                else:
+                    axis.step(epochs.numpy(), edge.numpy(), where='mid', color='0.65', linewidth=0.25)
             info = next(item for item in self.parameterInfo if item['start'] <= index < item['stop'])
             labels.append(f"{index} · {info['name']} [{index - info['start']}]")
         axis.set_ylim(-0.6, len(self.visibleParameters) - 0.4)
         axis.set_yticks(range(len(labels)), labels, fontsize=7.5)
-        self._colorbar('weight_bands', image, 'Mean weight')
+        color_label = 'Weight (mean / best)' if self.best_weight_background else 'Mean weight'
+        self._colorbar('weight_bands', image, color_label)
         ratios = [0, 0.5, 1] if self.varianceLimit else [0]
         handles = [Line2D([0], [0], color='0.5', linewidth=1 + 8 * ratio,
                           label=f'{ratio * self.varianceLimit:.3g}') for ratio in ratios]
@@ -377,6 +406,23 @@ class PSOPlotter(GraphingPolicy):
             title += f'; capped at {self.varianceLimit:.3g}'
         self._band_key.legend(handles=handles, title=title, loc='center', ncol=len(handles),
                               frameon=False, fontsize=8, title_fontsize=8)
+
+    def _draw_best_weight_background(self, axis, epochs, best_weights, norm):
+        """Paint best-so-far values at their recorded epochs for every visible row.
+
+        Use the latest context at refresh epochs, matching the bands. Empty
+        epochs stay blank. No interpolation or reuse of the final best model's
+        weights for earlier epochs; all values come from historical records.
+        """
+        first, last = int(epochs[0]), int(epochs[-1])
+        values = torch.full((len(self.visibleParameters), last - first + 1),
+                            float('nan'), dtype=best_weights.dtype)
+        values[:, (epochs - first).long()] = best_weights[:, self.visibleParameters].T
+        axis.imshow(values.numpy(), origin='lower', interpolation='nearest', aspect='auto',
+                    extent=(first - 0.5, last + 0.5, -0.5, len(self.visibleParameters) - 0.5),
+                    cmap='RdBu_r', norm=norm, zorder=0)
+        for boundary in range(len(self.visibleParameters) - 1):
+            axis.axhline(boundary + 0.5, color='white', linewidth=0.7, zorder=4)
 
     def _colorbar(self, name, image, label):
         """Reuse the panel's colorbar instead of accumulating axes at every redraw."""

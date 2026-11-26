@@ -103,7 +103,7 @@ class PSOPlotterTests(unittest.TestCase):
         self.assertAlmostEqual(polygon.vertices[:, 1].ptp(), 0.08)
 
     def test_parameter_paging_and_tensor_global_range_selection(self):
-        plotter = PSOPlotter(parameters_per_page=16, display=False)
+        plotter = PSOPlotter(parameters_per_page=16, best_weight_background=True, display=False)
         optimizer = self.make(plotter, ToyModel(width=80))
         optimizer.step()
         self.assertEqual(plotter.pageCount, 6)
@@ -138,7 +138,7 @@ class PSOPlotterTests(unittest.TestCase):
     def test_none_displays_all_rbm_weights_and_biases_on_one_page(self):
         from models.nn_state import Model
         model = Model(dict(m=1, n=3, encoding='d-ary', modelType='RBM', modelSpec={'nh': 12}))
-        plotter = PSOPlotter(parameters_per_page=None, display=False)
+        plotter = PSOPlotter(parameters_per_page=None, best_weight_background=True, display=False)
         self.assertEqual(plotter.pageCount, 0)
         function = lambda m: -sum(p.square().sum() for p in m.getParams())
         optimizer = self.make(plotter, model, function=function)
@@ -146,6 +146,8 @@ class PSOPlotterTests(unittest.TestCase):
         self.assertEqual(plotter.pageCount, 1)
         self.assertEqual(plotter.visibleParameters, list(range(model.num_parameters)))
         self.assertEqual(len(plotter.axes['weight_bands'].collections), model.num_parameters)
+        self.assertEqual(plotter.axes['weight_bands'].images[0].get_array().shape,
+                         (model.num_parameters, 2))
         labels = [label.get_text() for label in plotter.axes['weight_bands'].get_yticklabels()]
         for info in optimizer.parameterInfo:
             if 'bias' in info['name']:
@@ -181,7 +183,7 @@ class PSOPlotterTests(unittest.TestCase):
 
     def test_no_extra_ci_evaluations_during_redraws_or_parameter_selection(self):
         calls = []
-        plotter = PSOPlotter(update_every=1, display=False)
+        plotter = PSOPlotter(update_every=1, best_weight_background=True, display=False)
         optimizer = self.make(plotter, ToyModel(width=2),
                               function=lambda m: (calls.append(1), objective(m))[1])
         optimizer.train(3, showProgress=False)
@@ -192,7 +194,7 @@ class PSOPlotterTests(unittest.TestCase):
         self.assertEqual(len(calls), 32)
 
     def test_plot_records_are_independent_detached_cpu_snapshots(self):
-        plotter = PSOPlotter(display=False)
+        plotter = PSOPlotter(best_weight_background=True, display=False)
         optimizer = self.make(plotter)
         optimizer.step()
         history = deepcopy(optimizer.history[0])
@@ -202,10 +204,63 @@ class PSOPlotterTests(unittest.TestCase):
                 self.assertFalse(value.requires_grad)
                 self.assertIsNone(value.grad_fn)
         plotter.records[-1]['particle_objectives'].add_(100)
+        plotter.records[-1]['best_position'].add_(100)
         torch.testing.assert_close(optimizer.history[0]['particle_objectives'], history['particle_objectives'])
+        torch.testing.assert_close(optimizer.history[0]['best_position'], history['best_position'])
+
+    def test_background_uses_historical_incumbent_weights_not_current_particles(self):
+        plotter = PSOPlotter(best_weight_background=True, display=False)
+        optimizer = self.make(plotter, ToyModel(0.3, target=0.3), num_particles=1,
+                              inertial_weight=1, cognitive_coefficient=0, social_coefficient=0)
+        optimizer.velocities.fill_(1)
+        optimizer.train(2, showProgress=False)
+        image = plotter.axes['weight_bands'].images[0]
+        torch.testing.assert_close(torch.from_numpy(image.get_array().data.copy()),
+                                   torch.full((1, 3), 0.3, dtype=torch.float64))
+        mean_band = plotter.axes['weight_bands'].collections[0]
+        torch.testing.assert_close(torch.from_numpy(mean_band.get_array().data.copy()),
+                                   torch.tensor([0.3, 1.3, 2.3], dtype=torch.float64))
+
+    def test_background_and_mean_share_color_scale_including_best_extremes(self):
+        plotter = PSOPlotter(best_weight_background=True, display=False)
+        optimizer = self.make(plotter, max_velocity=0)
+        optimizer.step()
+        mean_limit = max(float(row['parameter_mean'].abs().max()) for row in plotter.records)
+        best_limit = max(float(row['best_position'].abs().max()) for row in plotter.records)
+        self.assertGreater(best_limit, mean_limit)
+        self.assertEqual(plotter.weightLimits, (-best_limit, best_limit))
+        axis = plotter.axes['weight_bands']
+        self.assertIs(axis.images[0].norm, axis.collections[0].norm)
+        fixed = PSOPlotter(best_weight_background=True, weight_limits=(-1, 1), display=False)
+        fixed.start(optimizer)
+        self.assertEqual(fixed.weightLimits, (-1, 1))
+        self.assertIs(fixed.axes['weight_bands'].images[0].norm,
+                      fixed.axes['weight_bands'].collections[0].norm)
+
+    def test_background_toggle_off_keeps_plain_view_and_skips_best_weight_copies(self):
+        plotter = PSOPlotter(best_weight_background=False, display=False)
+        optimizer = self.make(plotter)
+        optimizer.step()
+        self.assertEqual(len(plotter.axes['weight_bands'].images), 0)
+        self.assertNotIn('best_position', plotter.records[-1])
+
+    def test_background_can_attach_to_existing_history_without_evaluating_ci(self):
+        calls = []
+        optimizer = self.make(None, ToyModel(width=2),
+                              function=lambda m: (calls.append(1), objective(m))[1])
+        optimizer.train(3, showProgress=False)
+        count = len(calls)
+        plotter = PSOPlotter(best_weight_background=True, display=False)
+        plotter.start(optimizer)
+        plotter.selectParameters(tensor='bias')
+        self.assertEqual(len(calls), count)
+        self.assertEqual(optimizer.epoch, 3)
+        expected = torch.stack([row['best_position'] for row in [optimizer.initialState, *optimizer.history]])
+        image = plotter.axes['weight_bands'].images[0]
+        torch.testing.assert_close(torch.from_numpy(image.get_array().data.copy()), expected[:, 2:].T)
 
     def test_p_refresh_uses_latest_density_and_breaks_best_curve(self):
-        plotter = PSOPlotter(particle_trajectories=True, display=False)
+        plotter = PSOPlotter(particle_trajectories=True, best_weight_background=True, display=False)
         optimizer = self.make(plotter)
         class Continuation:
             def afterStep(self, optimizer):
@@ -222,6 +277,9 @@ class PSOPlotterTests(unittest.TestCase):
         line = next(line for line in plotter.axes['ci'].lines if line.get_label() == 'Best CI')
         self.assertTrue(torch.isnan(torch.as_tensor(line.get_ydata())).any())
         torch.testing.assert_close(update['parameter_mean'], refresh['parameter_mean'])
+        image = plotter.axes['weight_bands'].images[0]
+        torch.testing.assert_close(torch.from_numpy(image.get_array().data[:, 2].copy()),
+                                   optimizer.refreshHistory[0]['best_position'])
 
     def test_attach_after_training_collects_all_existing_history(self):
         optimizer = self.make(None)
@@ -297,11 +355,12 @@ class PSOPlotterTests(unittest.TestCase):
         self.assertEqual((len(plotter.records), plotter.renderCount), (records, renders))
 
     def test_panel_toggles_and_no_weight_copies_when_disabled(self):
-        plotter = PSOPlotter(weight_bands=False, display=False)
+        plotter = PSOPlotter(weight_bands=False, best_weight_background=True, display=False)
         optimizer = self.make(plotter)
         optimizer.step()
         self.assertEqual(set(plotter.axes), {'ci'})
         self.assertNotIn('parameter_mean', plotter.records[-1])
+        self.assertNotIn('best_position', plotter.records[-1])
         plotter = PSOPlotter(ci_distribution=False, display=False)
         optimizer = self.make(plotter)
         optimizer.step()
@@ -317,7 +376,8 @@ class PSOPlotterTests(unittest.TestCase):
                          dict(ci_distribution=False, weight_bands=False)]:
             with self.subTest(settings=settings), self.assertRaises(ValueError):
                 PSOPlotter(**settings)
-        for settings in [dict(weight_bands='True'), dict(display=1), dict(parameter_tensor=3),
+        for settings in [dict(weight_bands='True'), dict(best_weight_background='True'),
+                         dict(best_weight_background=1), dict(display=1), dict(parameter_tensor=3),
                          dict(ci_limits='auto'), dict(variance_limit=True), dict(parameter_range=2)]:
             with self.subTest(settings=settings), self.assertRaises(TypeError):
                 PSOPlotter(**settings)
