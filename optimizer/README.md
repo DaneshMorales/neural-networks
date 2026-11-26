@@ -265,7 +265,7 @@ PSOPlotConfig = {
     weight_bands = True : bool,         # Mean-weight colors and variance thickness.
     parameter_tensor = None : str | None, # Exact tensor name from optimizer.parameterInfo.
     parameter_range = None : (int, int) | None, # Global flat [start, stop) range.
-    parameters_per_page = 24 : int,     # Maximum visible scalar parameters; >= 1.
+    parameters_per_page = 24 : int | None, # Maximum visible scalars; >= 1. None shows all selected.
     parameter_page = 0 : int,           # Zero-based page within the filtered selection.
     weight_limits = None : (float, float) | None, # Mean-weight color range; None is symmetric auto.
     variance_limit = None : float | None, # Full-thickness variance; fixed > 0 or automatic.
@@ -276,7 +276,7 @@ PSOPlotConfig = {
 ```python
 from optimizer import PSOPlotter
 
-pso_plotter = PSOPlotter(update_every=10, parameters_per_page=24)
+pso_plotter = PSOPlotter(update_every=10, parameters_per_page=None)
 optimizer = generateOptimizer(model, psoConfig, objective=computeCI,
                               graphingPolicy=pso_plotter)
 history = optimizer.train(100)
@@ -298,7 +298,11 @@ pso_plotter.selectParameters(parameter_range=(0, 12)) # Global coordinates, stop
   (denominator N). A thin baseline keeps zero-variance weights visible. Labels give
   global index, tensor name, and local flat index. The legend gives variance values.
 - Tensor and global-range filters are intersected before paging. Page numbers are
-  zero-based. Unknown tensor names, out-of-model ranges, empty intersections, or
+  zero-based. `parameters_per_page=None` disables paging: show every selected
+  parameter on page 0, with pageCount=1 after binding. With no tensor/range filter,
+  this includes all weights and biases. Other page numbers raise ValueError.
+  Positive integer page sizes retain paging. Unknown tensor names, out-of-model
+  ranges, empty intersections, or
   invalid pages raise ValueError. Initial filters are checked before train updates;
   an invalid later selection leaves the previous view unchanged.
 - Automatic weight/variance scales use all recorded epochs and all parameters in

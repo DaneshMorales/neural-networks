@@ -32,7 +32,9 @@ class PSOPlotter(GraphingPolicy):
                  variance_limit=None, display=True):
         """Configure redraws, panels, and the displayed parameter selection.
 
-        Intervals/page size: positive Python ints; ci_bins >= 2; page is zero-based.
+        Intervals: positive Python ints; ci_bins >= 2; page is zero-based.
+        parameters_per_page is a positive Python int or None. None disables
+        paging and shows the entire filtered selection; only page 0 is valid.
         Toggles require bool, with at least one panel enabled. Limits are finite
         ordered (low, high) pairs; variance_limit is positive or None (automatic).
         parameter_tensor is an exact tensor name or None. parameter_range is a
@@ -45,9 +47,12 @@ class PSOPlotter(GraphingPolicy):
         display=False retains rendering/export without notebook or GUI output.
         """
         for name, value, minimum in [('update_every', update_every, 1), ('ci_bins', ci_bins, 2),
-                                     ('parameters_per_page', parameters_per_page, 1),
                                      ('parameter_page', parameter_page, 0)]:
             self._integer(name, value, minimum)
+        if parameters_per_page is not None:
+            self._integer('parameters_per_page', parameters_per_page, 1)
+        elif parameter_page != 0:
+            raise ValueError('parameter_page must be 0 when parameters_per_page=None.')
         for value in [ci_distribution, particle_trajectories, weight_bands, display]:
             if not isinstance(value, bool):
                 raise TypeError('Panel toggles and display must be bool.')
@@ -104,7 +109,11 @@ class PSOPlotter(GraphingPolicy):
 
     @property
     def pageCount(self):
-        """Number of pages in the filtered parameter selection; zero before binding."""
+        """Pages in the filtered selection; zero before binding, one for None page size."""
+        if not self._selected:
+            return 0
+        if self.parameters_per_page is None:
+            return 1
         return (len(self._selected) + self.parameters_per_page - 1) // self.parameters_per_page
 
     def setParameterPage(self, page):
@@ -112,7 +121,8 @@ class PSOPlotter(GraphingPolicy):
 
         No optimizer step/evaluation occurs. Invalid pages leave the old view
         unchanged. Before binding, store the page and validate its upper bound
-        against the model when start()/afterStep() binds the plotter.
+        against the model when start()/afterStep() binds the plotter. With
+        parameters_per_page=None, only page 0 exists.
         """
         self.selectParameters(tensor=self.parameter_tensor, parameter_range=self.parameter_range, page=page)
 
@@ -126,6 +136,8 @@ class PSOPlotter(GraphingPolicy):
         """
         self._validate_selection(tensor, parameter_range)
         self._integer('page', page, 0)
+        if self.parameters_per_page is None and page != 0:
+            raise ValueError('Only page 0 is valid when parameters_per_page=None.')
         selected, visible = [], []
         if self.parameterInfo:
             selected, visible = self._selection(self.parameterInfo, tensor, parameter_range, page)
@@ -188,6 +200,8 @@ class PSOPlotter(GraphingPolicy):
                     for i in range(max(start, item['start']), min(stop, item['stop']))]
         if not selected:
             raise ValueError('Parameter selection is empty.')
+        if self.parameters_per_page is None:
+            return selected, selected[:]
         if page * self.parameters_per_page >= len(selected):
             raise ValueError('Parameter page is outside the filtered selection.')
         offset = page * self.parameters_per_page

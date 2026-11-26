@@ -1,5 +1,6 @@
 """CI density accounting, variance geometry, parameter views, and display lifecycle."""
 from copy import deepcopy
+import importlib.util
 import unittest
 from unittest.mock import MagicMock, patch
 
@@ -132,6 +133,42 @@ class PSOPlotterTests(unittest.TestCase):
                 plotter.selectParameters(**settings)
             self.assertEqual(plotter.visibleParameters, visible)
             self.assertEqual(plotter.renderCount, renders)
+
+    @unittest.skipUnless(importlib.util.find_spec('qucumber'), 'QuCumber is not installed')
+    def test_none_displays_all_rbm_weights_and_biases_on_one_page(self):
+        from models.nn_state import Model
+        model = Model(dict(m=1, n=3, encoding='d-ary', modelType='RBM', modelSpec={'nh': 12}))
+        plotter = PSOPlotter(parameters_per_page=None, display=False)
+        self.assertEqual(plotter.pageCount, 0)
+        function = lambda m: -sum(p.square().sum() for p in m.getParams())
+        optimizer = self.make(plotter, model, function=function)
+        optimizer.step()
+        self.assertEqual(plotter.pageCount, 1)
+        self.assertEqual(plotter.visibleParameters, list(range(model.num_parameters)))
+        self.assertEqual(len(plotter.axes['weight_bands'].collections), model.num_parameters)
+        labels = [label.get_text() for label in plotter.axes['weight_bands'].get_yticklabels()]
+        for info in optimizer.parameterInfo:
+            if 'bias' in info['name']:
+                for index in range(info['start'], info['stop']):
+                    self.assertIn(f"{index} · {info['name']} [{index - info['start']}]", labels)
+
+    def test_none_preserves_filters_and_rejects_nonzero_pages(self):
+        plotter = PSOPlotter(parameters_per_page=None, parameter_tensor='weight',
+                             parameter_range=(10, 30), display=False)
+        optimizer = self.make(plotter, ToyModel(width=40))
+        optimizer.step()
+        self.assertEqual(plotter.visibleParameters, list(range(10, 30)))
+        self.assertEqual(plotter.pageCount, 1)
+        with self.assertRaises(ValueError):
+            plotter.setParameterPage(1)
+        self.assertEqual(plotter.visibleParameters, list(range(10, 30)))
+        plotter.selectParameters()
+        self.assertEqual(plotter.visibleParameters, list(range(41)))
+        self.assertEqual(plotter.pageCount, 1)
+        with self.assertRaises(ValueError):
+            PSOPlotter(parameters_per_page=None, parameter_page=1)
+        with self.assertRaises(ValueError):
+            PSOPlotter(parameters_per_page=None).setParameterPage(1)
 
     def test_invalid_model_dependent_filters_fail_before_training(self):
         for settings in [dict(parameter_page=1), dict(parameter_tensor='missing'),
@@ -272,7 +309,9 @@ class PSOPlotterTests(unittest.TestCase):
 
     def test_wrong_backend_and_invalid_settings(self):
         for settings in [dict(update_every=0), dict(update_every=True), dict(ci_bins=1),
-                         dict(parameters_per_page=0), dict(parameter_page=-1),
+                         dict(parameters_per_page=0), dict(parameters_per_page=True),
+                         dict(parameters_per_page=-1), dict(parameters_per_page=2.5),
+                         dict(parameter_page=-1),
                          dict(parameter_range=(2, 1)), dict(ci_limits=(1, 1)),
                          dict(weight_limits=(0, float('inf'))), dict(variance_limit=0),
                          dict(ci_distribution=False, weight_bands=False)]:
