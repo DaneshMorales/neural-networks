@@ -4,8 +4,8 @@
 Continuation and graphing are separate policies passed to the optimizer.
 
 **Status:** Adam and PSO training/objective refresh, raw-basis RBM construction,
-the shared lifecycle, and AdamPlotter are implemented. PSO records the full swarm
-state each epoch. Bee updates, PSO plotting, and continuation policies are pending.
+the shared lifecycle, AdamPlotter, and PSOPlotter are implemented. PSO records the
+full swarm state each epoch. Bee updates and continuation policies are pending.
 
 ## ProblemConfig
 
@@ -252,6 +252,75 @@ history = optimizer.train(100, showProgress=True)
   Plot settings reject invalid intervals, non-bool toggles, and an empty panel
   selection. Missing p or an invalid component fails before training when p
   panels are enabled. Other optimizers use their own GraphingPolicy subclasses.
+
+## PSO plotting
+
+```text
+PSOPlotConfig = {
+    update_every = 10 : int,            # Redraw interval in epochs; >= 1; final state always shown.
+    ci_distribution = True : bool,     # CI histogram at each epoch, including every particle.
+    particle_trajectories = False : bool, # Optional individual CI curves, preserving particle IDs.
+    ci_bins = 60 : int,                 # Number of CI bins; >= 2.
+    ci_limits = None : (float, float) | None, # Fixed CI display range, or all observed values.
+    weight_bands = True : bool,         # Mean-weight colors and variance thickness.
+    parameter_tensor = None : str | None, # Exact tensor name from optimizer.parameterInfo.
+    parameter_range = None : (int, int) | None, # Global flat [start, stop) range.
+    parameters_per_page = 24 : int,     # Maximum visible scalar parameters; >= 1.
+    parameter_page = 0 : int,           # Zero-based page within the filtered selection.
+    weight_limits = None : (float, float) | None, # Mean-weight color range; None is symmetric auto.
+    variance_limit = None : float | None, # Full-thickness variance; fixed > 0 or automatic.
+    display = True : bool              # False: render/export without notebook or GUI output.
+}
+```
+
+```python
+from optimizer import PSOPlotter
+
+pso_plotter = PSOPlotter(update_every=10, parameters_per_page=24)
+optimizer = generateOptimizer(model, psoConfig, objective=computeCI,
+                              graphingPolicy=pso_plotter)
+history = optimizer.train(100)
+
+if pso_plotter.pageCount > 1:
+    pso_plotter.setParameterPage(1)  # Redraw page 2; no training or CI evaluation.
+pso_plotter.selectParameters(tensor="rbm_am.weights")  # Reset to page 0 of this tensor.
+pso_plotter.selectParameters(parameter_range=(0, 12)) # Global coordinates, stop excluded.
+```
+
+- The main panel is **CI versus epoch**, in the distribution-over-time style:
+  every particle contributes to that epoch's histogram. Darker blue means a larger
+  fraction of the whole swarm in a CI bin. The best-so-far CI is the orange curve.
+  CI fractions use a log color scale (linear for a one-particle swarm); empty bins
+  are white. `ci_limits` can zoom the display; fractions are still divided by the
+  whole swarm, not renormalized to the visible subset. Raw scores remain in history.
+- The secondary panel uses one band per scalar parameter. Blue/white/red encodes
+  its mean weight; vertical thickness is linear in its variance across particles
+  (denominator N). A thin baseline keeps zero-variance weights visible. Labels give
+  global index, tensor name, and local flat index. The legend gives variance values.
+- Tensor and global-range filters are intersected before paging. Page numbers are
+  zero-based. Unknown tensor names, out-of-model ranges, empty intersections, or
+  invalid pages raise ValueError. Initial filters are checked before train updates;
+  an invalid later selection leaves the previous view unchanged.
+- Automatic weight/variance scales use all recorded epochs and all parameters in
+  the filtered selection, including hidden pages. Redraws can expand these scales;
+  every displayed epoch uses the same scale. Explicit `weight_limits` and
+  `variance_limit` keep scales fixed. Variance above a fixed limit uses full width;
+  raw variance is retained. Paging alone does not rescale the data.
+- The plotter draws the first update, multiples of `update_every`, and the final
+  state. It retains every recorded epoch and can attach after training. Direct
+  step() calls follow the same interval; finish(optimizer) flushes an off-interval
+  final frame. Repeated train calls reuse data/figure; a new optimizer resets data.
+- `records` holds independent CPU plotting snapshots, including initial and
+  objective-refresh events. At a refresh epoch, density/bands use the latest
+  context; both original and refreshed scores remain in records. Best/particle
+  curves break between objective versions, with the new p marked on the plot.
+  `ciDensity[epoch_row, bin]`, `ciEpochs`, and `ciBinEdges` describe the last rendered
+  histogram. `visibleParameters` and `pageCount` describe the current weight view.
+- No extra CI evaluations, backward calls, or optimizer mutations occur. One
+  notebook display id is updated in place without clearing tqdm or cell output.
+  CI/trajectory/band toggles require bool, with at least one enabled. Numeric plot
+  limits must be finite and ordered. Wrong types raise TypeError; bad integer
+  settings/ranges raise ValueError. Matplotlib is imported only when attaching.
 
 ## Classes and fields
 
@@ -541,7 +610,7 @@ GraphingPolicy.finish(optimizer) -> None
     Finalize the display; default no-op. Tolerate partial setup.
 ```
 
-Both policies are optional. AdamPlotter implements the plot toggles and refresh
-intervals above. PSO plotting, continuation rules, tuning targets, FF/Schmidt
+Both policies are optional. AdamPlotter and PSOPlotter implement the plot toggles
+and refresh intervals above. Continuation rules, tuning targets, FF/Schmidt
 construction, and channel integration remain deferred. The legacy CITrainer stays
 separate from this interface.
