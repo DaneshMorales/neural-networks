@@ -3,9 +3,9 @@
 `Model` represents the neural state. `Optimizer` controls optimization.
 Continuation and graphing are separate policies passed to the optimizer.
 
-**Status:** raw-basis RBM construction and the shared lifecycle are implemented.
-Adam/Bee/PSO updates and objective refresh are placeholders. Requirements for
-those methods are specified below; concrete policies and history fields come later.
+**Status:** Adam training, objective refresh, raw-basis RBM construction, and the
+shared lifecycle are implemented. Bee/PSO updates and concrete policies remain
+placeholders. Adam has a minimal numeric history; richer records come later.
 
 ## ProblemConfig
 
@@ -64,9 +64,9 @@ OptimizerConfig = {
 ```
 
 Hyperparameters sit alongside `optimizerType`, not inside a nested dictionary.
-These schemas give native library defaults and meanings. Placeholder constructors
-currently copy kwargs without applying defaults, validating them, or creating a
-native optimizer. Backend validation will be implemented with the updates.
+These schemas give parameter defaults and meanings. Adam validates its config,
+fills defaults, and creates native `torch.optim.Adam`. Bee/PSO constructors still
+copy kwargs without validation or native optimizer creation.
 
 ```text
 AdamHyperparams = {
@@ -76,9 +76,9 @@ AdamHyperparams = {
     weight_decay = 0 : float,            # L2 penalty coefficient; >= 0.
     amsgrad = False : bool,              # Maximum past variance estimate.
     foreach = None : bool | None,        # Group tensor operations.
-    maximize = False : bool,             # Native ascent flag; adapter sign convention pending.
+    maximize = True : bool,              # Fixed by wrapper; False is rejected.
     capturable = False : bool,           # Allow CUDA graph capture.
-    differentiable = False : bool,       # Track gradients through the update.
+    backprop_through_updates = False : bool, # Allow backward through Adam updates.
     fused = None : bool | None           # Use a fused implementation.
 }
 
@@ -102,19 +102,55 @@ PSOHyperparams = {
 }
 ```
 
+`backprop_through_updates` — **backpropagation through optimizer updates**:
+
+```text
+Given an already-computed gradient g, tracked by autograd:
+False -> later CI.backward() cannot reach g through Adam.
+True  -> later CI.backward() can compute dCI_later/dg through Adam.
+```
+
+Maps to PyTorch's `differentiable`. The wrapper computes CI gradients once, using
+`create_graph=True` in this mode; native Adam consumes them without recomputation.
+Parameter/moment copies preserve earlier steps. Current parameter references
+change after each update; reacquire them with `model.getParams()`. The graph grows
+with the rollout. After a later backward, call `detachUpdateGraph()` before the
+next rollout. Normal mode updates the original parameter objects in place.
+
 Current factory cases:
 
 ```text
 Adam / Bee / PSO selector     -> corresponding subclass.
 Missing or unknown selector  -> ValueError; no default selection.
-Extra/typo key               -> copied without validation or use.
-Nested hyperparams={...}     -> copied as one value, not unpacked.
+Extra/typo key               -> Adam: ValueError. Bee/PSO: still copied unused.
+Nested hyperparams={...}     -> Adam: ValueError; pass flat fields.
 Non-dict/non-string selector -> outside contract; no dedicated type validation.
 ```
 
-Use `generateOptimizer` for selection. Direct subclass constructors currently
-bypass selector validation. Adam's sign convention and Bees search-space/bound
-settings must be finalized with their implementations.
+Adam also checks `optimizerType='Adam'` on direct construction. Its numeric
+fields require finite real numbers (excluding bool); betas accepts a two-item
+tuple/list and normalizes to a tuple. Wrong value types raise `TypeError`, bad
+ranges/unknown keys raise `ValueError`. Tensor-valued hyperparameters are not
+supported. `maximize` is fixed True: backpropagate CI directly, without negation.
+The old config key `differentiable` is rejected; use `backprop_through_updates`.
+
+Backprop mode rejects `foreach=True` and `fused=True`. On the installed PyTorch
+2.0.1, capturable/fused=True requires real floating CUDA parameters; both fused
+and foreach cannot be True. Bee/PSO validation and search-space setup are pending.
+
+## Adam usage
+
+Given your model and `computeCI(model)` callable:
+
+```python
+from optimizer import generateOptimizer
+
+optimizer = generateOptimizer(
+    model, {"optimizerType": "Adam", "lr": 0.001}, objective=computeCI,
+)
+history = optimizer.train(100, showProgress=True)
+best_model = optimizer.getBestModel()
+```
 
 ## Classes and fields
 
@@ -126,6 +162,7 @@ Model(problemConfig)
     params         : live parameter references, in fixed order
     num_parameters : total scalar parameter count
     nv             : RBM visible count, equal to encoded input width
+    parameterModules : Torch module roots used for tracked parameter replacement
 
 Optimizer(model, optimConfig, *, objective=None,
           continuationPolicy=None, graphingPolicy=None)  # abstract
@@ -138,7 +175,12 @@ Optimizer(model, optimConfig, *, objective=None,
     continuationPolicy : optional continuation object, held by reference
     graphingPolicy     : optional display object, held by reference
 
-    AdamOptimizer : owns the gradient optimizer and its moments
+    AdamOptimizer : owns native Adam and moments; also exposes:
+        adam             : native torch.optim.Adam
+        parameters       : current live tensors
+        bestValue        : incumbent score, None until evaluated
+        objectiveVersion : objective-refresh counter, initially 0
+        lastGradients    : gradients of the last successful update, or None
     BeeOptimizer  : owns sites, recruits, and their scores
     PSOOptimizer  : owns particles, velocities, and personal-best state
 ```
@@ -147,10 +189,12 @@ Optimizer(model, optimConfig, *, objective=None,
 accepts the same objective/policy keyword arguments shown above.
 Construction does not evaluate the objective: the initial bestModel is an
 unevaluated copy of the starting model. `objective=None` supplies no default CI.
-Adam's eventual update requires a differentiable Torch scalar.
+Adam requires a Torch scalar whose `backward()` computes model-parameter gradients.
 
 Objective and policies are held by reference. Config values must support
-`deepcopy`. Callable types and policy methods are not checked at construction.
+`deepcopy`. Adam rejects non-callable objective values other than None; policy methods are
+not checked at construction. Adam requires unique, finite floating/complex leaf
+tensors and enables their gradients. Backprop mode also requires replaceParams().
 
 ## Model methods
 
@@ -168,19 +212,26 @@ setParams(position) -> None
 
 shiftParam(displacement) -> None
     Add values in list order. Repeated calls accumulate.
+
+replaceParams(tensors) -> None
+    Install matching tensor references in parameterModules, retaining their graphs.
+    Unlike setParams, replace identities; used by backpropagation through updates.
 ```
 
 Set/shift convert to Torch once using the first parameter's dtype/device.
 Any input shape with the correct scalar count is accepted. The parameter list
 must be nonempty with a common dtype/device. Wrong count or nonfinite values
 raise `ValueError` before mutation. Updates preserve tensor objects and do not
-record gradients. Use setParams for absolute swarm positions.
+record gradients. Use setParams for absolute swarm positions. replaceParams
+validates count, uniqueness, shapes, dtype/device, and registered locations before
+mutation; every selected alias is rebound. Each model type provides its own
+parameterModules or its own replaceParams implementation.
 
 ## Optimizer methods
 
 ### `_step()` — implemented by each backend
 
-Perform one update at a fixed objective. Subclass obligations:
+Perform one update at a fixed objective. Common backend obligations:
 
 ```text
 First update        -> evaluate the starting model as an incumbent.
@@ -195,6 +246,28 @@ Leave the live model at Adam's current iterate or Bee/PSO's best current member.
 The subclass owns score caches. Inside _step, the pending step index is epoch+1.
 Return a backend result; the shared result schema is deferred. On failure,
 model/backend mutations are not automatically rolled back.
+
+Adam evaluates the objective twice per update: before backward and after the
+native step. The callable must return a finite, real, zero-dimensional Torch
+tensor connected to selected parameters, and manage its own model train/eval mode.
+Normal mode uses `CI.backward(inputs=parameters)`; external leaf `.grad` fields
+are untouched. Backprop mode retains the gradient calculation and marks even
+constant gradients as tracked update inputs. Unused parameters are skipped;
+all-unused/detached objectives and sparse gradients raise `RuntimeError`.
+
+Adam returns the appended record (all values numeric):
+
+```text
+{epoch, objective_version, objective_before, objective, best_objective, loss}
+loss = -objective                       # Post-update value, for analysis.
+```
+
+The first step evaluates the current weights as the initial incumbent. Better
+pre/post-update scores save an independent, graph-free snapshot; ties retain it.
+No record/best update is published on failure. Native/post-score failures may
+leave weights or moments advanced: no automatic rollback. Rebuild from
+getBestModel()/updateOptimConfig if recovery is needed. External replacement or
+reordering of parameter references raises RuntimeError before updating.
 
 ### `step()` — shared lifecycle
 
@@ -228,20 +301,39 @@ Exceptions propagate. Direct step calls do not invoke graphing start/finish.
 
 Return a deep copy of bestModel without evaluation. Mutating that copy leaves
 the optimizer independent. Before evaluation, the snapshot is the starting model.
+Adam snapshots have detached leaf parameters, with aliases to their copied model
+preserved, so they work with a fresh optimizer even after tracked training.
 
 ### `refreshObjective()` — implemented by each backend
 
 Rescore the live model, incumbent, and every retained population/personal-best
 candidate used for comparisons. Reselect bestModel using those new scores;
 never compare old-p and new-p scores. Return None without changing epoch,
-appending history, rewriting earlier records, or invoking policies. Backend
-implementation and recovery from failed rescoring remain pending.
+appending history, rewriting earlier records, or invoking policies.
+
+Adam rescoring uses the current model configuration/buffers for both candidates,
+including p; incumbent weights are copied into that current context. Commit the
+best model/score and increment objectiveVersion only after both evaluations
+succeed. A tie retains incumbent weights. Keep current weights and Adam moments.
+On failure the cached best/version stay unchanged; fix or restore the objective
+and refresh again before continuing. Parameter structure must remain fixed.
+Bee/PSO implementations remain pending.
+
+### `detachUpdateGraph()` — Adam
+
+Start a fresh backpropagation window without resetting weight/moment values,
+native step count, epoch, history, best model, or objectiveVersion. Current
+parameters become independent leaves and lastGradients becomes None. Normal
+mode: no-op. Call after consuming a tracked rollout with a later backward.
+When retaining a graph, do not modify its saved inputs (including p) in place;
+use new input tensors. Native PyTorch second-derivative/numerical limits apply.
 
 ### `updateOptimConfig(config)`
 
 Use a complete replacement config, including optimizerType; no merge.
 Return a fresh optimizer from an independent best-model copy, with epoch zero
-and empty history. The old model/backend state remain independent. Objective
+and empty history. Direct edits to optimConfig do not rebuild Adam; use this
+method for reconfiguration. The old model/backend state remain independent. Objective
 and policies are shared references, retaining their state. An invalid selector
 raises `ValueError` without replacing the old instance.
 

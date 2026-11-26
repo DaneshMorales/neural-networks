@@ -21,6 +21,7 @@ class Model():
         params: Actual parameter objects, in amplitude-then-phase network order.
             Within each network, order follows that network's parameters().
         num_parameters: Total scalar parameter count computed at construction.
+        parameterModules: Torch module roots for graph-preserving replacement.
     """
 
     def __init__(self, problemConfig):
@@ -73,6 +74,7 @@ class Model():
                 num_visible = self.nv, num_hidden = nh,
                 unitary_dict = unitary_dict, gpu = False # TODO ,maybe this should be config as well
             )
+            self.parameterModules = [getattr(self.model, name) for name in self.model.networks]
             # References to the actual tensors, ordered amplitude then phase.
             self.params = [
                 parameter
@@ -109,8 +111,45 @@ class Model():
         In-place tensor updates affect the underlying model. Do not replace or
         reorder entries in the returned list: its order defines how setParams()
         and shiftParam() split flat vectors. No tensors are copied or flattened.
+        Backpropagation through updates replaces the registered references each
+        step; reacquire this list for current tensors. Normal Adam preserves them.
         """
         return self.params
+
+    def replaceParams(self, parameters):
+        """Install tensor references while preserving their autograd history.
+
+        Used for backpropagation through optimizer updates. Each model type
+        supplies parameterModules (its Torch module roots) during initialization.
+        Rebind all registered aliases of selected parameters, then replace params.
+        Unlike setParams(), this changes tensor identities and preserves graphs.
+
+        Require the same count, shapes, dtypes/devices and unique tensor refs.
+        Validate every slot before mutation. Return None. Wrapping a tracked
+        tensor in nn.Parameter would detach it, so use the module's registration
+        dictionary directly, as graph-preserving functional evaluation does.
+        """
+        parameters = list(parameters)
+        if (len(parameters) != len(self.params)
+                or len({id(p) for p in parameters}) != len(parameters)):
+            raise ValueError('Replacement parameters must have the same count and unique references.')
+        for old, new in zip(self.params, parameters):
+            if (not isinstance(new, torch.Tensor) or new.shape != old.shape
+                    or new.dtype != old.dtype or new.device != old.device):
+                raise ValueError('Replacement parameters must match tensor shapes, dtypes, and devices.')
+        replacements = {id(old): new for old, new in zip(self.params, parameters)}
+        slots = []
+        for root in self.parameterModules:
+            for module in root.modules():
+                for name, value in module._parameters.items():
+                    if id(value) in replacements:
+                        slots.append((module, name, replacements[id(value)]))
+        found = {id(value) for _, _, value in slots}
+        if found != {id(p) for p in parameters}:
+            raise ValueError('Every selected parameter must be registered in parameterModules.')
+        for module, name, value in slots:
+            module._parameters[name] = value
+        self.params = parameters
 
     def _positionTensor(self, position):
         """Return a finite, flat Torch vector matching the parameter count.

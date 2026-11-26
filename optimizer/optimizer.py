@@ -31,12 +31,13 @@ class Optimizer(ABC):
                 Backend hyperparameters belong alongside optimizerType; their meanings
                 are listed on AdamOptimizer, BeeOptimizer, and PSOOptimizer.
             objective: Optional objective(model) scalar to maximize. No default CI.
-                Adam will require a differentiable Torch scalar.
+                Adam requires a Torch scalar whose backward() computes
+                model-parameter gradients.
             continuationPolicy: Optional object implementing afterStep(optimizer).
             graphingPolicy: Optional object implementing start/afterStep/finish.
 
         Construction copies optimConfig, keeps the model and policies by reference,
-        and does not evaluate the objective. Backend updates are still placeholders.
+        and does not evaluate the objective. The selected subclass provides backend updates.
         """
         self.model = model
         self.optimConfig = deepcopy(optimConfig)
@@ -51,7 +52,7 @@ class Optimizer(ABC):
     def _step(self):
         """Perform one backend update at a fixed objective; abstract subclass contract.
 
-        Required cases (backend update bodies are still placeholders):
+        Required cases for each backend implementation:
             First update: evaluate the starting model to initialize incumbent scores.
             Better candidate: copy that model independently into self.bestModel.
             Worse or equal score: retain self.bestModel; a tie is not an improvement.
@@ -83,8 +84,8 @@ class Optimizer(ABC):
         objective; old-p and new-p scores must not be compared as equivalent.
 
         Return None. Do not optimize, increment epoch, append/rewrite training history,
-        or invoke policies. Backend bodies are placeholders; recovery from a failed
-        rescore is not specified yet and must be settled with their implementation.
+        or invoke policies. Each backend documents its own rescore-failure policy;
+        an objective change must be refreshed successfully before training resumes.
         """
         raise NotImplementedError
 

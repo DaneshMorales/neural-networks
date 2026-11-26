@@ -17,11 +17,11 @@ def generateOptimizer(model, optimConfig, *, objective=None,
     continuationPolicy and graphingPolicy are optional policy objects.
     Hyperparameter meanings are listed on the selected optimizer class.
 
-    Returns a fresh optimizer with a copied config, epoch zero, and empty history.
+    Returns a fresh optimizer with an independent config, epoch zero, and empty history.
     Raises ValueError when optimizerType is missing or unsupported.
-    Backend updates are pending; kwargs are currently stored without validation.
+    Adam validates kwargs and creates native Adam; Bee/PSO remain placeholders.
     Non-dict configs/non-string selectors are outside the contract; type errors
-    are not normalized. Direct subclass construction bypasses selector checks.
+    are not normalized. Direct Adam construction also validates its selector.
     """
     classes = {'Adam': AdamOptimizer, 'Bee': BeeOptimizer, 'PSO': PSOOptimizer}
     optimizerType = optimConfig.get('optimizerType')
