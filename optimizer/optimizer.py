@@ -118,6 +118,9 @@ class Optimizer(ABC):
                 Bool, negative, fractional, and string values raise ValueError before
                 any policy hook. Zero performs no update but still runs graph hooks.
             showProgress: Truth-tested flag for one tqdm bar; independent of graphing.
+                Show cumulative Epoch/target, elapsed/remaining time, CI=currentValue,
+                bestCI=bestValue, and p=currentP when available. Scores are cached,
+                never reevaluated for display. Missing/unevaluated fields are omitted.
 
         Returns:
             The live self.history list, not a copy. Repeated calls accumulate records;
@@ -125,28 +128,58 @@ class Optimizer(ABC):
 
         Lifecycle and failure cases:
             Start graphing before updates; then call step() epochs times.
-            On exit (also on start/update/policy failure), close tqdm and then call
-            graphing.finish. Cleanup failures propagate and can mask earlier errors
+            Read progress after continuation/graphing. On exit (also on failure),
+            sync the bar to completed epochs, close it, then call graphing.finish.
+            Cleanup failures propagate and can mask earlier errors
             or skip remaining cleanup. finish must tolerate partially completed setup.
             See step() for which failures count as completed backend updates.
         """
         if isinstance(epochs, bool) or not isinstance(epochs, int) or epochs < 0:
             raise ValueError('epochs must be a nonnegative integer.')
-        steps = range(epochs)
+        progress = None
         if showProgress:
             from tqdm.auto import tqdm
-            steps = tqdm(steps, desc=type(self).__name__)
+            progress = tqdm(
+                total=self.epoch + epochs, initial=self.epoch,
+                desc=f"{self.optimConfig['optimizerType']} Epoch", unit='epoch',
+                dynamic_ncols=True, mininterval=0.2,
+                bar_format='{desc} {n_fmt}/{total_fmt} |{bar}| [{elapsed}<{remaining}{postfix}]',
+            )
         try:
             if self.graphingPolicy is not None:
                 self.graphingPolicy.start(self)
-            for _ in steps:
+            for _ in range(epochs):
                 self.step()
+                if progress is not None:
+                    self._update_progress(progress)
         finally:
-            if showProgress:
-                steps.close()
+            if progress is not None:
+                self._update_progress(progress)
+                progress.close()
             if self.graphingPolicy is not None:
                 self.graphingPolicy.finish(self)
         return self.history
+
+    def _update_progress(self, progress):
+        """Publish cached post-policy scores and the actual completed epoch count.
+
+        CI/bestCI label the scalar objective used by this project. Omit None or
+        absent fields. Use currentP, not a newly edited config p, to keep scores
+        paired with the context in which they were evaluated. Tuple p is shown
+        component-wise. No objective evaluation, backward, or per-epoch print.
+        refresh=False leaves redraw timing to tqdm; close() flushes final values.
+        """
+        metrics = {}
+        for label, field in [('CI', 'currentValue'), ('bestCI', 'bestValue')]:
+            value = getattr(self, field, None)
+            if value is not None:
+                metrics[label] = f'{value:.8g}'
+        p_value = getattr(self, 'currentP', None)
+        if p_value is not None:
+            metrics['p'] = ('(' + ', '.join(f'{item:.6g}' for item in p_value) + ')'
+                            if isinstance(p_value, tuple) else f'{p_value:.6g}')
+        progress.set_postfix(metrics, refresh=False)
+        progress.update(self.epoch - progress.n)
 
     def getBestModel(self):
         """Return a deep copy of bestModel without evaluating the objective.

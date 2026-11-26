@@ -3,9 +3,9 @@
 `Model` represents the neural state. `Optimizer` controls optimization.
 Continuation and graphing are separate policies passed to the optimizer.
 
-**Status:** Adam training, objective refresh, raw-basis RBM construction, and the
-shared lifecycle are implemented. Bee/PSO updates and concrete policies remain
-placeholders. Adam has a minimal numeric history; richer records come later.
+**Status:** Adam and PSO training/objective refresh, raw-basis RBM construction,
+the shared lifecycle, and AdamPlotter are implemented. PSO records the full swarm
+state each epoch. Bee updates, PSO plotting, and continuation policies are pending.
 
 ## ProblemConfig
 
@@ -64,9 +64,9 @@ OptimizerConfig = {
 ```
 
 Hyperparameters sit alongside `optimizerType`, not inside a nested dictionary.
-These schemas give parameter defaults and meanings. Adam validates its config,
-fills defaults, and creates native `torch.optim.Adam`. Bee/PSO constructors still
-copy kwargs without validation or native optimizer creation.
+These schemas give parameter defaults and meanings. Adam and PSO validate their
+configs and fill defaults. Adam uses native `torch.optim.Adam`; PSO implements
+its update directly in Torch. Bee still copies kwargs without validation.
 
 ```text
 AdamHyperparams = {
@@ -93,12 +93,15 @@ BeeHyperparams = {
 }
 
 PSOHyperparams = {
-    num_particles = 100 : int,           # Swarm size.
-    inertial_weight = 0.9 : float,        # Retention of previous velocity.
-    cognitive_coefficient = 1 : float,   # Attraction to personal best.
-    social_coefficient = 1 : float,      # Attraction to swarm best.
-    min_param_value = -10 : float,       # Lower parameter bound.
-    max_param_value = 10 : float         # Upper parameter bound.
+    num_particles = 100 : int,           # Candidate weight vectors; >= 1.
+    inertial_weight = 0.9 : float,        # Previous-velocity multiplier; >= 0.
+    cognitive_coefficient = 1 : float,   # Pull toward personal best; >= 0.
+    social_coefficient = 1 : float,      # Pull toward swarm best; >= 0.
+    min_param_value = -10 : float,       # Inclusive lower bound on every weight.
+    max_param_value = 10 : float,        # Inclusive upper bound; > lower bound.
+    init_spread = None : float | None,  # Initial half-width about current weights; >= 0.
+    max_velocity = None : float | None, # Absolute per-coordinate speed cap; >= 0.
+    seed = None : int | None            # Local RNG seed; 0 <= value < 2**64.
 }
 ```
 
@@ -122,8 +125,8 @@ Current factory cases:
 ```text
 Adam / Bee / PSO selector     -> corresponding subclass.
 Missing or unknown selector  -> ValueError; no default selection.
-Extra/typo key               -> Adam: ValueError. Bee/PSO: still copied unused.
-Nested hyperparams={...}     -> Adam: ValueError; pass flat fields.
+Extra/typo key               -> Adam/PSO: ValueError. Bee: still copied unused.
+Nested hyperparams={...}     -> Adam/PSO: ValueError; pass flat fields.
 Non-dict/non-string selector -> outside contract; no dedicated type validation.
 ```
 
@@ -136,7 +139,36 @@ The old config key `differentiable` is rejected; use `backprop_through_updates`.
 
 Backprop mode rejects `foreach=True` and `fused=True`. On the installed PyTorch
 2.0.1, capturable/fused=True requires real floating CUDA parameters; both fused
-and foreach cannot be True. Bee/PSO validation and search-space setup are pending.
+and foreach cannot be True. Bee validation/search-space setup is pending.
+
+PSO requires finite real numeric settings (excluding bool). Counts/seeds must be
+Python ints. Wrong types raise TypeError; unknown keys/bad ranges raise ValueError.
+Bounds must contain the starting weights and have finite width, representable in
+the parameters' dtype. They constrain every update, not just initialization.
+Coefficients may exceed 1; convergence is not guaranteed for arbitrary settings.
+
+PSO initialization and boundary cases:
+
+```text
+Particle 0            -> exact current model weights.
+init_spread=None      -> other particles uniform across the full weight bounds.
+init_spread=s         -> uniform within [weight-s, weight+s] intersected with bounds.
+Initial velocity     -> uniform +/- bound width, or +/- min(s, bound width).
+max_velocity=None    -> no speed cap; positions still obey weight bounds.
+max_velocity=v       -> clamp each velocity coordinate to [-v, v], including initialization.
+Cross a weight bound -> clamp that coordinate and zero its outward velocity.
+init_spread=0        -> identical initial weights and zero initial velocities.
+max_velocity=0       -> positions stay fixed; evaluations/history still run.
+seed=None            -> independent random seed, available as optimizer.seed.
+```
+
+PSO uses a private Torch RNG, preserving the global RNG stream. Parameters must
+be unique, nonempty, finite real floating leaf tensors with common dtype/device
+(CPU or CUDA). The model must expose getParams() and setParams(flat_position).
+Parameter objects, requires_grad flags, and existing .grad values are preserved.
+The objective must be deterministic/read-only and return a finite real scalar
+(floating zero-dimensional Torch tensor or Python real number, excluding bool).
+No backward or backpropagation through PSO updates is performed.
 
 ## Adam usage
 
@@ -151,6 +183,25 @@ optimizer = generateOptimizer(
 history = optimizer.train(100, showProgress=True)
 best_model = optimizer.getBestModel()
 ```
+
+## PSO usage
+
+```python
+optimizer = generateOptimizer(
+    model,
+    {"optimizerType": "PSO", "num_particles": 40, "seed": 7,
+     "init_spread": 0.1, "max_velocity": 0.05},
+    objective=computeCI,
+)
+history = optimizer.train(100, showProgress=True)
+best_model = optimizer.getBestModel()
+particle_ci = torch.stack([row["particle_objectives"] for row in history])
+# particle_ci[epoch_index, particle_index]; positions use those same particle IDs.
+```
+
+This is a usage example, not a tuned RBM configuration. The objective can use
+`model.getState()` and the existing channel/CI code exactly as in the Adam demo.
+CI is maximized directly. PSO's tensors stay in Torch; no NumPy conversion occurs.
 
 ## Adam plotting
 
@@ -235,7 +286,16 @@ Optimizer(model, optimConfig, *, objective=None,
         objectiveVersion : objective-refresh counter, initially 0
         lastGradients    : gradients of the last successful update, or None
     BeeOptimizer  : owns sites, recruits, and their scores
-    PSOOptimizer  : owns particles, velocities, and personal-best state
+    PSOOptimizer  : owns the Torch swarm; exposes:
+        positions/velocities/personalBestPositions : [N, D] tensors on model device
+        particleValues/personalBestValues : [N] CPU float64 scores, initially None
+        bestPosition/bestValue : best-so-far flat weights/score, initially weights/None
+        currentValue/currentP : best current-particle score and its detached p
+        objectiveVersion : objective-refresh counter, initially 0
+        parameterInfo : tensor names/shapes and flat [start, stop) ranges
+        seed : actual seed of the private Torch RNG
+        initialState : initial scored swarm before its first move, initially None
+        refreshHistory : separate successful objective-refresh snapshots, initially []
 ```
 
 `generateOptimizer(model, optimConfig, ...)` returns the selected subclass and
@@ -323,6 +383,55 @@ leave weights or moments advanced: no automatic rollback. Rebuild from
 getBestModel()/updateOptimConfig if recovery is needed. External replacement or
 reordering of parameter references raises RuntimeError before updating.
 
+PSO uses synchronous global-best updates. Every particle moves using the SAME
+previous global best:
+
+```text
+velocity = inertia*velocity
+         + cognitive*r1*(personal_best - position)
+         + social*r2*(global_best - position)
+position = position + velocity
+```
+
+The two random terms are independent per particle/coordinate. Apply the speed
+cap and weight-bound rules above. First step scores N initial particles before
+moving and N particles afterward; later steps score only the N moved particles.
+Personal/global bests change only on strict improvement. The live model is the
+best current member; bestModel may retain a better candidate from an earlier
+step. Construction and train(0) do not evaluate the objective.
+
+PSO returns/appends one record per completed update. Let N be swarm size and D
+the total number of scalar parameters:
+
+```text
+Scalar/metadata fields:
+    epoch/event/objective_version/p : completed step, 'update', objective version, original p
+    objective_before               : live score before the move (starting-model score on first step)
+    objective/best_objective        : best CURRENT particle / best-so-far candidate
+    loss/best_particle             : -objective / current argmax particle index
+    objective_mean/objective_std   : population CI mean/std (denominator N)
+
+Detached CPU tensor fields:
+    positions/velocities/personal_best_positions : [N, D]
+    particle_objectives/personal_best_objectives : [N]
+    best_position                              : [D]
+    parameter_mean/parameter_variance           : [D], variance denominator N
+```
+
+Particle rows keep their identities; they are never sorted by CI. Flattening
+follows getParams() order and each tensor's row-major order. parameterInfo maps
+flat coordinates back to named tensor ranges. initialState uses this same schema
+with event='initial' before the first move. Every snapshot owns its data, so later
+steps cannot rewrite earlier records. Full weight/velocity/personal-best histories
+require storage proportional to epochs*N*D; recording is independent of plotting.
+
+On a PSO evaluation/arithmetic/snapshot failure, restore live weights and the local
+RNG; do not commit swarm caches, bestModel, initialState, epoch, or history. Fix
+the objective and retry. Objective-side mutations to buffers/config/external state
+are outside this rollback. External parameter replacement/reordering/shape/dtype/
+device changes raise RuntimeError before scoring. Do not edit optimizer-owned
+swarm tensors or reseed it by modifying the live weights; rebuild when needed.
+
 ### `step()` — shared lifecycle
 
 ```text
@@ -346,7 +455,13 @@ Exceptions propagate. Direct step calls do not invoke graphing start/finish.
   raise `ValueError` before hooks run.
 - Zero: no update; graph start/finish still run. Return the existing history.
 - Return the live history list, not a copy. The backend owns record appends.
-- `showProgress` controls tqdm independently of graphing; currently truth-tested.
+- `showProgress=True` shows one tqdm bar independently of graphing; False is silent.
+  The flag is truth-tested. The counter is cumulative Epoch/target, including prior
+  train calls. Show elapsed/remaining time, CI=currentValue, bestCI=bestValue, and
+  p=currentP when available. Missing/unevaluated fields are omitted. Scores come
+  from backend caches after policy hooks; progress never reevaluates CI.
+- Redraw at most every 0.2 seconds during training; closing flushes the final count
+  and scores. `CI`/`bestCI` are display labels for the supplied scalar objective.
 - Call graph start before updates. On exit, close tqdm then call graph finish,
   including after a start/update/policy failure. Cleanup exceptions propagate;
   they can mask earlier exceptions or prevent later cleanup.
@@ -371,7 +486,17 @@ best model/score, currentValue/currentP, and increment objectiveVersion only aft
 both evaluations succeed. A tie retains incumbent weights. Keep current weights and Adam moments.
 On failure the cached best/version stay unchanged; fix or restore the objective
 and refresh again before continuing. Parameter structure must remain fixed.
-Bee/PSO implementations remain pending.
+
+PSO scores all N current positions, N personal-best positions, and the incumbent
+in the current model context (2*N+1 calls). Reselect memories with strict
+improvement, preserving them on ties. Keep positions, velocities, particle IDs,
+epoch, initialState, and training history; leave the live model at the best
+current particle. Commit all caches/currentValue/currentP and increment
+objectiveVersion only after success. Append one event='refresh' record to the
+separate refreshHistory, including the new p and all rescored particle values.
+No RNG draws or optimization update occur. This also works before the first step.
+On failure restore live weights, keep caches/version/logs unchanged, then fix or
+restore the objective and refresh again before training. Bee refresh is pending.
 
 ### `detachUpdateGraph()` — Adam
 
@@ -386,8 +511,9 @@ use new input tensors. Native PyTorch second-derivative/numerical limits apply.
 
 Use a complete replacement config, including optimizerType; no merge.
 Return a fresh optimizer from an independent best-model copy, with epoch zero
-and empty history. Direct edits to optimConfig do not rebuild Adam; use this
-method for reconfiguration. The old model/backend state remain independent. Objective
+and empty history. Use this method for reconfiguration; direct edits to optimConfig
+do not rebuild construction-time state and are unsupported. The old model/backend
+state remain independent. Objective
 and policies are shared references, retaining their state. An invalid selector
 raises `ValueError` without replacing the old instance.
 
@@ -416,6 +542,6 @@ GraphingPolicy.finish(optimizer) -> None
 ```
 
 Both policies are optional. AdamPlotter implements the plot toggles and refresh
-intervals above. Bounds and continuation triggers remain future policy settings. Detailed
-history fields, tuning targets, FF/Schmidt construction, and channel integration
-remain deferred. The legacy CITrainer stays separate from this interface.
+intervals above. PSO plotting, continuation rules, tuning targets, FF/Schmidt
+construction, and channel integration remain deferred. The legacy CITrainer stays
+separate from this interface.
