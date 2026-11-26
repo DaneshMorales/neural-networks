@@ -19,7 +19,7 @@ def generateOptimizer(model, optimConfig, *, objective=None,
 
     Returns a fresh optimizer with an independent config, epoch zero, and empty history.
     Raises ValueError when optimizerType is missing or unsupported.
-    Adam/PSO validate kwargs and initialize backend state; Bee remains a placeholder.
+    All three backends validate kwargs and initialize their own backend state.
     Non-dict configs/non-string selectors are outside the contract; type errors
     are not normalized. Direct Adam construction also validates its selector.
     """
