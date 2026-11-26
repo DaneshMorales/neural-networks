@@ -152,6 +152,56 @@ history = optimizer.train(100, showProgress=True)
 best_model = optimizer.getBestModel()
 ```
 
+## Adam plotting
+
+```text
+PlotConfig = {
+    update_every = 10 : int,             # Redraw interval in completed epochs; >= 1.
+    gradient_every = 1 : int,            # Gradient sample interval; >= 1.
+    ci_vs_epoch = True : bool,
+    gradient_heatmap = True : bool,
+    ci_vs_p = False : bool,
+    p_vs_epoch = False : bool,
+    gradient_mode = "magnitude" | "signed", # Default magnitude; signed needs real params.
+    gradient_scale = "log" | "linear",    # Default log; signed/log is symmetric log.
+    p_component = None : int | None,     # Required component index for tuple/vector p.
+    display = True : bool               # False: render for export without showing a window.
+}
+```
+
+```python
+from optimizer import AdamPlotter
+
+plotter = AdamPlotter(update_every=10, gradient_every=1)
+optimizer = generateOptimizer(model, optimConfig, objective=computeCI,
+                              graphingPolicy=plotter)
+history = optimizer.train(100, showProgress=True)
+```
+
+- Redraw the first completed update, multiples of `update_every`, and the final
+  state. Record CI every update and gradients every `gradient_every`; slower
+  redraws do not discard data. One notebook display is updated in place without
+  clearing the cell or tqdm. Repeated train calls continue the same run.
+- Heatmap rows are scalar parameters flattened in `getParams()` order. Tensor
+  names and `[start:stop)` ranges mark the rows. Colors show the gradient used
+  for that update, before Adam's momentum/scaling. Actual weight motion also
+  depends on learning rate, moments, and weight decay.
+- Log/magnitude colors show absolute gradients. Computed zeros use the lowest
+  color; unused (`None`) gradients are gray. Signed colors preserve sign.
+- `plotter.gradientMatrix` is a detached CPU tensor `[parameter, sampled epoch]`.
+  `gradientEpochs` identifies columns; `parameterInfo` gives names, shapes, and
+  ranges. Sampling starts when attached; earlier gradients cannot be recreated.
+  `gradient_every>1` reduces storage. `gradient_heatmap=False` avoids gradient copies.
+- Optional p panels read `model.problemConfig['p']`; the objective must use that
+  value. Tuple/vector p requires `p_component`. Training records retain their
+  original p. A successful `refreshObjective()` also supplies the cached CI at
+  the new p, so the monitor shows the change at the same epoch without another
+  objective evaluation. Best-score lines break between objective versions.
+- Passing the same plotter to a different optimizer starts a new monitoring run.
+  Plot settings reject invalid intervals, non-bool toggles, and an empty panel
+  selection. Missing p or an invalid component fails before training when p
+  panels are enabled. Other optimizers use their own GraphingPolicy subclasses.
+
 ## Classes and fields
 
 ```text
@@ -163,6 +213,7 @@ Model(problemConfig)
     num_parameters : total scalar parameter count
     nv             : RBM visible count, equal to encoded input width
     parameterModules : Torch module roots used for tracked parameter replacement
+    parameterNames   : tensor names in getParams order (RBM supplies these)
 
 Optimizer(model, optimConfig, *, objective=None,
           continuationPolicy=None, graphingPolicy=None)  # abstract
@@ -179,6 +230,8 @@ Optimizer(model, optimConfig, *, objective=None,
         adam             : native torch.optim.Adam
         parameters       : current live tensors
         bestValue        : incumbent score, None until evaluated
+        currentValue     : most recently scored live objective
+        currentP         : p used for currentValue, copied without its graph
         objectiveVersion : objective-refresh counter, initially 0
         lastGradients    : gradients of the last successful update, or None
     BeeOptimizer  : owns sites, recruits, and their scores
@@ -255,11 +308,12 @@ are untouched. Backprop mode retains the gradient calculation and marks even
 constant gradients as tracked update inputs. Unused parameters are skipped;
 all-unused/detached objectives and sparse gradients raise `RuntimeError`.
 
-Adam returns the appended record (all values numeric):
+Adam returns the appended record (numeric values, plus scalar/tuple/None p):
 
 ```text
-{epoch, objective_version, objective_before, objective, best_objective, loss}
+{epoch, objective_version, p, objective_before, objective, best_objective, loss}
 loss = -objective                       # Post-update value, for analysis.
+p = model.problemConfig.get("p")         # Detached snapshot before continuation runs.
 ```
 
 The first step evaluates the current weights as the initial incumbent. Better
@@ -313,8 +367,8 @@ appending history, rewriting earlier records, or invoking policies.
 
 Adam rescoring uses the current model configuration/buffers for both candidates,
 including p; incumbent weights are copied into that current context. Commit the
-best model/score and increment objectiveVersion only after both evaluations
-succeed. A tie retains incumbent weights. Keep current weights and Adam moments.
+best model/score, currentValue/currentP, and increment objectiveVersion only after
+both evaluations succeed. A tie retains incumbent weights. Keep current weights and Adam moments.
 On failure the cached best/version stay unchanged; fix or restore the objective
 and refresh again before continuing. Parameter structure must remain fixed.
 Bee/PSO implementations remain pending.
@@ -361,7 +415,7 @@ GraphingPolicy.finish(optimizer) -> None
     Finalize the display; default no-op. Tolerate partial setup.
 ```
 
-Both policies are optional. Bounds, continuation triggers, plot toggles, and
-refresh scheduling belong to their future policy implementations. Detailed
+Both policies are optional. AdamPlotter implements the plot toggles and refresh
+intervals above. Bounds and continuation triggers remain future policy settings. Detailed
 history fields, tuning targets, FF/Schmidt construction, and channel integration
 remain deferred. The legacy CITrainer stays separate from this interface.

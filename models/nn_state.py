@@ -22,6 +22,7 @@ class Model():
             Within each network, order follows that network's parameters().
         num_parameters: Total scalar parameter count computed at construction.
         parameterModules: Torch module roots for graph-preserving replacement.
+        parameterNames: Names aligned with params, used for gradient plot labels.
     """
 
     def __init__(self, problemConfig):
@@ -80,6 +81,11 @@ class Model():
                 parameter
                 for name in self.model.networks
                 for parameter in getattr(self.model, name).parameters()
+            ]
+            self.parameterNames = [
+                f'{network}.{name}'
+                for network in self.model.networks
+                for name, _ in getattr(self.model, network).named_parameters()
             ]
         else:
             raise NotImplementedError('Only the RBM model constructor is implemented yet.')

@@ -30,7 +30,8 @@ class AdamOptimizer(Optimizer):
     it requires model.replaceParams(tensors). No gradient is recomputed by Adam.
 
     Fields: adam is the native optimizer; parameters are current live tensors;
-    bestValue is the incumbent's score (None before evaluation); objectiveVersion
+    bestValue is the incumbent's score (None before evaluation); currentValue/currentP
+    cache the scored live objective and its detached p. objectiveVersion
     increments after successful refresh. lastGradients contains the last successful
     update's pre-update gradients (tracked tensors in backprop mode).
     """
@@ -76,6 +77,8 @@ class AdamOptimizer(Optimizer):
                   if key not in ('optimizerType', 'backprop_through_updates')}
         self.adam = torch.optim.Adam(parameters, differentiable=self.backpropThroughUpdates, **kwargs)
         self.bestValue = None
+        self.currentValue = None
+        self.currentP = None
         self.objectiveVersion = 0
         self.lastGradients = None
 
@@ -89,12 +92,14 @@ class AdamOptimizer(Optimizer):
         Invalid score/gradient/updated parameter: FloatingPointError.
 
         Append one record only after the whole update succeeds: epoch,
-        objective_version, objective_before, objective, best_objective, loss=-objective.
+        objective_version, p, objective_before, objective, best_objective, loss=-objective.
+        p is captured before continuation; tensors become scalar/tuple metadata.
         step() owns epoch increments and policy hooks. Errors propagate without
         rollback; after an update/post-evaluation failure native state may have
         advanced. Recover from getBestModel()/updateOptimConfig when needed.
         """
         self._check_parameter_references()
+        p_value = self._p_snapshot()
         self.adam.zero_grad(set_to_none=True)
         before = self._evaluate(self.model, with_grad=True)
         if not before.requires_grad:
@@ -118,10 +123,11 @@ class AdamOptimizer(Optimizer):
         if after_value > best_value:
             best_model, best_value = self._snapshot(self.model), after_value
         self.bestModel, self.bestValue = best_model, best_value
+        self.currentValue, self.currentP = after_value, p_value
         self.lastGradients = gradients
         record = dict(epoch=self.epoch + 1, objective_version=self.objectiveVersion,
                       objective_before=before_value, objective=after_value,
-                      best_objective=best_value, loss=-after_value)
+                      best_objective=best_value, loss=-after_value, p=p_value)
         self.history.append(record)
         return record
 
@@ -131,12 +137,14 @@ class AdamOptimizer(Optimizer):
         Preserve live parameters and Adam moments, epoch, and earlier records.
         Copy the current model's config/buffers before loading incumbent weights,
         so a saved old p is not accidentally used. Strictly better current score
-        wins; ties keep incumbent weights. Commit bestValue/bestModel and advance
-        objectiveVersion only when both finite evaluations succeed. On failure
+        wins; ties keep incumbent weights. Commit bestValue/bestModel and
+        currentValue/currentP, then advance objectiveVersion, only after both
+        finite evaluations succeed. On failure
         leave those fields unchanged; fix/restore the objective and refresh again
         before continuing. No backward, native step, or policy hook is called.
         """
         self._check_parameter_references()
+        p_value = self._p_snapshot()
         candidate = self._snapshot(self.model)
         with torch.no_grad():
             for destination, source in zip(candidate.getParams(), self.bestModel.getParams()):
@@ -146,7 +154,23 @@ class AdamOptimizer(Optimizer):
         if current_value > incumbent_value:
             candidate, incumbent_value = self._snapshot(self.model), current_value
         self.bestModel, self.bestValue = candidate, incumbent_value
+        self.currentValue, self.currentP = current_value, p_value
         self.objectiveVersion += 1
+
+    def _p_snapshot(self):
+        """Copy p from the model's problem config into scalar/tuple metadata.
+
+        None means p is not supplied. Detach tensors so logging never retains
+        their graph. Capture before training/refresh, before continuation hooks
+        can change p. The objective must actually use this config value for p.
+        """
+        value = getattr(self.model, 'problemConfig', {}).get('p')
+        if isinstance(value, torch.Tensor):
+            value = value.detach().cpu()
+            return float(value) if value.ndim == 0 else tuple(value.reshape(-1).tolist())
+        if isinstance(value, (tuple, list)):
+            return tuple(float(v.detach()) if isinstance(v, torch.Tensor) else float(v) for v in value)
+        return None if value is None else float(value)
 
     def detachUpdateGraph(self):
         """Start a new backpropagation window, retaining weights and Adam moment values.

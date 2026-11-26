@@ -1,4 +1,4 @@
-"""Extension point for graphing; plotting implementations live separately."""
+"""Graphing interface; AdamPlotter supplies Adam-specific monitoring."""
 from abc import ABC, abstractmethod
 
 
@@ -27,7 +27,8 @@ class GraphingPolicy(ABC):
         The backend has appended its history record and epoch is incremented.
         If continuation changed p, the live scores now belong to the new p,
         while that step's record describes the preceding update at the old p.
-        A future plot/history schema must preserve that distinction.
+        Keep those p/CI pairs separate; AdamPlotter records the completed update
+        and observed objective refresh as distinct points.
 
         Return None; the return value is ignored. Avoid mutating models, cached
         scores, epoch, or history. Exceptions propagate to the training caller.
