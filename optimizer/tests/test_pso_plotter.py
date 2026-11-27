@@ -51,7 +51,7 @@ class PSOPlotterTests(unittest.TestCase):
         torch.testing.assert_close(plotter.ciDensity.sum(dim=1), torch.ones(3, dtype=torch.float64))
         lines = plotter.axes['ci'].get_lines()
         current = torch.as_tensor(lines[0].get_ydata())
-        best = torch.as_tensor(lines[-1].get_ydata())
+        best = torch.as_tensor(next(line for line in lines if line.get_label() == 'Best CI').get_ydata())
         torch.testing.assert_close(current, torch.tensor([0., -1., -4.], dtype=torch.float64))
         torch.testing.assert_close(best, torch.zeros(3, dtype=torch.float64))
 

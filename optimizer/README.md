@@ -266,8 +266,10 @@ PlotConfig = {
     gradient_every = 1 : int,            # Gradient sample interval; >= 1.
     ci_vs_epoch = True : bool,
     gradient_heatmap = True : bool,
-    ci_vs_p = False : bool,
-    p_vs_epoch = False : bool,
+    ci_vs_p = False : bool,             # Best CI at each p; explicit before/after p changes.
+    p_vs_epoch = False : bool,          # Recorded p schedule, including same-epoch changes.
+    zoomed_in = False : bool,           # Thin near-zero copy below each enabled CI plot.
+    zoom_ci_limits = (-1e-5, 1e-5) : (float, float), # Finite ordered CI range containing zero.
     gradient_mode = "magnitude" | "signed", # Default magnitude; signed needs real params.
     gradient_scale = "log" | "linear",    # Default log; signed/log is symmetric log.
     p_component = None : int | None,     # Required component index for tuple/vector p.
@@ -308,6 +310,64 @@ history = optimizer.train(100, showProgress=True)
   selection. Missing p or an invalid component fails before training when p
   panels are enabled. Other optimizers use their own GraphingPolicy subclasses.
 
+## Continuation plots: Adam, PSO and Bees
+
+All three plotters accept the same optional settings:
+
+```python
+ci_vs_p=True, p_vs_epoch=True, p_component=None
+```
+
+Both panels default to False and use `update_every`. Scalar p needs no component;
+tuple/vector p requires a valid zero-based `p_component`. Missing/invalid p fails
+before training when a p panel is enabled. Plotting never evaluates CI.
+
+- **CI vs p:** blue segments show best-CI progress at a fixed p/objective version.
+  Orange dashed links join recorded before/after scores at a p-change epoch;
+  open circles mark the old score and triangles mark the rescored new score.
+  A star marks the latest best CI at its current p. Best scores belong to their
+  own p; no global maximum is carried across different problem configurations.
+  Negative best-CI observations use **x** instead of circular/triangle/star
+  markers, including before/after p changes and the latest best. Population
+  markers keep their existing shapes and colors.
+- **Population samples:** PSO includes every recorded particle score; Bees include
+  every recorded forager, scout and restart trial. Each sample keeps its original
+  p. Refreshed populations use their newly evaluated scores. Bee markers retain
+  their site colors. These samples are shown whenever `ci_vs_p=True`, independently
+  of the epoch-panel `ci_distribution` toggle. `ci_limits` applies to both swarm CI panels.
+- **p vs epoch:** a step curve shows the actual p schedule, including multiple
+  changes at one epoch. Orange markers identify changes. A hollow red circle
+  marks the **highest observed p with best CI > 0**. Ties use its last positive
+  observation; exactly zero is excluded. If all recorded CI is nonpositive,
+  no red circle is drawn. This marks an observed threshold, not an extrapolation.
+
+Every CI plot has an opaque horizontal line at CI=0, including Bee candles.
+Automatic overview limits include zero; explicit `ci_limits` remain authoritative.
+
+```python
+zoomed_in=True, zoom_ci_limits=(-1e-5, 1e-5)
+```
+
+`zoomed_in` defaults to False. True adds a thin strip below each enabled main
+CI-vs-epoch/CI-vs-p panel, sharing its x axis. It renders the **same observations,
+colors, markers, curves and histogram bins**, with only the CI range changed.
+The default window is ±1e-5 bits; choose `zoom_ci_limits` to adjust it. The pair
+must be finite, ordered, and include zero (an endpoint may be zero). The strip's
+range is independent of overview `ci_limits`. Legends and long vertical p labels
+stay in the overview. No extra CI calls or training steps occur. Disabled CI
+panels stay disabled; candle/weight/gradient panels do not get additional strips.
+Zoom axes are `ci_vs_epoch_zoom` (Adam) / `ci_zoom` (PSO/Bee), and `ci_vs_p_zoom`.
+
+`plotter.pRecords` contains the best-CI points used by both panels: `epoch`, `p`,
+`best_objective`, `objective_version`, and `event` (`initial`, `update`, `refresh`).
+It merges backend records with saved continuation summaries, so attaching after
+training recovers earlier policy-driven p changes, including Adam's post-change
+best scores. Derivation refreshes on redraw; source records collect every update.
+Without a recorded before/after pair, a new p stage starts without an invented
+transition. Repeated p values keep their chronological observations; epochs are
+not pooled into histogram columns. Both panels update in the monitor's existing
+figure beside tqdm.
+
 ## Bee plotting
 
 ```text
@@ -318,6 +378,11 @@ BeePlotConfig = {
     ci_style = "points" | "density",      # Default "points": each marker uses its own site's color.
     ci_bins = 60 : int,                  # Histogram bins; >= 2.
     ci_limits = None : (float, float) | None, # Fixed (low, high) CI limits; otherwise automatic.
+    ci_vs_p = False : bool,             # All candidate CI at its own p, with best-CI/p-change trace.
+    p_vs_epoch = False : bool,          # Recorded p schedule.
+    p_component = None : int | None,    # Component index for tuple/vector p; scalar needs none.
+    zoomed_in = False : bool,           # Thin near-zero strips below enabled main CI panels.
+    zoom_ci_limits = (-1e-5, 1e-5) : (float, float), # Ordered, finite, includes zero.
     weight_bands = True : bool,          # Mean-weight color / variance thickness panel.
     best_weight_background = True : bool, # Row colors from historical best_position.
     weight_population = "candidates" | "sites", # Default "candidates"; explained below.
@@ -498,6 +563,11 @@ PSOPlotConfig = {
     particle_trajectories = False : bool, # Optional individual CI curves, preserving particle IDs.
     ci_bins = 60 : int,                 # Number of CI bins; >= 2.
     ci_limits = None : (float, float) | None, # Fixed CI display range, or all observed values.
+    ci_vs_p = False : bool,            # Every particle CI at its own p, plus best-CI/p-change trace.
+    p_vs_epoch = False : bool,         # Recorded p schedule.
+    p_component = None : int | None,   # Component index for tuple/vector p; scalar needs none.
+    zoomed_in = False : bool,          # Thin near-zero strips below enabled CI panels.
+    zoom_ci_limits = (-1e-5, 1e-5) : (float, float), # Ordered, finite, includes zero.
     weight_bands = True : bool,         # Mean-weight colors and variance thickness.
     best_weight_background = False : bool, # Row background = best-so-far weight at each epoch.
     parameter_tensor = None : str | None, # Exact tensor name from optimizer.parameterInfo.
@@ -594,6 +664,9 @@ Optimizer(model, optimConfig, *, objective=None,
     bestModel      : independent best-candidate snapshot
     epoch          : completed backend-update count, initially 0
     history        : accumulated records, initially []
+    continuationHistory : short initial/update/p_step summaries for continuation
+    pHistory       : successful p changes, including predicted/actual CI
+    pGradientEvaluations : extra objective calls used for fixed-weight dCI/dp
     continuationPolicy : optional continuation object, held by reference
     graphingPolicy     : optional display object, held by reference
 
@@ -835,7 +908,7 @@ swarm tensors or reseed it by modifying the live weights; rebuild when needed.
 ### `step()` — shared lifecycle
 
 ```text
-_step() -> epoch += 1 -> continuation.afterStep() -> graphing.afterStep()
+_step() -> epoch += 1 -> continuation.checkIf_step(summaries) -> updateP if Δp > 0 -> graphing.afterStep()
 ```
 
 Return the backend result unchanged. Failure cases:
@@ -935,11 +1008,10 @@ optimizer = optimizer.updateOptimConfig({"optimizerType": "Adam", "lr": 1e-3})
 ## Policy contracts
 
 ```text
-ContinuationPolicy.afterStep(optimizer) -> None
-    Read the completed update after epoch increments.
-    On changing p: rebuild the objective's channel/Kraus operators, then call
-    refreshObjective() before returning. Config edits alone do neither.
-    Do not take another update or rewrite completed history.
+ContinuationPolicy.checkIf_step(history) -> float
+    Read short ContinuationSummary records and return a nonnegative p increment.
+    The optimizer applies it through updateP(), refreshes scores, and logs the change.
+    No policy (or a zero increment) leaves p unchanged.
 
 GraphingPolicy.start(optimizer) -> None
     Prepare/reuse the display before train(); default no-op.
@@ -952,7 +1024,7 @@ GraphingPolicy.finish(optimizer) -> None
     Finalize the display; default no-op. Tolerate partial setup.
 ```
 
-Both policies are optional. AdamPlotter, BeePlotter, and PSOPlotter implement the plot toggles
-and refresh intervals above. Continuation rules, tuning targets, FF/Schmidt
-construction, and channel integration remain deferred. The legacy CITrainer stays
-separate from this interface.
+Both policies are optional. AdamPlotter, BeePlotter, and PSOPlotter implement the
+plot toggles above. [Continuation policy configuration and logs](continuation_policy/README.md)
+document NaivePolicy, GradPolicy, and the model's optional updateP/channel hook.
+FF/Schmidt construction and tuning remain deferred. The legacy CITrainer stays separate.

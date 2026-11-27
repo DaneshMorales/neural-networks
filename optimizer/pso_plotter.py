@@ -7,6 +7,9 @@ import weakref
 import torch
 
 from .graphing_policy import GraphingPolicy
+from .continuation_plots import (draw_ci_vs_p, draw_p_vs_epoch, merge_p_records,
+                                 select_p, summary_records, validate_p_component,
+                                 ci_zero_line, style_ci_zoom, validate_zoom_limits)
 
 
 class PSOPlotter(GraphingPolicy):
@@ -20,6 +23,7 @@ class PSOPlotter(GraphingPolicy):
     weight, behind the mean/variance band, using the same weight color scale.
 
     records: independent CPU copies of plot fields, including initial/refresh events.
+    pRecords: merged best-CI/p observations, including saved continuation summaries.
     parameterInfo: named tensor shapes and flattened ranges from PSOOptimizer.
     visibleParameters/pageCount: displayed global indices and available page count.
     ciDensity/ciBinEdges/ciEpochs: last-rendered fraction per CI bin and its coordinates.
@@ -29,6 +33,8 @@ class PSOPlotter(GraphingPolicy):
 
     def __init__(self, *, update_every=10, ci_distribution=True,
                  particle_trajectories=False, ci_bins=60, ci_limits=None,
+                 ci_vs_p=False, p_vs_epoch=False, p_component=None,
+                 zoomed_in=False, zoom_ci_limits=(-1e-5, 1e-5),
                  weight_bands=True, best_weight_background=False,
                  parameter_tensor=None, parameter_range=None,
                  parameters_per_page=24, parameter_page=0, weight_limits=None,
@@ -46,6 +52,14 @@ class PSOPlotter(GraphingPolicy):
         parameter_tensor is an exact tensor name or None. parameter_range is a
         GLOBAL flat [start, stop) integer range intersected with that tensor.
         Bounds/names/page are checked when binding, before train() takes a step.
+        ci_vs_p: show every recorded particle CI at its actual p, with best-CI
+            training segments, explicit p-change links, and a latest-best star.
+        p_vs_epoch: show the recorded p schedule. Both default False, share
+            update_every, and require scalar p or a valid p_component index.
+            ci_limits applies to both CI panels. No extra CI evaluations.
+        zoomed_in: add a thin copy below each enabled CI panel, sharing its x axis
+            and plotted data. zoom_ci_limits defaults to (-1e-5, 1e-5) and must
+            be a finite ordered interval containing zero. Defaults to False.
 
         Draw the first update, multiples of update_every, and the final state.
         Record every epoch independently of redraws. Repeated train calls resume
@@ -59,12 +73,18 @@ class PSOPlotter(GraphingPolicy):
             self._integer('parameters_per_page', parameters_per_page, 1)
         elif parameter_page != 0:
             raise ValueError('parameter_page must be 0 when parameters_per_page=None.')
-        for value in [ci_distribution, particle_trajectories, weight_bands, best_weight_background, display]:
+        for value in [ci_distribution, particle_trajectories, weight_bands, best_weight_background,
+                      ci_vs_p, p_vs_epoch, zoomed_in, display]:
             if not isinstance(value, bool):
                 raise TypeError('Panel toggles and display must be bool.')
-        if not any([ci_distribution, particle_trajectories, weight_bands]):
+        if not any([ci_distribution, particle_trajectories, weight_bands, ci_vs_p, p_vs_epoch]):
             raise ValueError('Enable at least one PSO plot panel.')
         self._validate_selection(parameter_tensor, parameter_range)
+        validate_p_component(p_component)
+        self.zoomed_in = zoomed_in
+        self.zoom_ci_limits = validate_zoom_limits(zoom_ci_limits)
+        self.ci_vs_p, self.p_vs_epoch, self.p_component = ci_vs_p, p_vs_epoch, p_component
+        self.pRecords, self._summary_records, self._summary_index = [], [], 0
         self.update_every, self.ci_bins = update_every, ci_bins
         self.ci_distribution, self.particle_trajectories = ci_distribution, particle_trajectories
         self.weight_bands, self.display = weight_bands, display
@@ -162,10 +182,13 @@ class PSOPlotter(GraphingPolicy):
             return
         if optimizer.optimConfig.get('optimizerType') != 'PSO' or not hasattr(optimizer, 'refreshHistory'):
             raise TypeError('PSOPlotter requires PSOOptimizer.')
+        if self.ci_vs_p or self.p_vs_epoch:
+            select_p(getattr(optimizer.model, 'problemConfig', {}).get('p'), self.p_component)
         info = deepcopy(optimizer.parameterInfo)
         selected, visible = self._selection(info, self.parameter_tensor, self.parameter_range, self.parameter_page)
         self.parameterInfo, self._selected, self.visibleParameters = info, selected, visible
         self.records = []
+        self.pRecords, self._summary_records, self._summary_index = [], [], 0
         self._history_index, self._refresh_index, self._initial_seen = 0, 0, False
         self._dirty, self._last_render_epoch, self._epoch = True, None, optimizer.epoch
         self.renderCount, self._handle = 0, None
@@ -196,6 +219,12 @@ class PSOPlotter(GraphingPolicy):
             self._dirty = True
         self._history_index, self._refresh_index = len(optimizer.history), len(optimizer.refreshHistory)
         self._epoch = optimizer.epoch
+        if self.ci_vs_p or self.p_vs_epoch:
+            history = getattr(optimizer, 'continuationHistory', ())
+            summaries = summary_records(history[self._summary_index:])
+            self._summary_records.extend(summaries)
+            self._summary_index = len(history)
+            self._dirty = self._dirty or bool(summaries)
 
     def _selection(self, info, tensor, parameter_range, page):
         """Return all filtered global indices and the selected page; reject empty views."""
@@ -244,6 +273,16 @@ class PSOPlotter(GraphingPolicy):
             self.axes['ci'] = self.figure.add_subplot(self._grid[row, 0])
             self._colorbar_axes['ci'] = self.figure.add_subplot(self._grid[row, 1])
             row += 1
+            if self.zoomed_in:
+                self.axes['ci_zoom'] = self.figure.add_subplot(self._grid[row, 0], sharex=self.axes['ci'])
+                row += 1
+        for name, enabled in [('ci_vs_p', self.ci_vs_p), ('p_vs_epoch', self.p_vs_epoch)]:
+            if enabled:
+                self.axes[name] = self.figure.add_subplot(self._grid[row, 0])
+                row += 1
+                if name == 'ci_vs_p' and self.zoomed_in:
+                    self.axes[name+'_zoom'] = self.figure.add_subplot(self._grid[row, 0], sharex=self.axes[name])
+                    row += 1
         if self.weight_bands:
             self.axes['weight_bands'] = self.figure.add_subplot(self._grid[row, 0])
             self._colorbar_axes['weight_bands'] = self.figure.add_subplot(self._grid[row, 1])
@@ -254,6 +293,14 @@ class PSOPlotter(GraphingPolicy):
     def _panel_heights(self):
         """Reserve enough vertical space per visible parameter row, including on short pages."""
         heights = [3.3] if self.ci_distribution or self.particle_trajectories else []
+        if heights and self.zoomed_in:
+            heights.append(1.3)
+        if self.ci_vs_p:
+            heights.append(3.3)
+            if self.zoomed_in:
+                heights.append(1.3)
+        if self.p_vs_epoch:
+            heights.append(2.0)
         if self.weight_bands:
             heights.extend([max(2.4, 0.19 * len(self.visibleParameters)), 0.55])
         return heights
@@ -267,29 +314,53 @@ class PSOPlotter(GraphingPolicy):
         self.figure.set_size_inches(11.5, sum(heights), forward=True)
         self._grid.set_height_ratios(heights)
         latest = self._latest_rows()
+        if self.ci_vs_p or self.p_vs_epoch:
+            self.pRecords = merge_p_records(self.records, self._summary_records)
         for name, axis in self.axes.items():
+            if name.endswith('_zoom'):
+                continue
             axis.clear()
             if name == 'ci':
                 self._draw_ci(axis, latest)
+            elif name == 'ci_vs_p':
+                draw_ci_vs_p(axis, self.pRecords, component=self.p_component, population=self.records,
+                             sample_key='particle_objectives', ci_limits=self.ci_limits)
+            elif name == 'p_vs_epoch':
+                draw_p_vs_epoch(axis, self.pRecords, component=self.p_component)
             else:
                 self._draw_weights(axis, latest)
-            axis.set_xlim(-0.5, max(0.5, self._epoch + 0.5))
-            axis.set_xlabel('Epoch')
-            axis.xaxis.set_major_locator(MaxNLocator(integer=True))
+            if name != 'ci_vs_p':
+                axis.set_xlim(-0.5, max(0.5, self._epoch + 0.5))
+                axis.set_xlabel('Epoch')
+                axis.xaxis.set_major_locator(MaxNLocator(integer=True))
+        for name in ('ci', 'ci_vs_p'):
+            if name+'_zoom' not in self.axes:
+                continue
+            axis = self.axes[name+'_zoom']
+            axis.clear()
+            if name == 'ci':
+                self._draw_ci(axis, latest, colorbar=False)
+            else:
+                draw_ci_vs_p(axis, self.pRecords, component=self.p_component, population=self.records,
+                             sample_key='particle_objectives', ci_limits=self.ci_limits)
+            axis.set_xlim(self.axes[name].get_xlim())
+            style_ci_zoom(axis, self.zoom_ci_limits)
         self.figure.canvas.draw()
         self._publish()
         self.renderCount += 1
         self._last_render_epoch, self._dirty = self._epoch, False
 
-    def _draw_ci(self, axis, latest):
-        """Draw fractions per CI bin plus best curve; separate objective versions."""
+    def _draw_ci(self, axis, latest, *, colorbar=True):
+        """Draw CI/best curves; the zoom uses colorbar=False to keep the overview's scale."""
         from matplotlib.colors import LinearSegmentedColormap, LogNorm, Normalize
         import matplotlib.pyplot as plt
         axis.set(title='Swarm CI distribution and best CI', ylabel='CI (bits)')
-        self._colorbar_axes['ci'].set_visible(self.ci_distribution and bool(latest))
+        if colorbar:
+            self._colorbar_axes['ci'].set_visible(self.ci_distribution and bool(latest))
         if not latest:
             axis.text(0.5, 0.5, 'No CI samples yet', ha='center', transform=axis.transAxes)
             self.ciDensity, self.ciBinEdges, self.ciEpochs = torch.empty((0, self.ci_bins)), None, []
+            ci_zero_line(axis, include_zero=self.ci_limits is None)
             return
         if self.ci_distribution:
             values = torch.cat([row['particle_objectives'] for row in self.records])
@@ -312,7 +383,8 @@ class PSOPlotter(GraphingPolicy):
             x_edges = torch.arange(self.ciEpochs[0] - 0.5, self.ciEpochs[-1] + 1.5, dtype=torch.float64)
             image = axis.pcolormesh(x_edges.numpy(), self.ciBinEdges.numpy(), colors.numpy(),
                                    shading='flat', cmap=cmap, norm=norm, rasterized=True)
-            self._colorbar('ci', image, 'Swarm fraction per CI bin')
+            if colorbar:
+                self._colorbar('ci', image, 'Swarm fraction per CI bin')
             axis.set_ylim(low, high)
         epochs, best, particles = [], [], []
         version = None
@@ -333,6 +405,7 @@ class PSOPlotter(GraphingPolicy):
         if self.particle_trajectories:
             axis.plot(epochs, torch.stack(particles).numpy(), color='#4c647a', alpha=0.16, linewidth=0.5)
         axis.plot(epochs, best, color='#d97706', linewidth=1.6, marker='.', markersize=3, label='Best CI')
+        ci_zero_line(axis, include_zero=self.ci_limits is None)
         axis.legend(loc='best')
         axis.grid(alpha=0.12)
 

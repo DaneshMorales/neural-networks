@@ -1,6 +1,12 @@
 """Training lifecycle shared by all backends; no update algorithm lives here."""
 from abc import ABC, abstractmethod
 from copy import deepcopy
+from math import isfinite
+from numbers import Real
+
+import torch
+
+from .continuation_policy import ContinuationSummary
 
 
 class Optimizer(ABC):
@@ -13,9 +19,12 @@ class Optimizer(ABC):
         bestModel: Independent snapshot of the best candidate at this objective.
             Initially an unevaluated copy; maintained by _step/refreshObjective.
         epoch: Number of completed backend updates. Only step() increments it.
-        history: List of records appended by the backend. Its schema is pending.
+        history: Backend records, documented on each subclass and paired with p.
         continuationPolicy, graphingPolicy: Optional policy objects, shared by
             reference with the caller. Neither is copied or reset here.
+        continuationHistory: Short initial/update/p_step summaries for the policy.
+        pHistory: Successful p-change logs, including predicted and actual CI.
+        pGradientEvaluations: Extra objective calls used for fixed-weight dCI/dp.
 
     Subclasses own candidate evaluation, best-model selection, history records,
     and any population or cached scores. This class owns iteration and hooks.
@@ -33,7 +42,8 @@ class Optimizer(ABC):
             objective: Optional objective(model) scalar to maximize. No default CI.
                 Adam requires a Torch scalar whose backward() computes
                 model-parameter gradients.
-            continuationPolicy: Optional object implementing afterStep(optimizer).
+            continuationPolicy: Optional ContinuationPolicy.checkIf_step(history).
+                It returns a p increment; the optimizer applies it and rescores.
             graphingPolicy: Optional object implementing start/afterStep/finish.
 
         Construction copies optimConfig, keeps the model and policies by reference,
@@ -47,6 +57,9 @@ class Optimizer(ABC):
         self.epoch = 0
         self.history = []
         self.bestModel = deepcopy(model)
+        self.continuationHistory = []
+        self.pHistory = []
+        self.pGradientEvaluations = 0
 
     @abstractmethod
     def _step(self):
@@ -92,8 +105,9 @@ class Optimizer(ABC):
     def step(self):
         """Run one update, then continuation and graphing; return the backend result.
 
-        Order: _step() -> epoch += 1 -> continuation.afterStep -> graphing.afterStep.
+        Order: _step() -> epoch += 1 -> continuation decision/updateP -> graphing.
         _step owns bestModel selection and the completed-update history record.
+        No policy: no continuation checks, gradients, p updates or rescoring.
 
         Failure cases:
             _step raises: do not increment epoch or run afterStep hooks.
@@ -102,13 +116,147 @@ class Optimizer(ABC):
         All exceptions propagate without rollback. Direct step() calls do not invoke
         GraphingPolicy.start/finish; those wrap train() calls only.
         """
+        previous = None
+        if callable(getattr(self.continuationPolicy, 'checkIf_step', None)):
+            previous = (self.epoch, self._scalarP(self.model.problemConfig.get('p')),
+                        getattr(self, 'bestValue', None))
         result = self._step()
         self.epoch += 1
-        if self.continuationPolicy is not None:
-            self.continuationPolicy.afterStep(self)
+        self._runContinuation(previous)
         if self.graphingPolicy is not None:
             self.graphingPolicy.afterStep(self)
         return result
+
+    def _runContinuation(self, previous):
+        """Supply small summaries, validate Δp, then apply it before graphing.
+
+        Initial CI comes from the backend's already-scored starting state.
+        Policy checks receive an immutable tuple of frozen summaries. Only the
+        optimizer appends to these logs. Old afterStep-only hooks remain accepted
+        for existing callers; they retain responsibility for their own p changes.
+        """
+        policy = self.continuationPolicy
+        if policy is None:
+            return
+        if not callable(getattr(policy, 'checkIf_step', None)):
+            policy.afterStep(self)
+            return
+        if not self.continuationHistory:
+            epoch, p, ci = previous
+            if ci is None:
+                initial = getattr(self, 'initialState', None)
+                ci = initial['best_objective'] if initial is not None else self.history[-1]['objective_before']
+            self.continuationHistory.append(ContinuationSummary(
+                epoch, p, ci, event='initial', objective_version=self.objectiveVersion))
+        gradient = self.getPGradient() if policy.needs_p_gradient else None
+        current = ContinuationSummary(self.epoch, self._scalarP(self.currentP), self.bestValue,
+                                      gradient, objective_version=self.objectiveVersion)
+        self.continuationHistory.append(current)
+        step = policy.checkIf_step(tuple(self.continuationHistory))
+        if isinstance(step, bool) or not isinstance(step, Real):
+            raise TypeError('checkIf_step(history) must return a real p increment, not a bool or tensor.')
+        if not isfinite(step) or step < 0:
+            raise ValueError('checkIf_step(history) must return a finite, nonnegative p increment.')
+        if step > 0:
+            self.updateP(current.p + float(step))
+
+    def updateP(self, p):
+        """Set an absolute scalar p, refresh all backend scores, and log the change.
+
+        Call model.updateP(p) when supplied (it must also rebuild cached Kraus
+        operators); otherwise assign model.problemConfig['p']. In that case the
+        objective must construct its channel from that value on every call, as
+        Playground.computeCI does. Never restore old-p incumbent scores.
+
+        A successful change preserves weights/search state, advances the backend's
+        objective version, and adds pHistory plus a 'p_step' continuation summary.
+        Equal p does nothing. On failure restore p through the same model hook;
+        backend refresh failures already preserve cached scores. Exceptions propagate.
+        """
+        p = self._scalarP(p)
+        old_p = self.model.problemConfig['p']
+        before_p = self._scalarP(old_p)
+        if p == before_p:
+            return
+        before_ci = getattr(self, 'bestValue', None)
+        gradient = None
+        if self.continuationHistory:
+            latest = self.continuationHistory[-1]
+            if latest.epoch == self.epoch and latest.p == before_p:
+                gradient = latest.dci_dp
+        try:
+            self._setModelP(self.model, p)
+            self.refreshObjective()
+        except Exception:
+            self._setModelP(self.model, old_p)
+            raise
+        after_p = self._scalarP(self.currentP)
+        increment = after_p - before_p
+        predicted = None if gradient is None or before_ci is None else before_ci + gradient*increment
+        self.pHistory.append(dict(epoch=self.epoch, p_before=before_p, p_after=after_p,
+                                  p_step=increment, ci_before=before_ci, ci_after=self.bestValue,
+                                  dci_dp=gradient, predicted_ci=predicted,
+                                  objective_version=self.objectiveVersion))
+        self.continuationHistory.append(ContinuationSummary(
+            self.epoch, after_p, self.bestValue, event='p_step', objective_version=self.objectiveVersion))
+
+    def getPGradient(self):
+        """Return partial dCI/dp at bestModel's fixed weights, using one extra CI call.
+
+        Use an independent, frozen-weight copy and a fresh scalar Torch p. Its
+        model.updateP hook, if present, must preserve p's graph while rebuilding
+        the channel. The objective must return a finite Torch scalar connected to
+        p. Disconnected/nonfinite derivatives raise; a computed zero is valid.
+        Do not change live weights, parameter .grad fields, or Adam update graphs.
+        This is NOT a derivative through the optimization/training trajectory.
+        """
+        if getattr(self, 'bestValue', None) is None:
+            raise RuntimeError('Evaluate/train the optimizer before requesting dCI/dp.')
+        p_value = self._scalarP(self.currentP)
+        if self._scalarP(self.model.problemConfig.get('p')) != p_value:
+            raise RuntimeError('p changed without refreshObjective(); refresh before requesting dCI/dp.')
+        probe = self.getBestModel()
+        parameters = list(probe.getParams())
+        for parameter in parameters:
+            parameter.requires_grad_(False)
+        with torch.enable_grad():
+            p = torch.tensor(p_value, dtype=torch.float64, device=parameters[0].device, requires_grad=True)
+            self._setModelP(probe, p)
+            self.pGradientEvaluations += 1
+            value = self.objective(probe)
+            if not isinstance(value, torch.Tensor) or not value.is_floating_point() or value.ndim != 0:
+                raise TypeError('dCI/dp requires objective(model) to return a real scalar Torch tensor.')
+            if not torch.isfinite(value):
+                raise FloatingPointError('CI is nonfinite while computing dCI/dp.')
+            if not value.requires_grad:
+                raise RuntimeError('CI must keep its Torch graph to p; do not cast/detach p in the channel.')
+            gradient, = torch.autograd.grad(value, p, allow_unused=True)
+        if gradient is None:
+            raise RuntimeError('CI is disconnected from p; rebuild the channel using the supplied Torch p.')
+        if not torch.isfinite(gradient):
+            raise FloatingPointError('dCI/dp is nonfinite.')
+        return float(gradient.detach())
+
+    @staticmethod
+    def _setModelP(model, p):
+        """Route both live changes and gradient probes through the same channel hook."""
+        if callable(getattr(model, 'updateP', None)):
+            model.updateP(p)
+        else:
+            model.problemConfig['p'] = p
+
+    @staticmethod
+    def _scalarP(p):
+        """Require one finite real p; vector-valued continuation is deferred."""
+        if isinstance(p, torch.Tensor):
+            if p.ndim != 0 or not p.is_floating_point():
+                raise TypeError('Continuation requires a real scalar p.')
+            p = float(p.detach())
+        if isinstance(p, bool) or not isinstance(p, Real):
+            raise TypeError('Continuation requires a real scalar p.')
+        if not isfinite(p):
+            raise ValueError('Continuation requires a finite p.')
+        return float(p)
 
     def train(self, epochs, showProgress=True):
         """Run additional updates, retaining model/backend state, epoch, and history.
