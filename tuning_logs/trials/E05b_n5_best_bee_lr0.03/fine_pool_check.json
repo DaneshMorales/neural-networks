@@ -1,0 +1,13 @@
+{
+  "id": "E05b_n5_best_bee_lr0.03",
+  "candidate_count": 1,
+  "original_witness_fine_p": 0.06345195114612581,
+  "fine_pool_p": 0.06345195114612581,
+  "winner_kind": "original witness",
+  "selection_calls": 27,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 0.09494850000191946,
+  "checked_utc": "2026-11-27T13:45:21.019774+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

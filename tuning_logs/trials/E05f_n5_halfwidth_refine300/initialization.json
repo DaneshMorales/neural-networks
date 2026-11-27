@@ -1,0 +1,6 @@
+{
+  "kind": "checkpoint",
+  "source": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/trials/E06d_n5_nh3_b20_s5101/witness.pt",
+  "jitter_std": 0.0,
+  "p": 0.0634
+}

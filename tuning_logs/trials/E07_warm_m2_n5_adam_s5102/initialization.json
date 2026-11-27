@@ -1,0 +1,16 @@
+{
+  "kind": "embedded",
+  "source_m": 1,
+  "source_n": 5,
+  "source_nh": 6,
+  "target_m": 2,
+  "target_n": 5,
+  "target_nh": 7,
+  "added_reference": 1,
+  "added_input": 0,
+  "added_hidden": 1,
+  "extra_qubit_state": "independent |+>",
+  "source": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/validation/E05b_n5_best_bee_lr0.03_epoch300/witness.pt",
+  "jitter_std": 0.001,
+  "p": 0.0634
+}

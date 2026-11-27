@@ -1,0 +1,26 @@
+{
+  "id": "E05a_n5_archive_fixed_lr0.03_parent4101",
+  "experiment": "E05a",
+  "n": 5,
+  "m": 1,
+  "nh": 6,
+  "seed": 4101,
+  "p_start": 0.063,
+  "max_seconds": 30,
+  "max_epochs": 1000,
+  "max_calls": 1000000,
+  "threads": 1,
+  "training_deadline_utc": "2026-11-27T13:15:18+00:00",
+  "checkpoint_every_seconds": 30,
+  "optimizer": {
+    "optimizerType": "Adam",
+    "lr": 0.03,
+    "backprop_through_updates": false
+  },
+  "policy": null,
+  "variant": "archive_fixed_lr0.03",
+  "warmup_epochs": 0,
+  "initial_checkpoint": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/trials/E02_n5_fixed_p_0.02_s4101/archive_validation_own_endpoint/E02_n5_fixed_p_0.02_s4101_archive/witness.pt",
+  "use_checkpoint_p": false,
+  "initialization": "historical scout rejected during fixed-p training"
+}

@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "trials": 610,
+  "table_rows": {
+    "continuation_diagnostics.csv": 610,
+    "progress_statistics.csv": 610,
+    "runs.csv": 610
+  },
+  "p_step_rows": 141354,
+  "expected_p_steps": 141354,
+  "step_consistency_errors": []
+}

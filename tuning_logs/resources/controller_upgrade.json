@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-27T06:43:54.333428+00:00",
+  "reason": "Upgrade to two worker slots; current worker keeps running",
+  "controller_pid": 7604,
+  "active_trial": "E01_n5_h6_p0.040_s4102",
+  "worker_pid": 9105,
+  "old_worker_completed": true,
+  "old_controller_stopped_utc": "2026-11-27T06:46:18.264867+00:00"
+}

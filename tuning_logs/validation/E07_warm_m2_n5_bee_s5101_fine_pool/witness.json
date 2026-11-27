@@ -1,0 +1,63 @@
+{
+  "threshold_p": 0.06345194578170778,
+  "negative_or_below_margin_p": 0.06345195114612581,
+  "threshold_ci": 1.009967993681471e-07,
+  "right_censored": false,
+  "problem": {
+    "n": 5,
+    "m": 2,
+    "dR": 2,
+    "dA": 2,
+    "basisType": "raw",
+    "encoding": "d-ary",
+    "modelType": "RBM",
+    "modelSpec": {
+      "nh": 7
+    },
+    "channelType": "Depol",
+    "p": 0.06345194578170778
+  },
+  "source_trial": "E07_warm_m2_n5_bee_s5101_fine_pool",
+  "source_path": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/trials/E07_warm_m2_n5_bee_s5101/fine_pool_witness.pt",
+  "original_threshold_p": 0.06345194578170778,
+  "independent_ci": 1.0099680114450393e-07,
+  "joint_ci": 1.0099680070041472e-07,
+  "state_norm": 1.0000000000000002,
+  "reference_entropy_bits": 0.9999987591764017,
+  "local_qubit_entropies_bits": [
+    0.9999987591764018,
+    -6.406853007629837e-16,
+    0.9999989872518764,
+    0.9999994507923468,
+    0.9999925441602011,
+    0.9999996104147864,
+    0.9999952423531204
+  ],
+  "local_qubit_order": "reference bits, then input bits",
+  "top_two_basis_probability_mass": 0.49858410389171226,
+  "dominant_input_hamming_distance": null,
+  "reference_eigenvalues": [
+    0.5006557717331398,
+    0.49934422826686087,
+    1.0102442606733369e-32,
+    2.9501206730319813e-33
+  ],
+  "reference_numerical_rank": 2,
+  "reference_rank_tolerance": 1e-08,
+  "reference_mass_beyond_two": 1.305256327976535e-32,
+  "maximum_parameter_magnitude": 20.323713844728847,
+  "trace_real": 1.0000000000000007,
+  "trace_imag": 0.0,
+  "hermitian_error": 0.0,
+  "min_eigenvalue": -2.554656260055865e-17,
+  "verified": true,
+  "dci_dp": -6.545307032391181,
+  "p_gradient_finite_difference": -6.545307031702308,
+  "p_gradient_error": 6.888729586762565e-10,
+  "gradient_verified": true,
+  "checked_utc": "2026-11-27T13:45:24.790703+00:00",
+  "validation_seconds": 0.09511954200570472,
+  "bracket_tolerance": 1e-08,
+  "ci_margin_bits": 1e-07,
+  "bracketing_calls": 27
+}

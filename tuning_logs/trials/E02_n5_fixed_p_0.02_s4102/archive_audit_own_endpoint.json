@@ -1,0 +1,333 @@
+{
+  "id": "E02_n5_fixed_p_0.02_s4102",
+  "n": 5,
+  "m": 1,
+  "nh": 6,
+  "seed": 4102,
+  "baseline_p": 0.06272026062011721,
+  "improvement_resolution": 1e-06,
+  "stride": 1,
+  "all_candidates_scanned": true,
+  "scan_completed": true,
+  "nominal_candidates": 119141,
+  "visited_candidates": 119141,
+  "filtered_below_margin_at_lower_p": 7844,
+  "screening_ci_calls": 111297,
+  "bracketing_ci_calls": 220,
+  "improvements": [
+    {
+      "threshold_p": 0.06275184631347658,
+      "negative_or_below_margin_p": 0.06275253295898439,
+      "threshold_ci": 5.430546332174657e-06,
+      "right_censored": false,
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06275184631347658
+      },
+      "source_trial": "E02_n5_fixed_p_0.02_s4102_archive",
+      "parent_trial": "E02_n5_fixed_p_0.02_s4102",
+      "source_epoch": 8,
+      "source_candidate_index": 17,
+      "source_p": 0.02,
+      "source_ci": 0.551144458715932,
+      "source_kind": "forager",
+      "source_site_id": 59
+    },
+    {
+      "threshold_p": 0.0630388641357422,
+      "negative_or_below_margin_p": 0.06303955078125001,
+      "threshold_ci": 1.7450369123039877e-06,
+      "right_censored": false,
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0630388641357422
+      },
+      "source_trial": "E02_n5_fixed_p_0.02_s4102_archive",
+      "parent_trial": "E02_n5_fixed_p_0.02_s4102",
+      "source_epoch": 9,
+      "source_candidate_index": 14,
+      "source_p": 0.02,
+      "source_ci": 0.572913792644766,
+      "source_kind": "forager",
+      "source_site_id": 59
+    },
+    {
+      "threshold_p": 0.06303955078125001,
+      "negative_or_below_margin_p": 0.06304023742675782,
+      "threshold_ci": 4.247558514691718e-06,
+      "right_censored": false,
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06303955078125001
+      },
+      "source_trial": "E02_n5_fixed_p_0.02_s4102_archive",
+      "parent_trial": "E02_n5_fixed_p_0.02_s4102",
+      "source_epoch": 64,
+      "source_candidate_index": 21,
+      "source_p": 0.02,
+      "source_ci": 0.5744588415142338,
+      "source_kind": "forager",
+      "source_site_id": 59
+    },
+    {
+      "threshold_p": 0.06304023742675782,
+      "negative_or_below_margin_p": 0.06304092407226564,
+      "threshold_ci": 5.635612186249972e-06,
+      "right_censored": false,
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06304023742675782
+      },
+      "source_trial": "E02_n5_fixed_p_0.02_s4102_archive",
+      "parent_trial": "E02_n5_fixed_p_0.02_s4102",
+      "source_epoch": 71,
+      "source_candidate_index": 20,
+      "source_p": 0.02,
+      "source_ci": 0.5744891369771288,
+      "source_kind": "forager",
+      "source_site_id": 59
+    },
+    {
+      "threshold_p": 0.06304092407226564,
+      "negative_or_below_margin_p": 0.06304161071777345,
+      "threshold_ci": 5.8036916392723015e-06,
+      "right_censored": false,
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06304092407226564
+      },
+      "source_trial": "E02_n5_fixed_p_0.02_s4102_archive",
+      "parent_trial": "E02_n5_fixed_p_0.02_s4102",
+      "source_epoch": 81,
+      "source_candidate_index": 20,
+      "source_p": 0.02,
+      "source_ci": 0.5745947448517976,
+      "source_kind": "forager",
+      "source_site_id": 59
+    },
+    {
+      "threshold_p": 0.06304161071777345,
+      "negative_or_below_margin_p": 0.06304229736328126,
+      "threshold_ci": 6.477678775151929e-06,
+      "right_censored": false,
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06304161071777345
+      },
+      "source_trial": "E02_n5_fixed_p_0.02_s4102_archive",
+      "parent_trial": "E02_n5_fixed_p_0.02_s4102",
+      "source_epoch": 83,
+      "source_candidate_index": 20,
+      "source_p": 0.02,
+      "source_ci": 0.57464364363555,
+      "source_kind": "forager",
+      "source_site_id": 59
+    },
+    {
+      "threshold_p": 0.06304229736328126,
+      "negative_or_below_margin_p": 0.06304298400878908,
+      "threshold_ci": 4.1051446690865134e-06,
+      "right_censored": false,
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06304229736328126
+      },
+      "source_trial": "E02_n5_fixed_p_0.02_s4102_archive",
+      "parent_trial": "E02_n5_fixed_p_0.02_s4102",
+      "source_epoch": 87,
+      "source_candidate_index": 22,
+      "source_p": 0.02,
+      "source_ci": 0.5746580941884223,
+      "source_kind": "forager",
+      "source_site_id": 59
+    },
+    {
+      "threshold_p": 0.06304298400878908,
+      "negative_or_below_margin_p": 0.06304367065429689,
+      "threshold_ci": 4.251329817961391e-06,
+      "right_censored": false,
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06304298400878908
+      },
+      "source_trial": "E02_n5_fixed_p_0.02_s4102_archive",
+      "parent_trial": "E02_n5_fixed_p_0.02_s4102",
+      "source_epoch": 93,
+      "source_candidate_index": 23,
+      "source_p": 0.02,
+      "source_ci": 0.5747054918899919,
+      "source_kind": "forager",
+      "source_site_id": 59
+    },
+    {
+      "threshold_p": 0.06304367065429689,
+      "negative_or_below_margin_p": 0.0630443572998047,
+      "threshold_ci": 4.2930380184103e-06,
+      "right_censored": false,
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06304367065429689
+      },
+      "source_trial": "E02_n5_fixed_p_0.02_s4102_archive",
+      "parent_trial": "E02_n5_fixed_p_0.02_s4102",
+      "source_epoch": 102,
+      "source_candidate_index": 23,
+      "source_p": 0.02,
+      "source_ci": 0.574749578899912,
+      "source_kind": "forager",
+      "source_site_id": 59
+    },
+    {
+      "threshold_p": 0.06313293457031251,
+      "negative_or_below_margin_p": 0.06313362121582031,
+      "threshold_ci": 6.684800066381058e-06,
+      "right_censored": false,
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06313293457031251
+      },
+      "source_trial": "E02_n5_fixed_p_0.02_s4102_archive",
+      "parent_trial": "E02_n5_fixed_p_0.02_s4102",
+      "source_epoch": 158,
+      "source_candidate_index": 29,
+      "source_p": 0.02,
+      "source_ci": 0.5497011723621963,
+      "source_kind": "scout",
+      "source_site_id": 1266
+    },
+    {
+      "threshold_p": 0.06313568115234375,
+      "negative_or_below_margin_p": 0.06313636779785156,
+      "threshold_ci": 4.2849706805014875e-06,
+      "right_censored": false,
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06313568115234375
+      },
+      "source_trial": "E02_n5_fixed_p_0.02_s4102_archive",
+      "parent_trial": "E02_n5_fixed_p_0.02_s4102",
+      "source_epoch": 321,
+      "source_candidate_index": 24,
+      "source_p": 0.02,
+      "source_ci": 0.5590850605404911,
+      "source_kind": "scout",
+      "source_site_id": 2565
+    }
+  ],
+  "archive_threshold_p": 0.06313607811927796,
+  "found_improvement": true,
+  "improving_witness_verified": true,
+  "seconds": 96.50497604200064,
+  "completed_utc": "2026-11-27T07:51:17.759359+00:00",
+  "comparison_label": "own_endpoint"
+}

@@ -1,0 +1,48 @@
+{
+  "reference_entropy_bits": 0.999928845403669,
+  "top_two_probability_mass": 0.9952485777978448,
+  "participation_ratio": 2.019128113164645,
+  "dominant_outcomes": [
+    {
+      "reference": 1,
+      "input": 25,
+      "probability": 0.4978590927224786
+    },
+    {
+      "reference": 0,
+      "input": 12,
+      "probability": 0.4973894850753663
+    },
+    {
+      "reference": 0,
+      "input": 8,
+      "probability": 0.0011825451865419558
+    },
+    {
+      "reference": 1,
+      "input": 29,
+      "probability": 0.0008385308524984623
+    },
+    {
+      "reference": 0,
+      "input": 28,
+      "probability": 0.000578944824827084
+    },
+    {
+      "reference": 1,
+      "input": 9,
+      "probability": 0.0005090580378848472
+    },
+    {
+      "reference": 0,
+      "input": 13,
+      "probability": 0.0005052449972550702
+    },
+    {
+      "reference": 1,
+      "input": 24,
+      "probability": 0.00047198413621894194
+    }
+  ],
+  "dominant_input_hamming_distance": 3
+}

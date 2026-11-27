@@ -1,0 +1,16 @@
+id,target,status,evidence,completed_utc
+M00,"Central observation, plan, deadline and logs written",complete,HANDOVER.md,2026-11-27T06:06:12.935795+00:00
+M01,CI/evaluator equivalence checked,complete,"evaluator_verification.json: all 20 cases passed; max CI error 1.94e-14, gradient error 1.19e-13",2026-11-27T06:18:36.914607+00:00
+M02,Measured n limits and portable resource instructions,complete,"resources/resource_measurements.csv: joint through n=6, local through n=10; controlled n=10 peak 1.54 GiB",2026-11-27T06:18:36.914607+00:00
+M03,Measured plotting overhead and chosen monitoring mode,complete,resources/plot_benchmark/measurements.csv: 12 seeded runs; full redraw every100 much slower,2026-11-27T06:18:36.914607+00:00
+M04,Initial-p comparison at m=1 for representative n,complete,"44 initial-p trials complete: E01 and E01b, two seeds, n=1/3/5/7; comparisons.csv",2026-11-27T07:05:35.642324+00:00
+M05,Continuation/breadth comparison with observed lessons,complete,E02:42 continuation trials; E03:44 breadth trials; observed lessons in EXPERIMENTS.md,2026-11-27T08:54:12.836330+00:00
+M06,At least one positive-CI witness re-evaluated per completed n,complete,m1 n1–9 plus m2 n3/5 have checked saved states; n8/9 and best m2n5 are explicitly labelled transfers; verified_best_by_n.csv,2026-11-27T08:54:12.836330+00:00
+M07,Independent-seed checks for finalists,complete,E15+E17: default Adam caps0.002 and0.01 each15/15 on the same untouched n5 confirmation seeds; E06d/e also repeat Bee widths,2026-11-27T11:43:58.377579+00:00
+M08,"At least one m=2 comparison, if feasible",complete,"E08/E18:24 cold m2 comparisons n3/5, all checked; E05h:two completed finishes; reference entropy near1 bit, no demonstrated second-logical-reference gain",2026-11-27T11:50:04.556036+00:00
+M09,Adam refinement comparison,complete,E05a/b/d/e/f/g/h/i/j local finishes; E19 ten paired short pipelines; n7 all six long-run parents received300 Adam updates; long_refinement_results.csv,2026-11-27T08:54:12.836330+00:00
+M10,"Final threshold table, plots, elapsed-time account and next experiments",complete,610 completed trials (607 optimization + 3 transfers); 222 checked artifacts; 11 exported problem settings; HANDOVER/next_experiments/plots complete; elapsed 7.985 hours,2026-11-27T13:59:24.070580+00:00
+M11,Cold n=5 saved state with verified p >= 0.0634,complete,E03_n5_bounds_20_s4102; validation gives p=0.0634486520,2026-11-27T08:08:56.793469+00:00
+M12,Repeat n=5 p >= 0.0634 on a new seed,complete,E15+E17 original-init n5/p0.02/lr0.03 caps0.002 and0.01 each15/15 >=0.06345 on the SAME confirmation seeds,2026-11-27T09:44:40.779523+00:00
+M13,n=7 verified state with p >= 0.0634,complete,Cold Bee n7nh16 first hit; fresh n7nh8seed9101 plus300Adam reaches checked p0.063452010; nh4seed9102 plus300 reaches0.063451957,2026-11-27T09:44:40.779523+00:00
+M14,Complete half/nv/double/fixed12 hidden-width comparison,complete,"Bee83 width/seed settings incl8 reused; Adam n5 thirty paired observations(20new+10reused); n7 widths4/8/16 at60kcalls, two paired seeds each",2026-11-27T09:44:40.779523+00:00

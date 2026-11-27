@@ -1,0 +1,24 @@
+{
+  "id": "E05d_n1_nh2_lr0.01",
+  "experiment": "E05d",
+  "n": 1,
+  "m": 1,
+  "nh": 2,
+  "seed": 4101,
+  "p_start": 0.06304585571289062,
+  "max_seconds": 60,
+  "max_epochs": 300,
+  "max_calls": 1000000,
+  "threads": 1,
+  "training_deadline_utc": "2026-11-27T13:15:18+00:00",
+  "checkpoint_every_seconds": 30,
+  "optimizer": {
+    "optimizerType": "Adam",
+    "lr": 0.01,
+    "backprop_through_updates": false
+  },
+  "policy": null,
+  "variant": "best_cold_bee_refine_lr0.01",
+  "initial_checkpoint": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/trials/E01_n1_h2_p0.055_s4101/witness.pt",
+  "use_checkpoint_p": false
+}

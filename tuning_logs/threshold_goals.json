@@ -1,0 +1,15 @@
+{
+  "meaning": "Rounded progress milestones for distinguishing the strongest observed basin families; not upper bounds or global optima. Same p convention: probability per Pauli error.",
+  "goal_by_n": {
+    "1": 0.063,
+    "2": 0.063,
+    "3": 0.06335,
+    "4": 0.06335,
+    "5": 0.0634,
+    "6": 0.0634,
+    "7": 0.0634,
+    "8": 0.0634,
+    "9": 0.0634,
+    "10": 0.0634
+  }
+}

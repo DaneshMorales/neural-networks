@@ -1,0 +1,47 @@
+{
+  "review": {
+    "hour": 7,
+    "reviewed_utc": "2026-11-27T13:00:40.605707+00:00",
+    "completed": 606,
+    "controller_heartbeat_fresh": true,
+    "worker_ids": [
+      "E22_n7_cold_nh4_60k_s9101",
+      "E22_n7_cold_nh4_60k_s9102"
+    ],
+    "action": "continue final pair; reporting next"
+  },
+  "heartbeat": {
+    "utc": "2026-11-27T13:00:39.739813+00:00",
+    "controller_pid": 9491,
+    "state": "training",
+    "max_workers": 2,
+    "active_trials": [
+      {
+        "id": "E22_n7_cold_nh4_60k_s9101",
+        "pid": 18292,
+        "state": "training",
+        "heartbeat_age_seconds": 2.928358316421509,
+        "rss_bytes": 381124608,
+        "epoch": 479,
+        "p": 0.06334312634872075,
+        "ci": 1.0000018733080651e-06,
+        "checkpoint_age_seconds": 22.331769466400146
+      },
+      {
+        "id": "E22_n7_cold_nh4_60k_s9102",
+        "pid": 18350,
+        "state": "training",
+        "heartbeat_age_seconds": 0.13577651977539062,
+        "rss_bytes": 377323520,
+        "epoch": 469,
+        "p": 0.06344884979588905,
+        "ci": 1.2992999236516312e-06,
+        "checkpoint_age_seconds": 11.833006143569946
+      }
+    ],
+    "completed_trials": 606,
+    "failed_trials": 0,
+    "recoveries": 0,
+    "remaining_training_minutes": 14.637669865290324
+  }
+}

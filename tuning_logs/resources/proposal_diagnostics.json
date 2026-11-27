@@ -1,0 +1,32 @@
+{
+  "source_trial": "E10_n5_p0.0634_global_s6101",
+  "sampling": "1000 evenly spaced recorded global candidates; paired scale control",
+  "p": 0.0634,
+  "cache_check_max_error": 0.0,
+  "nominal_candidates": 203840,
+  "summary": [
+    {
+      "bound": 20,
+      "samples": 1000,
+      "positive_ci_at_margin": 0,
+      "median_reference_entropy_bits": 2.0400769715442522e-08,
+      "reference_entropy_cutoff_bits": 0.01,
+      "reference_entropy_below_cutoff": 857,
+      "ci_zero_tolerance_bits": 1e-10,
+      "ci_within_zero_tolerance": 413,
+      "positive_ci_margin_bits": 1e-07
+    },
+    {
+      "bound": 10,
+      "samples": 1000,
+      "positive_ci_at_margin": 0,
+      "median_reference_entropy_bits": 0.0003576757153667176,
+      "reference_entropy_cutoff_bits": 0.01,
+      "reference_entropy_below_cutoff": 672,
+      "ci_zero_tolerance_bits": 1e-10,
+      "ci_within_zero_tolerance": 53,
+      "positive_ci_margin_bits": 1e-07
+    }
+  ],
+  "analysis_seconds": 2.704773457997362
+}

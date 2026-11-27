@@ -1,0 +1,1 @@
+{"id": "smoke", "experiment": "R00", "n": 2, "m": 1, "nh": 3, "seed": 71, "p_start": 0.04, "max_seconds": 5, "max_epochs": 40, "training_deadline_utc": "2026-11-27T13:15:18+00:00", "optimizer": {"optimizerType": "Adam", "lr": 0.03}, "policy": {"type": "grad", "growth_threshold": 1e-05, "target_ci": 1e-06, "max_step": 0.002, "max_p": 0.085}}

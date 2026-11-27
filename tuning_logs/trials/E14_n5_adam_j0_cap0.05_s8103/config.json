@@ -1,0 +1,35 @@
+{
+  "id": "E14_n5_adam_j0_cap0.05_s8103",
+  "experiment": "E14",
+  "n": 5,
+  "m": 1,
+  "nh": 6,
+  "seed": 8103,
+  "p_start": 0.02,
+  "max_seconds": 30,
+  "max_epochs": 2000,
+  "max_calls": 1000000,
+  "threads": 1,
+  "training_deadline_utc": "2026-11-27T13:15:18+00:00",
+  "checkpoint_every_seconds": 30,
+  "optimizer": {
+    "optimizerType": "Adam",
+    "lr": 0.03,
+    "backprop_through_updates": false
+  },
+  "policy": {
+    "type": "grad",
+    "growth_threshold": 1e-05,
+    "target_ci": 1e-06,
+    "min_ci": 1e-06,
+    "max_step": 0.05,
+    "max_p": 0.085,
+    "dynamic_window_decay": true,
+    "window_decay": 0.9,
+    "decay_patience": 50,
+    "min_growth_threshold": 1e-08
+  },
+  "variant": "jitter0_cap0.05",
+  "warmup_epochs": 0,
+  "initial_jitter": 0.0
+}

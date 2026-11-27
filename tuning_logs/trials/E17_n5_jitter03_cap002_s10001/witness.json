@@ -1,0 +1,29 @@
+{
+  "threshold_p": 0.06329772949218751,
+  "negative_or_below_margin_p": 0.06329841613769532,
+  "threshold_ci": 7.751322095295166e-07,
+  "right_censored": false,
+  "independent_ci": 7.751322099736058e-07,
+  "joint_ci": 7.751322121940518e-07,
+  "state_norm": 0.9999999999999999,
+  "trace_real": 1.0,
+  "trace_imag": 0.0,
+  "hermitian_error": 0.0,
+  "min_eigenvalue": 1.627170310858376e-05,
+  "verified": true,
+  "problem": {
+    "n": 5,
+    "m": 1,
+    "dR": 2,
+    "dA": 2,
+    "basisType": "raw",
+    "encoding": "d-ary",
+    "modelType": "RBM",
+    "modelSpec": {
+      "nh": 6
+    },
+    "channelType": "Depol",
+    "p": 0.06329772949218751
+  },
+  "source_trial": "E17_n5_jitter03_cap002_s10001"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "E19_n5_prefix300_refine300_s10009",
+  "experiment": "E19",
+  "n": 5,
+  "m": 1,
+  "nh": 6,
+  "seed": 10009,
+  "p_start": 0.0634,
+  "max_seconds": 30,
+  "max_epochs": 300,
+  "max_calls": 1000000,
+  "threads": 1,
+  "training_deadline_utc": "2026-11-27T13:15:18+00:00",
+  "checkpoint_every_seconds": 30,
+  "optimizer": {
+    "optimizerType": "Adam",
+    "lr": 0.03,
+    "backprop_through_updates": false
+  },
+  "policy": null,
+  "variant": "prefix300_new_adam300",
+  "warmup_epochs": 0,
+  "initial_jitter": 0.0,
+  "initial_checkpoint": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/trials/E17_n5_default_cap01_s10009/prefixes/epoch_300/witness.pt",
+  "use_checkpoint_p": false
+}

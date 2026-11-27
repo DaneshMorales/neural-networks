@@ -1,0 +1,47 @@
+{
+  "review": {
+    "hour": 6,
+    "reviewed_utc": "2026-11-27T12:00:38.918727+00:00",
+    "completed": 567,
+    "controller_heartbeat_fresh": true,
+    "worker_ids": [
+      "E12_n7_cold_100k_s9101",
+      "E12_n7_cold_100k_s9102"
+    ],
+    "action": "continue"
+  },
+  "heartbeat": {
+    "utc": "2026-11-27T12:00:34.056839+00:00",
+    "controller_pid": 9491,
+    "state": "training",
+    "max_workers": 2,
+    "active_trials": [
+      {
+        "id": "E12_n7_cold_100k_s9101",
+        "pid": 97326,
+        "state": "training",
+        "heartbeat_age_seconds": 3.4770610332489014,
+        "rss_bytes": 512638976,
+        "epoch": 1318,
+        "p": 0.06337647069910468,
+        "ci": 1.341037463298278e-06,
+        "checkpoint_age_seconds": 9.078027486801147
+      },
+      {
+        "id": "E12_n7_cold_100k_s9102",
+        "pid": 97351,
+        "state": "training",
+        "heartbeat_age_seconds": 0.9075710773468018,
+        "rss_bytes": 486670336,
+        "epoch": 1313,
+        "p": 0.06345102482449168,
+        "ci": 1.4889347088598015e-06,
+        "checkpoint_age_seconds": 4.54069709777832
+      }
+    ],
+    "completed_trials": 567,
+    "failed_trials": 0,
+    "recoveries": 0,
+    "remaining_training_minutes": 74.73238611618677
+  }
+}

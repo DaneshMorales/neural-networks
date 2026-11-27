@@ -1,0 +1,3091 @@
+{
+  "removed_utc": "2026-11-27T16:53:05.303570+00:00",
+  "scope": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs",
+  "requested_action": "Remove all files named resume.pt only",
+  "removed_files": 615,
+  "removed_bytes": 35816972573,
+  "removed_gib": 33.35715511161834,
+  "allocated_gib_before_removal": 34.115142822265625,
+  "remaining_resume_files": [],
+  "other_existing_files_checked": 9581,
+  "other_existing_files_changed": [],
+  "histories_and_model_checkpoints_preserved": true,
+  "audit_note": "Earlier artifact audit describes the study before this requested cleanup; absence of the listed resume files is intentional.",
+  "files": [
+    {
+      "path": "resources/adam_smoke/resume.pt",
+      "bytes": 102277,
+      "allocated_bytes": 102400
+    },
+    {
+      "path": "resources/embedding_smoke/resume.pt",
+      "bytes": 54449,
+      "allocated_bytes": 57344
+    },
+    {
+      "path": "resources/recovery_check/continuous/resume.pt",
+      "bytes": 496773,
+      "allocated_bytes": 499712
+    },
+    {
+      "path": "resources/recovery_check/resumed/resume.pt",
+      "bytes": 498053,
+      "allocated_bytes": 499712
+    },
+    {
+      "path": "resources/smoke/resume.pt",
+      "bytes": 288133,
+      "allocated_bytes": 327680
+    },
+    {
+      "path": "trials/E01_n1_h2_p0.020_s4101/resume.pt",
+      "bytes": 42697577,
+      "allocated_bytes": 42700800
+    },
+    {
+      "path": "trials/E01_n1_h2_p0.020_s4102/resume.pt",
+      "bytes": 50945087,
+      "allocated_bytes": 50946048
+    },
+    {
+      "path": "trials/E01_n1_h2_p0.040_s4101/resume.pt",
+      "bytes": 45158993,
+      "allocated_bytes": 45162496
+    },
+    {
+      "path": "trials/E01_n1_h2_p0.040_s4102/resume.pt",
+      "bytes": 52246789,
+      "allocated_bytes": 52248576
+    },
+    {
+      "path": "trials/E01_n1_h2_p0.055_s4101/resume.pt",
+      "bytes": 51122745,
+      "allocated_bytes": 51126272
+    },
+    {
+      "path": "trials/E01_n1_h2_p0.055_s4102/resume.pt",
+      "bytes": 52220831,
+      "allocated_bytes": 52224000
+    },
+    {
+      "path": "trials/E01_n3_h4_p0.020_s4101/resume.pt",
+      "bytes": 198199674,
+      "allocated_bytes": 201392128
+    },
+    {
+      "path": "trials/E01_n3_h4_p0.020_s4102/resume.pt",
+      "bytes": 204627339,
+      "allocated_bytes": 218169344
+    },
+    {
+      "path": "trials/E01_n3_h4_p0.040_s4101/resume.pt",
+      "bytes": 197285957,
+      "allocated_bytes": 201392128
+    },
+    {
+      "path": "trials/E01_n3_h4_p0.040_s4102/resume.pt",
+      "bytes": 183406762,
+      "allocated_bytes": 184614912
+    },
+    {
+      "path": "trials/E01_n3_h4_p0.055_s4101/resume.pt",
+      "bytes": 203878815,
+      "allocated_bytes": 218169344
+    },
+    {
+      "path": "trials/E01_n3_h4_p0.055_s4102/resume.pt",
+      "bytes": 189878597,
+      "allocated_bytes": 201392128
+    },
+    {
+      "path": "trials/E01_n5_h6_p0.020_s4101/resume.pt",
+      "bytes": 143623611,
+      "allocated_bytes": 143626240
+    },
+    {
+      "path": "trials/E01_n5_h6_p0.020_s4102/resume.pt",
+      "bytes": 105562749,
+      "allocated_bytes": 105566208
+    },
+    {
+      "path": "trials/E01_n5_h6_p0.040_s4101/resume.pt",
+      "bytes": 140942289,
+      "allocated_bytes": 140943360
+    },
+    {
+      "path": "trials/E01_n5_h6_p0.040_s4102/resume.pt",
+      "bytes": 135606989,
+      "allocated_bytes": 135610368
+    },
+    {
+      "path": "trials/E01_n5_h6_p0.055_s4101/resume.pt",
+      "bytes": 140556455,
+      "allocated_bytes": 140558336
+    },
+    {
+      "path": "trials/E01_n5_h6_p0.055_s4102/resume.pt",
+      "bytes": 114584693,
+      "allocated_bytes": 114585600
+    },
+    {
+      "path": "trials/E01_n7_h8_p0.020_s4101/resume.pt",
+      "bytes": 13263057,
+      "allocated_bytes": 13266944
+    },
+    {
+      "path": "trials/E01_n7_h8_p0.020_s4102/resume.pt",
+      "bytes": 11467403,
+      "allocated_bytes": 11468800
+    },
+    {
+      "path": "trials/E01_n7_h8_p0.040_s4101/resume.pt",
+      "bytes": 13039423,
+      "allocated_bytes": 13041664
+    },
+    {
+      "path": "trials/E01_n7_h8_p0.040_s4102/resume.pt",
+      "bytes": 10867583,
+      "allocated_bytes": 10870784
+    },
+    {
+      "path": "trials/E01_n7_h8_p0.055_s4101/resume.pt",
+      "bytes": 12970963,
+      "allocated_bytes": 12972032
+    },
+    {
+      "path": "trials/E01_n7_h8_p0.055_s4102/resume.pt",
+      "bytes": 10587020,
+      "allocated_bytes": 10588160
+    },
+    {
+      "path": "trials/E01b_n3_p0.0630_s4101/resume.pt",
+      "bytes": 171021718,
+      "allocated_bytes": 184614912
+    },
+    {
+      "path": "trials/E01b_n3_p0.0630_s4102/resume.pt",
+      "bytes": 140811133,
+      "allocated_bytes": 151060480
+    },
+    {
+      "path": "trials/E01b_n3_p0.0633_s4101/resume.pt",
+      "bytes": 179236600,
+      "allocated_bytes": 184614912
+    },
+    {
+      "path": "trials/E01b_n3_p0.0633_s4102/resume.pt",
+      "bytes": 148837546,
+      "allocated_bytes": 151060480
+    },
+    {
+      "path": "trials/E01b_n5_p0.0600_s4101/resume.pt",
+      "bytes": 56407949,
+      "allocated_bytes": 56410112
+    },
+    {
+      "path": "trials/E01b_n5_p0.0600_s4102/resume.pt",
+      "bytes": 101274895,
+      "allocated_bytes": 101277696
+    },
+    {
+      "path": "trials/E01b_n5_p0.0620_s4101/resume.pt",
+      "bytes": 55728429,
+      "allocated_bytes": 55730176
+    },
+    {
+      "path": "trials/E01b_n5_p0.0620_s4102/resume.pt",
+      "bytes": 98765385,
+      "allocated_bytes": 98766848
+    },
+    {
+      "path": "trials/E01b_n5_p0.0630_s4101/resume.pt",
+      "bytes": 94736947,
+      "allocated_bytes": 94740480
+    },
+    {
+      "path": "trials/E01b_n5_p0.0630_s4102/resume.pt",
+      "bytes": 97795103,
+      "allocated_bytes": 97796096
+    },
+    {
+      "path": "trials/E01b_n5_p0.0633_s4101/resume.pt",
+      "bytes": 95947503,
+      "allocated_bytes": 95948800
+    },
+    {
+      "path": "trials/E01b_n5_p0.0633_s4102/resume.pt",
+      "bytes": 101322647,
+      "allocated_bytes": 101322752
+    },
+    {
+      "path": "trials/E01b_n7_p0.0600_s4101/resume.pt",
+      "bytes": 8791675,
+      "allocated_bytes": 8794112
+    },
+    {
+      "path": "trials/E01b_n7_p0.0600_s4102/resume.pt",
+      "bytes": 8432857,
+      "allocated_bytes": 8433664
+    },
+    {
+      "path": "trials/E01b_n7_p0.0620_s4101/resume.pt",
+      "bytes": 8352847,
+      "allocated_bytes": 8355840
+    },
+    {
+      "path": "trials/E01b_n7_p0.0620_s4102/resume.pt",
+      "bytes": 8323134,
+      "allocated_bytes": 8327168
+    },
+    {
+      "path": "trials/E01b_n7_p0.0630_s4101/resume.pt",
+      "bytes": 8079116,
+      "allocated_bytes": 8081408
+    },
+    {
+      "path": "trials/E01b_n7_p0.0630_s4102/resume.pt",
+      "bytes": 8032219,
+      "allocated_bytes": 8032256
+    },
+    {
+      "path": "trials/E01b_n7_p0.0633_s4101/resume.pt",
+      "bytes": 8022718,
+      "allocated_bytes": 8024064
+    },
+    {
+      "path": "trials/E01b_n7_p0.0633_s4102/resume.pt",
+      "bytes": 7910050,
+      "allocated_bytes": 7913472
+    },
+    {
+      "path": "trials/E02_n5_cap_0.0001_s4101/resume.pt",
+      "bytes": 126723253,
+      "allocated_bytes": 138502144
+    },
+    {
+      "path": "trials/E02_n5_cap_0.0001_s4102/resume.pt",
+      "bytes": 116940173,
+      "allocated_bytes": 130449408
+    },
+    {
+      "path": "trials/E02_n5_cap_0.01_s4101/resume.pt",
+      "bytes": 119036547,
+      "allocated_bytes": 130805760
+    },
+    {
+      "path": "trials/E02_n5_cap_0.01_s4102/resume.pt",
+      "bytes": 115014597,
+      "allocated_bytes": 115015680
+    },
+    {
+      "path": "trials/E02_n5_cap_0.05_s4101/resume.pt",
+      "bytes": 116490721,
+      "allocated_bytes": 116494336
+    },
+    {
+      "path": "trials/E02_n5_cap_0.05_s4102/resume.pt",
+      "bytes": 116321043,
+      "allocated_bytes": 116322304
+    },
+    {
+      "path": "trials/E02_n5_decay_0.5_s4101/resume.pt",
+      "bytes": 130050771,
+      "allocated_bytes": 134811648
+    },
+    {
+      "path": "trials/E02_n5_decay_0.5_s4102/resume.pt",
+      "bytes": 129027445,
+      "allocated_bytes": 143212544
+    },
+    {
+      "path": "trials/E02_n5_decay_0.98_s4101/resume.pt",
+      "bytes": 122955795,
+      "allocated_bytes": 136491008
+    },
+    {
+      "path": "trials/E02_n5_decay_0.98_s4102/resume.pt",
+      "bytes": 123183599,
+      "allocated_bytes": 136769536
+    },
+    {
+      "path": "trials/E02_n5_fixed_decay_s4101/resume.pt",
+      "bytes": 125502703,
+      "allocated_bytes": 125505536
+    },
+    {
+      "path": "trials/E02_n5_fixed_decay_s4102/resume.pt",
+      "bytes": 125488421,
+      "allocated_bytes": 139796480
+    },
+    {
+      "path": "trials/E02_n5_fixed_p_0.02_s4101/resume.pt",
+      "bytes": 130290173,
+      "allocated_bytes": 130293760
+    },
+    {
+      "path": "trials/E02_n5_fixed_p_0.02_s4102/resume.pt",
+      "bytes": 132604889,
+      "allocated_bytes": 145948672
+    },
+    {
+      "path": "trials/E02_n5_fixed_p_0.06_s4101/resume.pt",
+      "bytes": 131857101,
+      "allocated_bytes": 131858432
+    },
+    {
+      "path": "trials/E02_n5_fixed_p_0.06_s4102/resume.pt",
+      "bytes": 130147789,
+      "allocated_bytes": 130150400
+    },
+    {
+      "path": "trials/E02_n5_growth_1e-4_s4101/resume.pt",
+      "bytes": 116225411,
+      "allocated_bytes": 116228096
+    },
+    {
+      "path": "trials/E02_n5_growth_1e-4_s4102/resume.pt",
+      "bytes": 114211891,
+      "allocated_bytes": 114212864
+    },
+    {
+      "path": "trials/E02_n5_growth_1e-6_s4101/resume.pt",
+      "bytes": 124752091,
+      "allocated_bytes": 136060928
+    },
+    {
+      "path": "trials/E02_n5_growth_1e-6_s4102/resume.pt",
+      "bytes": 116850927,
+      "allocated_bytes": 116854784
+    },
+    {
+      "path": "trials/E02_n5_no_decay_s4101/resume.pt",
+      "bytes": 121318415,
+      "allocated_bytes": 121319424
+    },
+    {
+      "path": "trials/E02_n5_no_decay_s4102/resume.pt",
+      "bytes": 122015375,
+      "allocated_bytes": 122015744
+    },
+    {
+      "path": "trials/E02_n5_patience_10_s4101/resume.pt",
+      "bytes": 125770577,
+      "allocated_bytes": 136994816
+    },
+    {
+      "path": "trials/E02_n5_patience_10_s4102/resume.pt",
+      "bytes": 122802529,
+      "allocated_bytes": 122806272
+    },
+    {
+      "path": "trials/E02_n5_patience_200_s4101/resume.pt",
+      "bytes": 118806463,
+      "allocated_bytes": 129028096
+    },
+    {
+      "path": "trials/E02_n5_patience_200_s4102/resume.pt",
+      "bytes": 118489027,
+      "allocated_bytes": 134164480
+    },
+    {
+      "path": "trials/E02_n5_reference_s4101/resume.pt",
+      "bytes": 104951093,
+      "allocated_bytes": 104951808
+    },
+    {
+      "path": "trials/E02_n5_reference_s4102/resume.pt",
+      "bytes": 102037583,
+      "allocated_bytes": 102039552
+    },
+    {
+      "path": "trials/E02_n5_reserve_0.002_s4101/resume.pt",
+      "bytes": 122262823,
+      "allocated_bytes": 122265600
+    },
+    {
+      "path": "trials/E02_n5_reserve_0.002_s4102/resume.pt",
+      "bytes": 125029445,
+      "allocated_bytes": 125030400
+    },
+    {
+      "path": "trials/E02_n5_reserve_0.01_s4101/resume.pt",
+      "bytes": 125270819,
+      "allocated_bytes": 125272064
+    },
+    {
+      "path": "trials/E02_n5_reserve_0.01_s4102/resume.pt",
+      "bytes": 119974621,
+      "allocated_bytes": 119975936
+    },
+    {
+      "path": "trials/E02_n5_target_1e-4_s4101/resume.pt",
+      "bytes": 125334811,
+      "allocated_bytes": 137895936
+    },
+    {
+      "path": "trials/E02_n5_target_1e-4_s4102/resume.pt",
+      "bytes": 124288635,
+      "allocated_bytes": 124289024
+    },
+    {
+      "path": "trials/E02_n5_target_1e-5_s4101/resume.pt",
+      "bytes": 123275815,
+      "allocated_bytes": 123277312
+    },
+    {
+      "path": "trials/E02_n5_target_1e-5_s4102/resume.pt",
+      "bytes": 119846025,
+      "allocated_bytes": 119848960
+    },
+    {
+      "path": "trials/E02_n5_target_1e-7_s4101/resume.pt",
+      "bytes": 118538075,
+      "allocated_bytes": 131919872
+    },
+    {
+      "path": "trials/E02_n5_target_1e-7_s4102/resume.pt",
+      "bytes": 115157877,
+      "allocated_bytes": 115159040
+    },
+    {
+      "path": "trials/E02_n5_warmup_100_s4101/resume.pt",
+      "bytes": 121302805,
+      "allocated_bytes": 121303040
+    },
+    {
+      "path": "trials/E02_n5_warmup_100_s4102/resume.pt",
+      "bytes": 123107319,
+      "allocated_bytes": 123109376
+    },
+    {
+      "path": "trials/E02_n5_warmup_25_s4101/resume.pt",
+      "bytes": 124778919,
+      "allocated_bytes": 138092544
+    },
+    {
+      "path": "trials/E02_n5_warmup_25_s4102/resume.pt",
+      "bytes": 121727841,
+      "allocated_bytes": 121729024
+    },
+    {
+      "path": "trials/E02a_n1_cap_0.0001_s4101/resume.pt",
+      "bytes": 33953025,
+      "allocated_bytes": 33955840
+    },
+    {
+      "path": "trials/E02a_n1_cap_0.002_s4101/resume.pt",
+      "bytes": 35376373,
+      "allocated_bytes": 35377152
+    },
+    {
+      "path": "trials/E02a_n1_cap_0.01_s4101/resume.pt",
+      "bytes": 34703279,
+      "allocated_bytes": 34705408
+    },
+    {
+      "path": "trials/E02a_n1_cap_0.05_s4101/resume.pt",
+      "bytes": 35028549,
+      "allocated_bytes": 35028992
+    },
+    {
+      "path": "trials/E02a_n1_reserve_0.002_s4101/resume.pt",
+      "bytes": 34987445,
+      "allocated_bytes": 34988032
+    },
+    {
+      "path": "trials/E02a_n1_reserve_0.01_s4101/resume.pt",
+      "bytes": 34486405,
+      "allocated_bytes": 34488320
+    },
+    {
+      "path": "trials/E03_n5_balanced_5sites_s4101/resume.pt",
+      "bytes": 106597279,
+      "allocated_bytes": 106598400
+    },
+    {
+      "path": "trials/E03_n5_balanced_5sites_s4102/resume.pt",
+      "bytes": 105994007,
+      "allocated_bytes": 119967744
+    },
+    {
+      "path": "trials/E03_n5_bounds_20_s4101/resume.pt",
+      "bytes": 121267775,
+      "allocated_bytes": 121270272
+    },
+    {
+      "path": "trials/E03_n5_bounds_20_s4102/resume.pt",
+      "bytes": 125978563,
+      "allocated_bytes": 125980672
+    },
+    {
+      "path": "trials/E03_n5_bounds_3_s4101/resume.pt",
+      "bytes": 126120805,
+      "allocated_bytes": 126124032
+    },
+    {
+      "path": "trials/E03_n5_bounds_3_s4102/resume.pt",
+      "bytes": 123279009,
+      "allocated_bytes": 123281408
+    },
+    {
+      "path": "trials/E03_n5_bounds_5_s4101/resume.pt",
+      "bytes": 123246483,
+      "allocated_bytes": 123248640
+    },
+    {
+      "path": "trials/E03_n5_bounds_5_s4102/resume.pt",
+      "bytes": 122193927,
+      "allocated_bytes": 122195968
+    },
+    {
+      "path": "trials/E03_n5_concentrated_3sites_s4101/resume.pt",
+      "bytes": 114020781,
+      "allocated_bytes": 114024448
+    },
+    {
+      "path": "trials/E03_n5_concentrated_3sites_s4102/resume.pt",
+      "bytes": 111807433,
+      "allocated_bytes": 111808512
+    },
+    {
+      "path": "trials/E03_n5_global_only_s4101/resume.pt",
+      "bytes": 100906429,
+      "allocated_bytes": 100909056
+    },
+    {
+      "path": "trials/E03_n5_global_only_s4102/resume.pt",
+      "bytes": 100920219,
+      "allocated_bytes": 100921344
+    },
+    {
+      "path": "trials/E03_n5_initial_spread_0.25_s4101/resume.pt",
+      "bytes": 120151827,
+      "allocated_bytes": 120152064
+    },
+    {
+      "path": "trials/E03_n5_initial_spread_0.25_s4102/resume.pt",
+      "bytes": 120297369,
+      "allocated_bytes": 120299520
+    },
+    {
+      "path": "trials/E03_n5_initial_spread_0.5_s4101/resume.pt",
+      "bytes": 118685943,
+      "allocated_bytes": 118689792
+    },
+    {
+      "path": "trials/E03_n5_initial_spread_0.5_s4102/resume.pt",
+      "bytes": 119365377,
+      "allocated_bytes": 119365632
+    },
+    {
+      "path": "trials/E03_n5_initial_spread_3_s4101/resume.pt",
+      "bytes": 122414897,
+      "allocated_bytes": 122417152
+    },
+    {
+      "path": "trials/E03_n5_initial_spread_3_s4102/resume.pt",
+      "bytes": 120512385,
+      "allocated_bytes": 120512512
+    },
+    {
+      "path": "trials/E03_n5_local_only_s4101/resume.pt",
+      "bytes": 121452323,
+      "allocated_bytes": 134860800
+    },
+    {
+      "path": "trials/E03_n5_local_only_s4102/resume.pt",
+      "bytes": 121147819,
+      "allocated_bytes": 134266880
+    },
+    {
+      "path": "trials/E03_n5_many_8sites_s4101/resume.pt",
+      "bytes": 130226213,
+      "allocated_bytes": 130228224
+    },
+    {
+      "path": "trials/E03_n5_many_8sites_s4102/resume.pt",
+      "bytes": 129910375,
+      "allocated_bytes": 129912832
+    },
+    {
+      "path": "trials/E03_n5_radius_0.1_s4101/resume.pt",
+      "bytes": 127287735,
+      "allocated_bytes": 128540672
+    },
+    {
+      "path": "trials/E03_n5_radius_0.1_s4102/resume.pt",
+      "bytes": 124025669,
+      "allocated_bytes": 124026880
+    },
+    {
+      "path": "trials/E03_n5_radius_0.25_s4101/resume.pt",
+      "bytes": 123586533,
+      "allocated_bytes": 123588608
+    },
+    {
+      "path": "trials/E03_n5_radius_0.25_s4102/resume.pt",
+      "bytes": 124806681,
+      "allocated_bytes": 124809216
+    },
+    {
+      "path": "trials/E03_n5_radius_0.5_s4101/resume.pt",
+      "bytes": 122941775,
+      "allocated_bytes": 122945536
+    },
+    {
+      "path": "trials/E03_n5_radius_0.5_s4102/resume.pt",
+      "bytes": 120662865,
+      "allocated_bytes": 120664064
+    },
+    {
+      "path": "trials/E03_n5_radius_2_s4101/resume.pt",
+      "bytes": 119545997,
+      "allocated_bytes": 119549952
+    },
+    {
+      "path": "trials/E03_n5_radius_2_s4102/resume.pt",
+      "bytes": 123687045,
+      "allocated_bytes": 123691008
+    },
+    {
+      "path": "trials/E03_n5_radius_4_s4101/resume.pt",
+      "bytes": 120642299,
+      "allocated_bytes": 120643584
+    },
+    {
+      "path": "trials/E03_n5_radius_4_s4102/resume.pt",
+      "bytes": 121807723,
+      "allocated_bytes": 121810944
+    },
+    {
+      "path": "trials/E03_n5_scout_heavy_s4101/resume.pt",
+      "bytes": 119638265,
+      "allocated_bytes": 119640064
+    },
+    {
+      "path": "trials/E03_n5_scout_heavy_s4102/resume.pt",
+      "bytes": 118222589,
+      "allocated_bytes": 118222848
+    },
+    {
+      "path": "trials/E03_n5_shrink_0.05_s4101/resume.pt",
+      "bytes": 118954359,
+      "allocated_bytes": 118956032
+    },
+    {
+      "path": "trials/E03_n5_shrink_0.05_s4102/resume.pt",
+      "bytes": 124070225,
+      "allocated_bytes": 124071936
+    },
+    {
+      "path": "trials/E03_n5_shrink_0.2_s4101/resume.pt",
+      "bytes": 122857597,
+      "allocated_bytes": 122859520
+    },
+    {
+      "path": "trials/E03_n5_shrink_0.2_s4102/resume.pt",
+      "bytes": 122767179,
+      "allocated_bytes": 122769408
+    },
+    {
+      "path": "trials/E03_n5_six_sites_s4101/resume.pt",
+      "bytes": 103477469,
+      "allocated_bytes": 103481344
+    },
+    {
+      "path": "trials/E03_n5_six_sites_s4102/resume.pt",
+      "bytes": 102300729,
+      "allocated_bytes": 102301696
+    },
+    {
+      "path": "trials/E03_n5_stagnation_10_s4101/resume.pt",
+      "bytes": 118989783,
+      "allocated_bytes": 118992896
+    },
+    {
+      "path": "trials/E03_n5_stagnation_10_s4102/resume.pt",
+      "bytes": 123322343,
+      "allocated_bytes": 123322368
+    },
+    {
+      "path": "trials/E03_n5_stagnation_50_s4101/resume.pt",
+      "bytes": 122403927,
+      "allocated_bytes": 137117696
+    },
+    {
+      "path": "trials/E03_n5_stagnation_50_s4102/resume.pt",
+      "bytes": 120912851,
+      "allocated_bytes": 120913920
+    },
+    {
+      "path": "trials/E03b_n5_bounds15_s4101/resume.pt",
+      "bytes": 119797979,
+      "allocated_bytes": 136028160
+    },
+    {
+      "path": "trials/E03b_n5_bounds15_s4102/resume.pt",
+      "bytes": 117070041,
+      "allocated_bytes": 117071872
+    },
+    {
+      "path": "trials/E03b_n5_bounds25_s4101/resume.pt",
+      "bytes": 116966671,
+      "allocated_bytes": 116969472
+    },
+    {
+      "path": "trials/E03b_n5_bounds25_s4102/resume.pt",
+      "bytes": 118131439,
+      "allocated_bytes": 118132736
+    },
+    {
+      "path": "trials/E04_n1_nh12_bounds20_s4101/resume.pt",
+      "bytes": 128736173,
+      "allocated_bytes": 139354112
+    },
+    {
+      "path": "trials/E04_n1_nh12_bounds20_s4102/resume.pt",
+      "bytes": 127469779,
+      "allocated_bytes": 138518528
+    },
+    {
+      "path": "trials/E04_n1_nh1_bounds20_s4101/resume.pt",
+      "bytes": 36014635,
+      "allocated_bytes": 36016128
+    },
+    {
+      "path": "trials/E04_n1_nh1_bounds20_s4102/resume.pt",
+      "bytes": 37135261,
+      "allocated_bytes": 37138432
+    },
+    {
+      "path": "trials/E04_n1_nh2_bounds20_s4101/resume.pt",
+      "bytes": 45034757,
+      "allocated_bytes": 45035520
+    },
+    {
+      "path": "trials/E04_n1_nh2_bounds20_s4102/resume.pt",
+      "bytes": 44381251,
+      "allocated_bytes": 44384256
+    },
+    {
+      "path": "trials/E04_n1_nh4_bounds20_s4101/resume.pt",
+      "bytes": 57186953,
+      "allocated_bytes": 57188352
+    },
+    {
+      "path": "trials/E04_n1_nh4_bounds20_s4102/resume.pt",
+      "bytes": 58322563,
+      "allocated_bytes": 58322944
+    },
+    {
+      "path": "trials/E04_n2_nh12_bounds20_s4101/resume.pt",
+      "bytes": 388777460,
+      "allocated_bytes": 402718720
+    },
+    {
+      "path": "trials/E04_n2_nh12_bounds20_s4102/resume.pt",
+      "bytes": 389914039,
+      "allocated_bytes": 402718720
+    },
+    {
+      "path": "trials/E04_n2_nh2_bounds20_s4101/resume.pt",
+      "bytes": 123123060,
+      "allocated_bytes": 134283264
+    },
+    {
+      "path": "trials/E04_n2_nh2_bounds20_s4102/resume.pt",
+      "bytes": 121733132,
+      "allocated_bytes": 134283264
+    },
+    {
+      "path": "trials/E04_n2_nh3_bounds10_s4101/resume.pt",
+      "bytes": 154898341,
+      "allocated_bytes": 167837696
+    },
+    {
+      "path": "trials/E04_n2_nh3_bounds10_s4102/resume.pt",
+      "bytes": 155514393,
+      "allocated_bytes": 167837696
+    },
+    {
+      "path": "trials/E04_n2_nh3_bounds20_s4101/resume.pt",
+      "bytes": 150239843,
+      "allocated_bytes": 151060480
+    },
+    {
+      "path": "trials/E04_n2_nh3_bounds20_s4102/resume.pt",
+      "bytes": 145811867,
+      "allocated_bytes": 151060480
+    },
+    {
+      "path": "trials/E04_n2_nh6_bounds20_s4101/resume.pt",
+      "bytes": 230207165,
+      "allocated_bytes": 234946560
+    },
+    {
+      "path": "trials/E04_n2_nh6_bounds20_s4102/resume.pt",
+      "bytes": 232971688,
+      "allocated_bytes": 234946560
+    },
+    {
+      "path": "trials/E04_n3_nh12_bounds20_s4101/resume.pt",
+      "bytes": 378279556,
+      "allocated_bytes": 385941504
+    },
+    {
+      "path": "trials/E04_n3_nh12_bounds20_s4102/resume.pt",
+      "bytes": 380875940,
+      "allocated_bytes": 385941504
+    },
+    {
+      "path": "trials/E04_n3_nh2_bounds20_s4101/resume.pt",
+      "bytes": 122846639,
+      "allocated_bytes": 134283264
+    },
+    {
+      "path": "trials/E04_n3_nh2_bounds20_s4102/resume.pt",
+      "bytes": 119658080,
+      "allocated_bytes": 134283264
+    },
+    {
+      "path": "trials/E04_n3_nh4_bounds20_s4101/resume.pt",
+      "bytes": 181878063,
+      "allocated_bytes": 184614912
+    },
+    {
+      "path": "trials/E04_n3_nh4_bounds20_s4102/resume.pt",
+      "bytes": 181666331,
+      "allocated_bytes": 184614912
+    },
+    {
+      "path": "trials/E04_n3_nh8_bounds20_s4101/resume.pt",
+      "bytes": 271028176,
+      "allocated_bytes": 285278208
+    },
+    {
+      "path": "trials/E04_n3_nh8_bounds20_s4102/resume.pt",
+      "bytes": 272958404,
+      "allocated_bytes": 285278208
+    },
+    {
+      "path": "trials/E04_n4_nh10_bounds20_s4101/resume.pt",
+      "bytes": 281829599,
+      "allocated_bytes": 285278208
+    },
+    {
+      "path": "trials/E04_n4_nh10_bounds20_s4102/resume.pt",
+      "bytes": 279810141,
+      "allocated_bytes": 285278208
+    },
+    {
+      "path": "trials/E04_n4_nh12_bounds20_s4101/resume.pt",
+      "bytes": 320704141,
+      "allocated_bytes": 335609856
+    },
+    {
+      "path": "trials/E04_n4_nh12_bounds20_s4102/resume.pt",
+      "bytes": 327744929,
+      "allocated_bytes": 335609856
+    },
+    {
+      "path": "trials/E04_n4_nh3_bounds20_s4101/resume.pt",
+      "bytes": 131084750,
+      "allocated_bytes": 134283264
+    },
+    {
+      "path": "trials/E04_n4_nh3_bounds20_s4102/resume.pt",
+      "bytes": 131055191,
+      "allocated_bytes": 134283264
+    },
+    {
+      "path": "trials/E04_n4_nh5_bounds10_s4101/resume.pt",
+      "bytes": 179544055,
+      "allocated_bytes": 184614912
+    },
+    {
+      "path": "trials/E04_n4_nh5_bounds10_s4102/resume.pt",
+      "bytes": 181547435,
+      "allocated_bytes": 184614912
+    },
+    {
+      "path": "trials/E04_n4_nh5_bounds20_s4101/resume.pt",
+      "bytes": 178285629,
+      "allocated_bytes": 184614912
+    },
+    {
+      "path": "trials/E04_n4_nh5_bounds20_s4102/resume.pt",
+      "bytes": 179558795,
+      "allocated_bytes": 184614912
+    },
+    {
+      "path": "trials/E04_n5_nh12_bounds20_s4101/resume.pt",
+      "bytes": 206875221,
+      "allocated_bytes": 211640320
+    },
+    {
+      "path": "trials/E04_n5_nh12_bounds20_s4102/resume.pt",
+      "bytes": 207088885,
+      "allocated_bytes": 212094976
+    },
+    {
+      "path": "trials/E04_n5_nh3_bounds20_s4101/resume.pt",
+      "bytes": 77068377,
+      "allocated_bytes": 77070336
+    },
+    {
+      "path": "trials/E04_n5_nh3_bounds20_s4102/resume.pt",
+      "bytes": 76417761,
+      "allocated_bytes": 76419072
+    },
+    {
+      "path": "trials/E04_n6_nh12_bounds20_s4101/resume.pt",
+      "bytes": 132137153,
+      "allocated_bytes": 132141056
+    },
+    {
+      "path": "trials/E04_n6_nh12_bounds20_s4102/resume.pt",
+      "bytes": 132046329,
+      "allocated_bytes": 132046848
+    },
+    {
+      "path": "trials/E04_n6_nh14_bounds20_s4101/resume.pt",
+      "bytes": 150229843,
+      "allocated_bytes": 150233088
+    },
+    {
+      "path": "trials/E04_n6_nh14_bounds20_s4102/resume.pt",
+      "bytes": 151077449,
+      "allocated_bytes": 151080960
+    },
+    {
+      "path": "trials/E04_n6_nh4_bounds20_s4101/resume.pt",
+      "bytes": 57099017,
+      "allocated_bytes": 57102336
+    },
+    {
+      "path": "trials/E04_n6_nh4_bounds20_s4102/resume.pt",
+      "bytes": 56918585,
+      "allocated_bytes": 56922112
+    },
+    {
+      "path": "trials/E04_n6_nh7_bounds10_s4101/resume.pt",
+      "bytes": 85543901,
+      "allocated_bytes": 85544960
+    },
+    {
+      "path": "trials/E04_n6_nh7_bounds10_s4102/resume.pt",
+      "bytes": 86120409,
+      "allocated_bytes": 86122496
+    },
+    {
+      "path": "trials/E04_n6_nh7_bounds20_s4101/resume.pt",
+      "bytes": 86803079,
+      "allocated_bytes": 86806528
+    },
+    {
+      "path": "trials/E04_n6_nh7_bounds20_s4102/resume.pt",
+      "bytes": 86626779,
+      "allocated_bytes": 86630400
+    },
+    {
+      "path": "trials/E04_n7_nh12_bounds20_s4101/resume.pt",
+      "bytes": 27149085,
+      "allocated_bytes": 27152384
+    },
+    {
+      "path": "trials/E04_n7_nh12_bounds20_s4102/resume.pt",
+      "bytes": 27391013,
+      "allocated_bytes": 27394048
+    },
+    {
+      "path": "trials/E04_n7_nh16_bounds20_s4101/resume.pt",
+      "bytes": 35276280,
+      "allocated_bytes": 35278848
+    },
+    {
+      "path": "trials/E04_n7_nh16_bounds20_s4102/resume.pt",
+      "bytes": 35336934,
+      "allocated_bytes": 35340288
+    },
+    {
+      "path": "trials/E04_n7_nh4_bounds20_s4101/resume.pt",
+      "bytes": 11939051,
+      "allocated_bytes": 11939840
+    },
+    {
+      "path": "trials/E04_n7_nh4_bounds20_s4102/resume.pt",
+      "bytes": 11838002,
+      "allocated_bytes": 11841536
+    },
+    {
+      "path": "trials/E04_n7_nh8_bounds10_s4101/resume.pt",
+      "bytes": 19516675,
+      "allocated_bytes": 19517440
+    },
+    {
+      "path": "trials/E04_n7_nh8_bounds10_s4102/resume.pt",
+      "bytes": 19797366,
+      "allocated_bytes": 19800064
+    },
+    {
+      "path": "trials/E04_n7_nh8_bounds20_s4101/resume.pt",
+      "bytes": 19923633,
+      "allocated_bytes": 19927040
+    },
+    {
+      "path": "trials/E04_n7_nh8_bounds20_s4102/resume.pt",
+      "bytes": 19472358,
+      "allocated_bytes": 19472384
+    },
+    {
+      "path": "trials/E05a_n5_archive_continuation_lr0.01_parent4101/resume.pt",
+      "bytes": 3614419,
+      "allocated_bytes": 3616768
+    },
+    {
+      "path": "trials/E05a_n5_archive_continuation_lr0.01_parent4102/resume.pt",
+      "bytes": 3749820,
+      "allocated_bytes": 3751936
+    },
+    {
+      "path": "trials/E05a_n5_archive_continuation_lr0.03_parent4101/resume.pt",
+      "bytes": 3596036,
+      "allocated_bytes": 3596288
+    },
+    {
+      "path": "trials/E05a_n5_archive_continuation_lr0.03_parent4102/resume.pt",
+      "bytes": 3575284,
+      "allocated_bytes": 3575808
+    },
+    {
+      "path": "trials/E05a_n5_archive_fixed_lr0.01_parent4101/resume.pt",
+      "bytes": 3280196,
+      "allocated_bytes": 3280896
+    },
+    {
+      "path": "trials/E05a_n5_archive_fixed_lr0.01_parent4102/resume.pt",
+      "bytes": 3280196,
+      "allocated_bytes": 3280896
+    },
+    {
+      "path": "trials/E05a_n5_archive_fixed_lr0.03_parent4101/resume.pt",
+      "bytes": 3280196,
+      "allocated_bytes": 3280896
+    },
+    {
+      "path": "trials/E05a_n5_archive_fixed_lr0.03_parent4102/resume.pt",
+      "bytes": 3280196,
+      "allocated_bytes": 3280896
+    },
+    {
+      "path": "trials/E05b_n5_best_bee_lr0.001/resume.pt",
+      "bytes": 3280196,
+      "allocated_bytes": 3280896
+    },
+    {
+      "path": "trials/E05b_n5_best_bee_lr0.003/resume.pt",
+      "bytes": 3280196,
+      "allocated_bytes": 3280896
+    },
+    {
+      "path": "trials/E05b_n5_best_bee_lr0.01/resume.pt",
+      "bytes": 3280196,
+      "allocated_bytes": 3280896
+    },
+    {
+      "path": "trials/E05b_n5_best_bee_lr0.03/resume.pt",
+      "bytes": 3280196,
+      "allocated_bytes": 3280896
+    },
+    {
+      "path": "trials/E05c_n3_p0.02_lr0.01_s4101/resume.pt",
+      "bytes": 12689305,
+      "allocated_bytes": 12689408
+    },
+    {
+      "path": "trials/E05c_n3_p0.02_lr0.01_s4102/resume.pt",
+      "bytes": 12532541,
+      "allocated_bytes": 12533760
+    },
+    {
+      "path": "trials/E05c_n3_p0.055_lr0.01_s4101/resume.pt",
+      "bytes": 11578843,
+      "allocated_bytes": 11579392
+    },
+    {
+      "path": "trials/E05c_n3_p0.055_lr0.01_s4102/resume.pt",
+      "bytes": 11578843,
+      "allocated_bytes": 11579392
+    },
+    {
+      "path": "trials/E05c_n3_p0.062_lr0.01_s4101/resume.pt",
+      "bytes": 11578843,
+      "allocated_bytes": 11579392
+    },
+    {
+      "path": "trials/E05c_n3_p0.062_lr0.01_s4102/resume.pt",
+      "bytes": 11578843,
+      "allocated_bytes": 11579392
+    },
+    {
+      "path": "trials/E05c_n5_p0.02_lr0.01_s4101/resume.pt",
+      "bytes": 47890521,
+      "allocated_bytes": 47894528
+    },
+    {
+      "path": "trials/E05c_n5_p0.02_lr0.01_s4102/resume.pt",
+      "bytes": 48787773,
+      "allocated_bytes": 48791552
+    },
+    {
+      "path": "trials/E05c_n5_p0.02_lr0.03_s4101/resume.pt",
+      "bytes": 49476537,
+      "allocated_bytes": 49479680
+    },
+    {
+      "path": "trials/E05c_n5_p0.02_lr0.03_s4102/resume.pt",
+      "bytes": 49953501,
+      "allocated_bytes": 49954816
+    },
+    {
+      "path": "trials/E05c_n5_p0.055_lr0.01_s4101/resume.pt",
+      "bytes": 50369241,
+      "allocated_bytes": 50372608
+    },
+    {
+      "path": "trials/E05c_n5_p0.055_lr0.01_s4102/resume.pt",
+      "bytes": 49783331,
+      "allocated_bytes": 49786880
+    },
+    {
+      "path": "trials/E05c_n5_p0.055_lr0.03_s4101/resume.pt",
+      "bytes": 50684731,
+      "allocated_bytes": 50688000
+    },
+    {
+      "path": "trials/E05c_n5_p0.055_lr0.03_s4102/resume.pt",
+      "bytes": 51118121,
+      "allocated_bytes": 51122176
+    },
+    {
+      "path": "trials/E05c_n5_p0.062_lr0.01_s4101/resume.pt",
+      "bytes": 49509449,
+      "allocated_bytes": 49512448
+    },
+    {
+      "path": "trials/E05c_n5_p0.062_lr0.01_s4102/resume.pt",
+      "bytes": 49842249,
+      "allocated_bytes": 49844224
+    },
+    {
+      "path": "trials/E05c_n5_p0.062_lr0.03_s4101/resume.pt",
+      "bytes": 50549521,
+      "allocated_bytes": 50552832
+    },
+    {
+      "path": "trials/E05c_n5_p0.062_lr0.03_s4102/resume.pt",
+      "bytes": 51281027,
+      "allocated_bytes": 51281920
+    },
+    {
+      "path": "trials/E05c_n7_p0.02_lr0.01_s4101/resume.pt",
+      "bytes": 1462597,
+      "allocated_bytes": 1466368
+    },
+    {
+      "path": "trials/E05c_n7_p0.02_lr0.01_s4102/resume.pt",
+      "bytes": 1442309,
+      "allocated_bytes": 1445888
+    },
+    {
+      "path": "trials/E05c_n7_p0.055_lr0.01_s4101/resume.pt",
+      "bytes": 1366917,
+      "allocated_bytes": 1368064
+    },
+    {
+      "path": "trials/E05c_n7_p0.055_lr0.01_s4102/resume.pt",
+      "bytes": 1391877,
+      "allocated_bytes": 1392640
+    },
+    {
+      "path": "trials/E05c_n7_p0.062_lr0.01_s4101/resume.pt",
+      "bytes": 1386885,
+      "allocated_bytes": 1388544
+    },
+    {
+      "path": "trials/E05c_n7_p0.062_lr0.01_s4102/resume.pt",
+      "bytes": 1386885,
+      "allocated_bytes": 1388544
+    },
+    {
+      "path": "trials/E05d_n1_nh2_lr0.01/resume.pt",
+      "bytes": 419653,
+      "allocated_bytes": 421888
+    },
+    {
+      "path": "trials/E05d_n1_nh2_lr0.03/resume.pt",
+      "bytes": 419653,
+      "allocated_bytes": 421888
+    },
+    {
+      "path": "trials/E05d_n2_nh6_lr0.01/resume.pt",
+      "bytes": 652101,
+      "allocated_bytes": 655360
+    },
+    {
+      "path": "trials/E05d_n2_nh6_lr0.03/resume.pt",
+      "bytes": 652101,
+      "allocated_bytes": 655360
+    },
+    {
+      "path": "trials/E05d_n3_nh12_lr0.01/resume.pt",
+      "bytes": 1233221,
+      "allocated_bytes": 1236992
+    },
+    {
+      "path": "trials/E05d_n3_nh12_lr0.03/resume.pt",
+      "bytes": 1233221,
+      "allocated_bytes": 1236992
+    },
+    {
+      "path": "trials/E05d_n4_nh3_lr0.01/resume.pt",
+      "bytes": 595909,
+      "allocated_bytes": 598016
+    },
+    {
+      "path": "trials/E05d_n4_nh3_lr0.03/resume.pt",
+      "bytes": 595909,
+      "allocated_bytes": 598016
+    },
+    {
+      "path": "trials/E05d_n5_nh12_lr0.01/resume.pt",
+      "bytes": 1586629,
+      "allocated_bytes": 1589248
+    },
+    {
+      "path": "trials/E05d_n5_nh12_lr0.03/resume.pt",
+      "bytes": 1586629,
+      "allocated_bytes": 1589248
+    },
+    {
+      "path": "trials/E05d_n6_nh7_lr0.01/resume.pt",
+      "bytes": 1188165,
+      "allocated_bytes": 1191936
+    },
+    {
+      "path": "trials/E05d_n6_nh7_lr0.03/resume.pt",
+      "bytes": 1188165,
+      "allocated_bytes": 1191936
+    },
+    {
+      "path": "trials/E05d_n7_nh16_lr0.01/resume.pt",
+      "bytes": 2544453,
+      "allocated_bytes": 2547712
+    },
+    {
+      "path": "trials/E05d_n7_nh16_lr0.03/resume.pt",
+      "bytes": 2544453,
+      "allocated_bytes": 2547712
+    },
+    {
+      "path": "trials/E05e_n4_extra1000_lr0.03/resume.pt",
+      "bytes": 1929988,
+      "allocated_bytes": 1933312
+    },
+    {
+      "path": "trials/E05e_n6_extra1000_lr0.03/resume.pt",
+      "bytes": 3866244,
+      "allocated_bytes": 3866624
+    },
+    {
+      "path": "trials/E05f_n5_halfwidth_refine300/resume.pt",
+      "bytes": 657861,
+      "allocated_bytes": 659456
+    },
+    {
+      "path": "trials/E05g_n5_halfwidth_extra1000/resume.pt",
+      "bytes": 2126340,
+      "allocated_bytes": 2129920
+    },
+    {
+      "path": "trials/E05h_m2_n3_finish300/resume.pt",
+      "bytes": 770373,
+      "allocated_bytes": 774144
+    },
+    {
+      "path": "trials/E05h_m2_n5_finish300/resume.pt",
+      "bytes": 1188165,
+      "allocated_bytes": 1191936
+    },
+    {
+      "path": "trials/E05i_n7_nh16_s9101/resume.pt",
+      "bytes": 2544453,
+      "allocated_bytes": 2547712
+    },
+    {
+      "path": "trials/E05i_n7_nh16_s9102/resume.pt",
+      "bytes": 2544453,
+      "allocated_bytes": 2547712
+    },
+    {
+      "path": "trials/E05i_n7_nh8_s9101/resume.pt",
+      "bytes": 1497797,
+      "allocated_bytes": 1499136
+    },
+    {
+      "path": "trials/E05i_n7_nh8_s9102/resume.pt",
+      "bytes": 1497797,
+      "allocated_bytes": 1499136
+    },
+    {
+      "path": "trials/E05j_n7_nh4_s9101/resume.pt",
+      "bytes": 975045,
+      "allocated_bytes": 978944
+    },
+    {
+      "path": "trials/E05j_n7_nh4_s9102/resume.pt",
+      "bytes": 975045,
+      "allocated_bytes": 978944
+    },
+    {
+      "path": "trials/E06a_n5_bounds10_s5101/resume.pt",
+      "bytes": 120253215,
+      "allocated_bytes": 120254464
+    },
+    {
+      "path": "trials/E06a_n5_bounds10_s5102/resume.pt",
+      "bytes": 121803369,
+      "allocated_bytes": 121806848
+    },
+    {
+      "path": "trials/E06a_n5_bounds10_s5103/resume.pt",
+      "bytes": 122822661,
+      "allocated_bytes": 122826752
+    },
+    {
+      "path": "trials/E06a_n5_bounds20_s5101/resume.pt",
+      "bytes": 121477901,
+      "allocated_bytes": 121479168
+    },
+    {
+      "path": "trials/E06a_n5_bounds20_s5102/resume.pt",
+      "bytes": 120661879,
+      "allocated_bytes": 120664064
+    },
+    {
+      "path": "trials/E06a_n5_bounds20_s5103/resume.pt",
+      "bytes": 122950387,
+      "allocated_bytes": 122953728
+    },
+    {
+      "path": "trials/E06b_n5_b20_p0.0600_s5101/resume.pt",
+      "bytes": 136540497,
+      "allocated_bytes": 152211456
+    },
+    {
+      "path": "trials/E06b_n5_b20_p0.0600_s5102/resume.pt",
+      "bytes": 135403335,
+      "allocated_bytes": 135405568
+    },
+    {
+      "path": "trials/E06b_n5_b20_p0.0620_s5101/resume.pt",
+      "bytes": 141197481,
+      "allocated_bytes": 141492224
+    },
+    {
+      "path": "trials/E06b_n5_b20_p0.0620_s5102/resume.pt",
+      "bytes": 137721979,
+      "allocated_bytes": 137723904
+    },
+    {
+      "path": "trials/E06b_n5_b20_p0.0630_s5101/resume.pt",
+      "bytes": 133595849,
+      "allocated_bytes": 133599232
+    },
+    {
+      "path": "trials/E06b_n5_b20_p0.0630_s5102/resume.pt",
+      "bytes": 124999721,
+      "allocated_bytes": 125001728
+    },
+    {
+      "path": "trials/E06b_n5_b20_p0.0633_s5101/resume.pt",
+      "bytes": 138681489,
+      "allocated_bytes": 138682368
+    },
+    {
+      "path": "trials/E06b_n5_b20_p0.0633_s5102/resume.pt",
+      "bytes": 124820381,
+      "allocated_bytes": 124821504
+    },
+    {
+      "path": "trials/E06c_n5_b10_p0.0633_s5101/resume.pt",
+      "bytes": 121267559,
+      "allocated_bytes": 121270272
+    },
+    {
+      "path": "trials/E06c_n5_b10_p0.0633_s5102/resume.pt",
+      "bytes": 120315281,
+      "allocated_bytes": 120315904
+    },
+    {
+      "path": "trials/E06c_n5_b20_p0.0633_s4101/resume.pt",
+      "bytes": 117128597,
+      "allocated_bytes": 117129216
+    },
+    {
+      "path": "trials/E06c_n5_b20_p0.0633_s4102/resume.pt",
+      "bytes": 113985489,
+      "allocated_bytes": 113987584
+    },
+    {
+      "path": "trials/E06d_n5_nh12_b20_s5101/resume.pt",
+      "bytes": 160017491,
+      "allocated_bytes": 170082304
+    },
+    {
+      "path": "trials/E06d_n5_nh12_b20_s5102/resume.pt",
+      "bytes": 159056875,
+      "allocated_bytes": 173187072
+    },
+    {
+      "path": "trials/E06d_n5_nh12_b20_s5103/resume.pt",
+      "bytes": 154141319,
+      "allocated_bytes": 162926592
+    },
+    {
+      "path": "trials/E06d_n5_nh3_b20_s5101/resume.pt",
+      "bytes": 51603279,
+      "allocated_bytes": 51605504
+    },
+    {
+      "path": "trials/E06d_n5_nh3_b20_s5102/resume.pt",
+      "bytes": 49806943,
+      "allocated_bytes": 49807360
+    },
+    {
+      "path": "trials/E06d_n5_nh3_b20_s5103/resume.pt",
+      "bytes": 54020771,
+      "allocated_bytes": 54022144
+    },
+    {
+      "path": "trials/E06e_n7_nh16_b20_s5101/resume.pt",
+      "bytes": 27820390,
+      "allocated_bytes": 27824128
+    },
+    {
+      "path": "trials/E06e_n7_nh16_b20_s5102/resume.pt",
+      "bytes": 27474255,
+      "allocated_bytes": 27475968
+    },
+    {
+      "path": "trials/E06e_n7_nh16_b20_s5103/resume.pt",
+      "bytes": 28559002,
+      "allocated_bytes": 28561408
+    },
+    {
+      "path": "trials/E06e_n7_nh8_b20_s5101/resume.pt",
+      "bytes": 15522850,
+      "allocated_bytes": 15523840
+    },
+    {
+      "path": "trials/E06e_n7_nh8_b20_s5102/resume.pt",
+      "bytes": 15428070,
+      "allocated_bytes": 15429632
+    },
+    {
+      "path": "trials/E06e_n7_nh8_b20_s5103/resume.pt",
+      "bytes": 15359655,
+      "allocated_bytes": 15360000
+    },
+    {
+      "path": "trials/E07_cold_m1_n8_bee_s5101/resume.pt",
+      "bytes": 5848816,
+      "allocated_bytes": 5849088
+    },
+    {
+      "path": "trials/E07_cold_m1_n8_bee_s5102/resume.pt",
+      "bytes": 6557672,
+      "allocated_bytes": 6557696
+    },
+    {
+      "path": "trials/E07_warm_m1_n7_adam_s5101/resume.pt",
+      "bytes": 1498053,
+      "allocated_bytes": 1499136
+    },
+    {
+      "path": "trials/E07_warm_m1_n7_adam_s5102/resume.pt",
+      "bytes": 1498053,
+      "allocated_bytes": 1499136
+    },
+    {
+      "path": "trials/E07_warm_m1_n7_bee_s5101/resume.pt",
+      "bytes": 18474220,
+      "allocated_bytes": 18477056
+    },
+    {
+      "path": "trials/E07_warm_m1_n8_adam_s5101/resume.pt",
+      "bytes": 1771205,
+      "allocated_bytes": 1773568
+    },
+    {
+      "path": "trials/E07_warm_m1_n8_adam_s5102/resume.pt",
+      "bytes": 1771205,
+      "allocated_bytes": 1773568
+    },
+    {
+      "path": "trials/E07_warm_m1_n8_bee_s5101/resume.pt",
+      "bytes": 5356224,
+      "allocated_bytes": 5357568
+    },
+    {
+      "path": "trials/E07_warm_m1_n9_adam_s5101/resume.pt",
+      "bytes": 1009925,
+      "allocated_bytes": 1011712
+    },
+    {
+      "path": "trials/E07_warm_m1_n9_adam_s5102/resume.pt",
+      "bytes": 989829,
+      "allocated_bytes": 991232
+    },
+    {
+      "path": "trials/E07_warm_m2_n5_adam_s5101/resume.pt",
+      "bytes": 1188421,
+      "allocated_bytes": 1191936
+    },
+    {
+      "path": "trials/E07_warm_m2_n5_adam_s5102/resume.pt",
+      "bytes": 1188421,
+      "allocated_bytes": 1191936
+    },
+    {
+      "path": "trials/E07_warm_m2_n5_bee_s5101/resume.pt",
+      "bytes": 38310959,
+      "allocated_bytes": 38313984
+    },
+    {
+      "path": "trials/E07b_updated_m1_n8_transfer/resume.pt",
+      "bytes": 112951,
+      "allocated_bytes": 114688
+    },
+    {
+      "path": "trials/E07b_updated_m1_n9_transfer/resume.pt",
+      "bytes": 206263,
+      "allocated_bytes": 208896
+    },
+    {
+      "path": "trials/E07b_updated_m2_n5_transfer/resume.pt",
+      "bytes": 53239,
+      "allocated_bytes": 53248
+    },
+    {
+      "path": "trials/E08_m2_n3_p0.04_s5101/resume.pt",
+      "bytes": 195691097,
+      "allocated_bytes": 201392128
+    },
+    {
+      "path": "trials/E08_m2_n3_p0.04_s5102/resume.pt",
+      "bytes": 191731049,
+      "allocated_bytes": 201392128
+    },
+    {
+      "path": "trials/E08_m2_n3_p0.055_s5101/resume.pt",
+      "bytes": 198782435,
+      "allocated_bytes": 201392128
+    },
+    {
+      "path": "trials/E08_m2_n3_p0.055_s5102/resume.pt",
+      "bytes": 195194842,
+      "allocated_bytes": 201392128
+    },
+    {
+      "path": "trials/E08_m2_n3_p0.062_s5101/resume.pt",
+      "bytes": 194369521,
+      "allocated_bytes": 201392128
+    },
+    {
+      "path": "trials/E08_m2_n3_p0.062_s5102/resume.pt",
+      "bytes": 194318097,
+      "allocated_bytes": 201392128
+    },
+    {
+      "path": "trials/E08_m2_n5_p0.04_s5101/resume.pt",
+      "bytes": 63551817,
+      "allocated_bytes": 63553536
+    },
+    {
+      "path": "trials/E08_m2_n5_p0.04_s5102/resume.pt",
+      "bytes": 63792565,
+      "allocated_bytes": 63795200
+    },
+    {
+      "path": "trials/E08_m2_n5_p0.055_s5101/resume.pt",
+      "bytes": 63333731,
+      "allocated_bytes": 63336448
+    },
+    {
+      "path": "trials/E08_m2_n5_p0.055_s5102/resume.pt",
+      "bytes": 64816697,
+      "allocated_bytes": 64819200
+    },
+    {
+      "path": "trials/E08_m2_n5_p0.062_s5101/resume.pt",
+      "bytes": 64267951,
+      "allocated_bytes": 64270336
+    },
+    {
+      "path": "trials/E08_m2_n5_p0.062_s5102/resume.pt",
+      "bytes": 64092471,
+      "allocated_bytes": 64094208
+    },
+    {
+      "path": "trials/E10_n5_p0.06338_balanced_s6101/resume.pt",
+      "bytes": 209256905,
+      "allocated_bytes": 218169344
+    },
+    {
+      "path": "trials/E10_n5_p0.06338_balanced_s6102/resume.pt",
+      "bytes": 217284297,
+      "allocated_bytes": 218169344
+    },
+    {
+      "path": "trials/E10_n5_p0.06338_balanced_s6103/resume.pt",
+      "bytes": 215420249,
+      "allocated_bytes": 218169344
+    },
+    {
+      "path": "trials/E10_n5_p0.06338_global_s6101/resume.pt",
+      "bytes": 210478725,
+      "allocated_bytes": 218169344
+    },
+    {
+      "path": "trials/E10_n5_p0.06338_global_s6102/resume.pt",
+      "bytes": 218804965,
+      "allocated_bytes": 234946560
+    },
+    {
+      "path": "trials/E10_n5_p0.06338_global_s6103/resume.pt",
+      "bytes": 213170361,
+      "allocated_bytes": 218169344
+    },
+    {
+      "path": "trials/E10_n5_p0.0634_balanced_s6101/resume.pt",
+      "bytes": 228572221,
+      "allocated_bytes": 234946560
+    },
+    {
+      "path": "trials/E10_n5_p0.0634_balanced_s6102/resume.pt",
+      "bytes": 232332601,
+      "allocated_bytes": 234946560
+    },
+    {
+      "path": "trials/E10_n5_p0.0634_balanced_s6103/resume.pt",
+      "bytes": 233015437,
+      "allocated_bytes": 234946560
+    },
+    {
+      "path": "trials/E10_n5_p0.0634_global_s6101/resume.pt",
+      "bytes": 228638557,
+      "allocated_bytes": 234946560
+    },
+    {
+      "path": "trials/E10_n5_p0.0634_global_s6102/resume.pt",
+      "bytes": 231796797,
+      "allocated_bytes": 234946560
+    },
+    {
+      "path": "trials/E10_n5_p0.0634_global_s6103/resume.pt",
+      "bytes": 231078989,
+      "allocated_bytes": 234946560
+    },
+    {
+      "path": "trials/E11_n5_jitter0.3_p0.02_lr0.01_s4101/resume.pt",
+      "bytes": 7734268,
+      "allocated_bytes": 7737344
+    },
+    {
+      "path": "trials/E11_n5_jitter0.3_p0.02_lr0.01_s4102/resume.pt",
+      "bytes": 7774812,
+      "allocated_bytes": 7778304
+    },
+    {
+      "path": "trials/E11_n5_jitter0.3_p0.02_lr0.03_s4101/resume.pt",
+      "bytes": 7503687,
+      "allocated_bytes": 7503872
+    },
+    {
+      "path": "trials/E11_n5_jitter0.3_p0.02_lr0.03_s4102/resume.pt",
+      "bytes": 7558770,
+      "allocated_bytes": 7561216
+    },
+    {
+      "path": "trials/E11_n5_jitter0.3_p0.055_lr0.01_s4101/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter0.3_p0.055_lr0.01_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter0.3_p0.055_lr0.03_s4101/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter0.3_p0.055_lr0.03_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter0.3_p0.062_lr0.01_s4101/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter0.3_p0.062_lr0.01_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter0.3_p0.062_lr0.03_s4101/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter0.3_p0.062_lr0.03_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter1_p0.02_lr0.01_s4101/resume.pt",
+      "bytes": 7925587,
+      "allocated_bytes": 7925760
+    },
+    {
+      "path": "trials/E11_n5_jitter1_p0.02_lr0.01_s4102/resume.pt",
+      "bytes": 7709992,
+      "allocated_bytes": 7712768
+    },
+    {
+      "path": "trials/E11_n5_jitter1_p0.02_lr0.03_s4101/resume.pt",
+      "bytes": 7711723,
+      "allocated_bytes": 7712768
+    },
+    {
+      "path": "trials/E11_n5_jitter1_p0.02_lr0.03_s4102/resume.pt",
+      "bytes": 7688536,
+      "allocated_bytes": 7692288
+    },
+    {
+      "path": "trials/E11_n5_jitter1_p0.055_lr0.01_s4101/resume.pt",
+      "bytes": 7740610,
+      "allocated_bytes": 7741440
+    },
+    {
+      "path": "trials/E11_n5_jitter1_p0.055_lr0.01_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter1_p0.055_lr0.03_s4101/resume.pt",
+      "bytes": 7545704,
+      "allocated_bytes": 7548928
+    },
+    {
+      "path": "trials/E11_n5_jitter1_p0.055_lr0.03_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter1_p0.062_lr0.01_s4101/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter1_p0.062_lr0.01_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter1_p0.062_lr0.03_s4101/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter1_p0.062_lr0.03_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter2_p0.02_lr0.01_s4101/resume.pt",
+      "bytes": 8132854,
+      "allocated_bytes": 8134656
+    },
+    {
+      "path": "trials/E11_n5_jitter2_p0.02_lr0.01_s4102/resume.pt",
+      "bytes": 7768087,
+      "allocated_bytes": 7770112
+    },
+    {
+      "path": "trials/E11_n5_jitter2_p0.02_lr0.03_s4101/resume.pt",
+      "bytes": 7863458,
+      "allocated_bytes": 7864320
+    },
+    {
+      "path": "trials/E11_n5_jitter2_p0.02_lr0.03_s4102/resume.pt",
+      "bytes": 7710442,
+      "allocated_bytes": 7712768
+    },
+    {
+      "path": "trials/E11_n5_jitter2_p0.055_lr0.01_s4101/resume.pt",
+      "bytes": 7819904,
+      "allocated_bytes": 7823360
+    },
+    {
+      "path": "trials/E11_n5_jitter2_p0.055_lr0.01_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter2_p0.055_lr0.03_s4101/resume.pt",
+      "bytes": 7595471,
+      "allocated_bytes": 7598080
+    },
+    {
+      "path": "trials/E11_n5_jitter2_p0.055_lr0.03_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter2_p0.062_lr0.01_s4101/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter2_p0.062_lr0.01_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter2_p0.062_lr0.03_s4101/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter2_p0.062_lr0.03_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter4_p0.02_lr0.01_s4101/resume.pt",
+      "bytes": 7605783,
+      "allocated_bytes": 7606272
+    },
+    {
+      "path": "trials/E11_n5_jitter4_p0.02_lr0.01_s4102/resume.pt",
+      "bytes": 7800241,
+      "allocated_bytes": 7802880
+    },
+    {
+      "path": "trials/E11_n5_jitter4_p0.02_lr0.03_s4101/resume.pt",
+      "bytes": 7572157,
+      "allocated_bytes": 7573504
+    },
+    {
+      "path": "trials/E11_n5_jitter4_p0.02_lr0.03_s4102/resume.pt",
+      "bytes": 7588619,
+      "allocated_bytes": 7589888
+    },
+    {
+      "path": "trials/E11_n5_jitter4_p0.055_lr0.01_s4101/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter4_p0.055_lr0.01_s4102/resume.pt",
+      "bytes": 7607706,
+      "allocated_bytes": 7610368
+    },
+    {
+      "path": "trials/E11_n5_jitter4_p0.055_lr0.03_s4101/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter4_p0.055_lr0.03_s4102/resume.pt",
+      "bytes": 7440406,
+      "allocated_bytes": 7442432
+    },
+    {
+      "path": "trials/E11_n5_jitter4_p0.062_lr0.01_s4101/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter4_p0.062_lr0.01_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter4_p0.062_lr0.03_s4101/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter4_p0.062_lr0.03_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter8_p0.02_lr0.01_s4101/resume.pt",
+      "bytes": 7594511,
+      "allocated_bytes": 7598080
+    },
+    {
+      "path": "trials/E11_n5_jitter8_p0.02_lr0.01_s4102/resume.pt",
+      "bytes": 7868582,
+      "allocated_bytes": 7872512
+    },
+    {
+      "path": "trials/E11_n5_jitter8_p0.02_lr0.03_s4101/resume.pt",
+      "bytes": 7466090,
+      "allocated_bytes": 7467008
+    },
+    {
+      "path": "trials/E11_n5_jitter8_p0.02_lr0.03_s4102/resume.pt",
+      "bytes": 7578563,
+      "allocated_bytes": 7581696
+    },
+    {
+      "path": "trials/E11_n5_jitter8_p0.055_lr0.01_s4101/resume.pt",
+      "bytes": 6955324,
+      "allocated_bytes": 6959104
+    },
+    {
+      "path": "trials/E11_n5_jitter8_p0.055_lr0.01_s4102/resume.pt",
+      "bytes": 7679697,
+      "allocated_bytes": 7680000
+    },
+    {
+      "path": "trials/E11_n5_jitter8_p0.055_lr0.03_s4101/resume.pt",
+      "bytes": 6955324,
+      "allocated_bytes": 6959104
+    },
+    {
+      "path": "trials/E11_n5_jitter8_p0.055_lr0.03_s4102/resume.pt",
+      "bytes": 7463784,
+      "allocated_bytes": 7467008
+    },
+    {
+      "path": "trials/E11_n5_jitter8_p0.062_lr0.01_s4101/resume.pt",
+      "bytes": 6955132,
+      "allocated_bytes": 6959104
+    },
+    {
+      "path": "trials/E11_n5_jitter8_p0.062_lr0.01_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E11_n5_jitter8_p0.062_lr0.03_s4101/resume.pt",
+      "bytes": 6955132,
+      "allocated_bytes": 6959104
+    },
+    {
+      "path": "trials/E11_n5_jitter8_p0.062_lr0.03_s4102/resume.pt",
+      "bytes": 6952892,
+      "allocated_bytes": 6955008
+    },
+    {
+      "path": "trials/E12_n7_cold_100k_s9101/resume.pt",
+      "bytes": 311016973,
+      "allocated_bytes": 312897536
+    },
+    {
+      "path": "trials/E12_n7_cold_100k_s9102/resume.pt",
+      "bytes": 311114887,
+      "allocated_bytes": 315883520
+    },
+    {
+      "path": "trials/E12_n7_cold_nh8_100k_s9101/resume.pt",
+      "bytes": 171512421,
+      "allocated_bytes": 171515904
+    },
+    {
+      "path": "trials/E12_n7_cold_nh8_100k_s9102/resume.pt",
+      "bytes": 171068783,
+      "allocated_bytes": 171069440
+    },
+    {
+      "path": "trials/E13_n1_adam_default_p0.02_lr0.03_s7101/resume.pt",
+      "bytes": 3246360,
+      "allocated_bytes": 3248128
+    },
+    {
+      "path": "trials/E13_n1_adam_default_p0.02_lr0.03_s7102/resume.pt",
+      "bytes": 3246360,
+      "allocated_bytes": 3248128
+    },
+    {
+      "path": "trials/E13_n1_adam_default_p0.02_lr0.03_s7103/resume.pt",
+      "bytes": 3246360,
+      "allocated_bytes": 3248128
+    },
+    {
+      "path": "trials/E13_n2_adam_default_p0.02_lr0.03_s7101/resume.pt",
+      "bytes": 3761791,
+      "allocated_bytes": 3764224
+    },
+    {
+      "path": "trials/E13_n2_adam_default_p0.02_lr0.03_s7102/resume.pt",
+      "bytes": 3958235,
+      "allocated_bytes": 3960832
+    },
+    {
+      "path": "trials/E13_n2_adam_default_p0.02_lr0.03_s7103/resume.pt",
+      "bytes": 3923946,
+      "allocated_bytes": 3923968
+    },
+    {
+      "path": "trials/E13_n3_adam_default_p0.02_lr0.03_s7101/resume.pt",
+      "bytes": 5131821,
+      "allocated_bytes": 5132288
+    },
+    {
+      "path": "trials/E13_n3_adam_default_p0.02_lr0.03_s7102/resume.pt",
+      "bytes": 5160269,
+      "allocated_bytes": 5160960
+    },
+    {
+      "path": "trials/E13_n3_adam_default_p0.02_lr0.03_s7103/resume.pt",
+      "bytes": 5077746,
+      "allocated_bytes": 5079040
+    },
+    {
+      "path": "trials/E13_n4_adam_default_p0.02_lr0.03_s7101/resume.pt",
+      "bytes": 5939348,
+      "allocated_bytes": 5943296
+    },
+    {
+      "path": "trials/E13_n4_adam_default_p0.02_lr0.03_s7102/resume.pt",
+      "bytes": 5919937,
+      "allocated_bytes": 5922816
+    },
+    {
+      "path": "trials/E13_n4_adam_default_p0.02_lr0.03_s7103/resume.pt",
+      "bytes": 5909174,
+      "allocated_bytes": 5910528
+    },
+    {
+      "path": "trials/E13_n5_adam_default_p0.02_lr0.01_s7101/resume.pt",
+      "bytes": 7709161,
+      "allocated_bytes": 7712768
+    },
+    {
+      "path": "trials/E13_n5_adam_default_p0.02_lr0.01_s7102/resume.pt",
+      "bytes": 7718512,
+      "allocated_bytes": 7720960
+    },
+    {
+      "path": "trials/E13_n5_adam_default_p0.02_lr0.01_s7103/resume.pt",
+      "bytes": 7772378,
+      "allocated_bytes": 7774208
+    },
+    {
+      "path": "trials/E13_n5_adam_default_p0.02_lr0.01_s7104/resume.pt",
+      "bytes": 7750537,
+      "allocated_bytes": 7753728
+    },
+    {
+      "path": "trials/E13_n5_adam_default_p0.02_lr0.01_s7105/resume.pt",
+      "bytes": 7743107,
+      "allocated_bytes": 7745536
+    },
+    {
+      "path": "trials/E13_n5_adam_default_p0.02_lr0.03_s7101/resume.pt",
+      "bytes": 7523863,
+      "allocated_bytes": 7524352
+    },
+    {
+      "path": "trials/E13_n5_adam_default_p0.02_lr0.03_s7102/resume.pt",
+      "bytes": 7451615,
+      "allocated_bytes": 7454720
+    },
+    {
+      "path": "trials/E13_n5_adam_default_p0.02_lr0.03_s7103/resume.pt",
+      "bytes": 7497988,
+      "allocated_bytes": 7499776
+    },
+    {
+      "path": "trials/E13_n5_adam_default_p0.02_lr0.03_s7104/resume.pt",
+      "bytes": 7481847,
+      "allocated_bytes": 7483392
+    },
+    {
+      "path": "trials/E13_n5_adam_default_p0.02_lr0.03_s7105/resume.pt",
+      "bytes": 7536225,
+      "allocated_bytes": 7536640
+    },
+    {
+      "path": "trials/E13_n5_adam_jitter0.3_p0.02_lr0.03_s7101/resume.pt",
+      "bytes": 7531614,
+      "allocated_bytes": 7532544
+    },
+    {
+      "path": "trials/E13_n5_adam_jitter0.3_p0.02_lr0.03_s7102/resume.pt",
+      "bytes": 7544871,
+      "allocated_bytes": 7548928
+    },
+    {
+      "path": "trials/E13_n5_adam_jitter0.3_p0.02_lr0.03_s7103/resume.pt",
+      "bytes": 7494593,
+      "allocated_bytes": 7495680
+    },
+    {
+      "path": "trials/E13_n5_adam_jitter0.3_p0.02_lr0.03_s7104/resume.pt",
+      "bytes": 7465001,
+      "allocated_bytes": 7467008
+    },
+    {
+      "path": "trials/E13_n5_adam_jitter0.3_p0.02_lr0.03_s7105/resume.pt",
+      "bytes": 7490301,
+      "allocated_bytes": 7491584
+    },
+    {
+      "path": "trials/E13_n6_adam_default_p0.02_lr0.03_s7101/resume.pt",
+      "bytes": 8676380,
+      "allocated_bytes": 8679424
+    },
+    {
+      "path": "trials/E13_n6_adam_default_p0.02_lr0.03_s7102/resume.pt",
+      "bytes": 8735108,
+      "allocated_bytes": 8736768
+    },
+    {
+      "path": "trials/E13_n6_adam_default_p0.02_lr0.03_s7103/resume.pt",
+      "bytes": 8833862,
+      "allocated_bytes": 8835072
+    },
+    {
+      "path": "trials/E13_n7_adam_default_p0.02_lr0.03_s7101/resume.pt",
+      "bytes": 6512073,
+      "allocated_bytes": 6512640
+    },
+    {
+      "path": "trials/E13_n7_adam_default_p0.02_lr0.03_s7102/resume.pt",
+      "bytes": 6494781,
+      "allocated_bytes": 6496256
+    },
+    {
+      "path": "trials/E13_n7_adam_default_p0.02_lr0.03_s7103/resume.pt",
+      "bytes": 6476724,
+      "allocated_bytes": 6479872
+    },
+    {
+      "path": "trials/E13_n7_nh16_adam_default_p0.02_lr0.03_s7101/resume.pt",
+      "bytes": 10895478,
+      "allocated_bytes": 10899456
+    },
+    {
+      "path": "trials/E13_n7_nh16_adam_default_p0.02_lr0.03_s7102/resume.pt",
+      "bytes": 17996739,
+      "allocated_bytes": 17997824
+    },
+    {
+      "path": "trials/E13_n7_nh16_adam_default_p0.02_lr0.03_s7103/resume.pt",
+      "bytes": 18293032,
+      "allocated_bytes": 18296832
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_cap0.0001_s8101/resume.pt",
+      "bytes": 7591116,
+      "allocated_bytes": 7593984
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_cap0.0001_s8102/resume.pt",
+      "bytes": 8210802,
+      "allocated_bytes": 8212480
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_cap0.0001_s8103/resume.pt",
+      "bytes": 8699248,
+      "allocated_bytes": 8699904
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_cap0.01_s8101/resume.pt",
+      "bytes": 7530588,
+      "allocated_bytes": 7532544
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_cap0.01_s8102/resume.pt",
+      "bytes": 7458276,
+      "allocated_bytes": 7458816
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_cap0.01_s8103/resume.pt",
+      "bytes": 7437204,
+      "allocated_bytes": 7438336
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_fixed_p002_s8101/resume.pt",
+      "bytes": 6530300,
+      "allocated_bytes": 6533120
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_fixed_p002_s8102/resume.pt",
+      "bytes": 6530300,
+      "allocated_bytes": 6533120
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_fixed_p002_s8103/resume.pt",
+      "bytes": 6530300,
+      "allocated_bytes": 6533120
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_reference_s8101/resume.pt",
+      "bytes": 7501190,
+      "allocated_bytes": 7503872
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_reference_s8102/resume.pt",
+      "bytes": 7494401,
+      "allocated_bytes": 7495680
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_reference_s8103/resume.pt",
+      "bytes": 7472303,
+      "allocated_bytes": 7475200
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_warmup100_s8101/resume.pt",
+      "bytes": 7330195,
+      "allocated_bytes": 7331840
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_warmup100_s8102/resume.pt",
+      "bytes": 7925412,
+      "allocated_bytes": 7925760
+    },
+    {
+      "path": "trials/E14_n5_adam_j0.3_warmup100_s8103/resume.pt",
+      "bytes": 7838816,
+      "allocated_bytes": 7839744
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_cap0.0001_s8101/resume.pt",
+      "bytes": 8584728,
+      "allocated_bytes": 8585216
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_cap0.0001_s8102/resume.pt",
+      "bytes": 8344602,
+      "allocated_bytes": 8347648
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_cap0.0001_s8103/resume.pt",
+      "bytes": 8356197,
+      "allocated_bytes": 8359936
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_cap0.01_s8101/resume.pt",
+      "bytes": 7439830,
+      "allocated_bytes": 7442432
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_cap0.01_s8102/resume.pt",
+      "bytes": 7431952,
+      "allocated_bytes": 7434240
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_cap0.01_s8103/resume.pt",
+      "bytes": 7457892,
+      "allocated_bytes": 7458816
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_cap0.05_s8101/resume.pt",
+      "bytes": 7439702,
+      "allocated_bytes": 7442432
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_cap0.05_s8102/resume.pt",
+      "bytes": 7427212,
+      "allocated_bytes": 7430144
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_cap0.05_s8103/resume.pt",
+      "bytes": 7439189,
+      "allocated_bytes": 7442432
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_fixed_p002_s8101/resume.pt",
+      "bytes": 6530300,
+      "allocated_bytes": 6533120
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_fixed_p002_s8102/resume.pt",
+      "bytes": 6530300,
+      "allocated_bytes": 6533120
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_fixed_p002_s8103/resume.pt",
+      "bytes": 6530300,
+      "allocated_bytes": 6533120
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_growth0.0001_s8101/resume.pt",
+      "bytes": 7292579,
+      "allocated_bytes": 7294976
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_growth0.0001_s8102/resume.pt",
+      "bytes": 7279961,
+      "allocated_bytes": 7282688
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_growth0.0001_s8103/resume.pt",
+      "bytes": 7317879,
+      "allocated_bytes": 7319552
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_growth1e-06_s8101/resume.pt",
+      "bytes": 7757455,
+      "allocated_bytes": 7757824
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_growth1e-06_s8102/resume.pt",
+      "bytes": 7744645,
+      "allocated_bytes": 7745536
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_growth1e-06_s8103/resume.pt",
+      "bytes": 7976378,
+      "allocated_bytes": 7979008
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_reference_s8101/resume.pt",
+      "bytes": 7450911,
+      "allocated_bytes": 7454720
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_reference_s8102/resume.pt",
+      "bytes": 7447132,
+      "allocated_bytes": 7450624
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_reference_s8103/resume.pt",
+      "bytes": 7490814,
+      "allocated_bytes": 7491584
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_target0.0001_s8101/resume.pt",
+      "bytes": 7448349,
+      "allocated_bytes": 7450624
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_target0.0001_s8102/resume.pt",
+      "bytes": 7445851,
+      "allocated_bytes": 7446528
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_target0.0001_s8103/resume.pt",
+      "bytes": 7478004,
+      "allocated_bytes": 7479296
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_target1e-05_s8101/resume.pt",
+      "bytes": 7452320,
+      "allocated_bytes": 7454720
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_target1e-05_s8102/resume.pt",
+      "bytes": 7445851,
+      "allocated_bytes": 7446528
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_target1e-05_s8103/resume.pt",
+      "bytes": 7480438,
+      "allocated_bytes": 7483392
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_target1e-07_s8101/resume.pt",
+      "bytes": 7450911,
+      "allocated_bytes": 7454720
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_target1e-07_s8102/resume.pt",
+      "bytes": 7447132,
+      "allocated_bytes": 7450624
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_target1e-07_s8103/resume.pt",
+      "bytes": 7490814,
+      "allocated_bytes": 7491584
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_warmup100_s8101/resume.pt",
+      "bytes": 7849705,
+      "allocated_bytes": 7852032
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_warmup100_s8102/resume.pt",
+      "bytes": 8055689,
+      "allocated_bytes": 8056832
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_warmup100_s8103/resume.pt",
+      "bytes": 7740692,
+      "allocated_bytes": 7741440
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_warmup25_s8101/resume.pt",
+      "bytes": 7625068,
+      "allocated_bytes": 7626752
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_warmup25_s8102/resume.pt",
+      "bytes": 7599256,
+      "allocated_bytes": 7602176
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_warmup25_s8103/resume.pt",
+      "bytes": 7641080,
+      "allocated_bytes": 7643136
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_warmup500_s8101/resume.pt",
+      "bytes": 7746207,
+      "allocated_bytes": 7749632
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_warmup500_s8102/resume.pt",
+      "bytes": 7131392,
+      "allocated_bytes": 7135232
+    },
+    {
+      "path": "trials/E14_n5_adam_j0_warmup500_s8103/resume.pt",
+      "bytes": 7391754,
+      "allocated_bytes": 7393280
+    },
+    {
+      "path": "trials/E15_n5_cap0.002_j0.3_s9101/resume.pt",
+      "bytes": 7508620,
+      "allocated_bytes": 7512064
+    },
+    {
+      "path": "trials/E15_n5_cap0.002_j0.3_s9102/resume.pt",
+      "bytes": 7580420,
+      "allocated_bytes": 7581696
+    },
+    {
+      "path": "trials/E15_n5_cap0.002_j0.3_s9103/resume.pt",
+      "bytes": 7480694,
+      "allocated_bytes": 7483392
+    },
+    {
+      "path": "trials/E15_n5_cap0.002_j0.3_s9104/resume.pt",
+      "bytes": 7450014,
+      "allocated_bytes": 7450624
+    },
+    {
+      "path": "trials/E15_n5_cap0.002_j0.3_s9105/resume.pt",
+      "bytes": 7538338,
+      "allocated_bytes": 7540736
+    },
+    {
+      "path": "trials/E15_n5_cap0.002_j0_s9101/resume.pt",
+      "bytes": 7466731,
+      "allocated_bytes": 7467008
+    },
+    {
+      "path": "trials/E15_n5_cap0.002_j0_s9102/resume.pt",
+      "bytes": 7479285,
+      "allocated_bytes": 7479296
+    },
+    {
+      "path": "trials/E15_n5_cap0.002_j0_s9103/resume.pt",
+      "bytes": 7442392,
+      "allocated_bytes": 7442432
+    },
+    {
+      "path": "trials/E15_n5_cap0.002_j0_s9104/resume.pt",
+      "bytes": 7507147,
+      "allocated_bytes": 7507968
+    },
+    {
+      "path": "trials/E15_n5_cap0.002_j0_s9105/resume.pt",
+      "bytes": 7524055,
+      "allocated_bytes": 7524352
+    },
+    {
+      "path": "trials/E15_n5_cap0.01_j0.3_s9101/resume.pt",
+      "bytes": 7516369,
+      "allocated_bytes": 7520256
+    },
+    {
+      "path": "trials/E15_n5_cap0.01_j0.3_s9102/resume.pt",
+      "bytes": 7521558,
+      "allocated_bytes": 7524352
+    },
+    {
+      "path": "trials/E15_n5_cap0.01_j0.3_s9103/resume.pt",
+      "bytes": 7528026,
+      "allocated_bytes": 7528448
+    },
+    {
+      "path": "trials/E15_n5_cap0.01_j0.3_s9104/resume.pt",
+      "bytes": 7478964,
+      "allocated_bytes": 7479296
+    },
+    {
+      "path": "trials/E15_n5_cap0.01_j0.3_s9105/resume.pt",
+      "bytes": 7562613,
+      "allocated_bytes": 7565312
+    },
+    {
+      "path": "trials/E15_n5_cap0.01_j0_s9101/resume.pt",
+      "bytes": 7443929,
+      "allocated_bytes": 7446528
+    },
+    {
+      "path": "trials/E15_n5_cap0.01_j0_s9102/resume.pt",
+      "bytes": 7465578,
+      "allocated_bytes": 7467008
+    },
+    {
+      "path": "trials/E15_n5_cap0.01_j0_s9103/resume.pt",
+      "bytes": 7458020,
+      "allocated_bytes": 7458816
+    },
+    {
+      "path": "trials/E15_n5_cap0.01_j0_s9104/resume.pt",
+      "bytes": 7472816,
+      "allocated_bytes": 7475200
+    },
+    {
+      "path": "trials/E15_n5_cap0.01_j0_s9105/resume.pt",
+      "bytes": 7490685,
+      "allocated_bytes": 7491584
+    },
+    {
+      "path": "trials/E16_n2_adam_cap0.002_s9201/resume.pt",
+      "bytes": 3980667,
+      "allocated_bytes": 3981312
+    },
+    {
+      "path": "trials/E16_n2_adam_cap0.002_s9202/resume.pt",
+      "bytes": 3613424,
+      "allocated_bytes": 3616768
+    },
+    {
+      "path": "trials/E16_n2_adam_cap0.002_s9203/resume.pt",
+      "bytes": 3617590,
+      "allocated_bytes": 3620864
+    },
+    {
+      "path": "trials/E16_n2_adam_cap0.01_s9201/resume.pt",
+      "bytes": 3969254,
+      "allocated_bytes": 3973120
+    },
+    {
+      "path": "trials/E16_n2_adam_cap0.01_s9202/resume.pt",
+      "bytes": 3609899,
+      "allocated_bytes": 3612672
+    },
+    {
+      "path": "trials/E16_n2_adam_cap0.01_s9203/resume.pt",
+      "bytes": 3620410,
+      "allocated_bytes": 3620864
+    },
+    {
+      "path": "trials/E16_n4_adam_cap0.002_s9201/resume.pt",
+      "bytes": 5871185,
+      "allocated_bytes": 5873664
+    },
+    {
+      "path": "trials/E16_n4_adam_cap0.002_s9202/resume.pt",
+      "bytes": 5866701,
+      "allocated_bytes": 5869568
+    },
+    {
+      "path": "trials/E16_n4_adam_cap0.002_s9203/resume.pt",
+      "bytes": 6036915,
+      "allocated_bytes": 6037504
+    },
+    {
+      "path": "trials/E16_n4_adam_cap0.01_s9201/resume.pt",
+      "bytes": 5838193,
+      "allocated_bytes": 5840896
+    },
+    {
+      "path": "trials/E16_n4_adam_cap0.01_s9202/resume.pt",
+      "bytes": 5859654,
+      "allocated_bytes": 5861376
+    },
+    {
+      "path": "trials/E16_n4_adam_cap0.01_s9203/resume.pt",
+      "bytes": 5864651,
+      "allocated_bytes": 5865472
+    },
+    {
+      "path": "trials/E16_n6_adam_cap0.002_s9201/resume.pt",
+      "bytes": 8662867,
+      "allocated_bytes": 8663040
+    },
+    {
+      "path": "trials/E16_n6_adam_cap0.002_s9202/resume.pt",
+      "bytes": 8708209,
+      "allocated_bytes": 8712192
+    },
+    {
+      "path": "trials/E16_n6_adam_cap0.002_s9203/resume.pt",
+      "bytes": 8699883,
+      "allocated_bytes": 8699904
+    },
+    {
+      "path": "trials/E16_n6_adam_cap0.01_s9201/resume.pt",
+      "bytes": 8637121,
+      "allocated_bytes": 8638464
+    },
+    {
+      "path": "trials/E16_n6_adam_cap0.01_s9202/resume.pt",
+      "bytes": 8659600,
+      "allocated_bytes": 8663040
+    },
+    {
+      "path": "trials/E16_n6_adam_cap0.01_s9203/resume.pt",
+      "bytes": 8670551,
+      "allocated_bytes": 8671232
+    },
+    {
+      "path": "trials/E16_n7_adam_cap0.002_s9201/resume.pt",
+      "bytes": 11051470,
+      "allocated_bytes": 11055104
+    },
+    {
+      "path": "trials/E16_n7_adam_cap0.002_s9202/resume.pt",
+      "bytes": 10670074,
+      "allocated_bytes": 10670080
+    },
+    {
+      "path": "trials/E16_n7_adam_cap0.002_s9203/resume.pt",
+      "bytes": 10678783,
+      "allocated_bytes": 10682368
+    },
+    {
+      "path": "trials/E16_n7_adam_cap0.01_s9201/resume.pt",
+      "bytes": 9705521,
+      "allocated_bytes": 9707520
+    },
+    {
+      "path": "trials/E16_n7_adam_cap0.01_s9202/resume.pt",
+      "bytes": 9419923,
+      "allocated_bytes": 9420800
+    },
+    {
+      "path": "trials/E16_n7_adam_cap0.01_s9203/resume.pt",
+      "bytes": 10621663,
+      "allocated_bytes": 10625024
+    },
+    {
+      "path": "trials/E17_n5_default_cap002_s10001/resume.pt",
+      "bytes": 7482104,
+      "allocated_bytes": 7483392
+    },
+    {
+      "path": "trials/E17_n5_default_cap002_s10002/resume.pt",
+      "bytes": 7571324,
+      "allocated_bytes": 7573504
+    },
+    {
+      "path": "trials/E17_n5_default_cap002_s10003/resume.pt",
+      "bytes": 7493375,
+      "allocated_bytes": 7495680
+    },
+    {
+      "path": "trials/E17_n5_default_cap002_s10004/resume.pt",
+      "bytes": 7517586,
+      "allocated_bytes": 7520256
+    },
+    {
+      "path": "trials/E17_n5_default_cap002_s10005/resume.pt",
+      "bytes": 7514897,
+      "allocated_bytes": 7516160
+    },
+    {
+      "path": "trials/E17_n5_default_cap002_s10006/resume.pt",
+      "bytes": 7473520,
+      "allocated_bytes": 7475200
+    },
+    {
+      "path": "trials/E17_n5_default_cap002_s10007/resume.pt",
+      "bytes": 7558642,
+      "allocated_bytes": 7561216
+    },
+    {
+      "path": "trials/E17_n5_default_cap002_s10008/resume.pt",
+      "bytes": 7502535,
+      "allocated_bytes": 7503872
+    },
+    {
+      "path": "trials/E17_n5_default_cap002_s10009/resume.pt",
+      "bytes": 7516370,
+      "allocated_bytes": 7520256
+    },
+    {
+      "path": "trials/E17_n5_default_cap002_s10010/resume.pt",
+      "bytes": 7509580,
+      "allocated_bytes": 7512064
+    },
+    {
+      "path": "trials/E17_n5_default_cap01_s10001/resume.pt",
+      "bytes": 7484152,
+      "allocated_bytes": 7487488
+    },
+    {
+      "path": "trials/E17_n5_default_cap01_s10002/resume.pt",
+      "bytes": 7566841,
+      "allocated_bytes": 7569408
+    },
+    {
+      "path": "trials/E17_n5_default_cap01_s10003/resume.pt",
+      "bytes": 7422216,
+      "allocated_bytes": 7426048
+    },
+    {
+      "path": "trials/E17_n5_default_cap01_s10004/resume.pt",
+      "bytes": 7504648,
+      "allocated_bytes": 7507968
+    },
+    {
+      "path": "trials/E17_n5_default_cap01_s10005/resume.pt",
+      "bytes": 7473328,
+      "allocated_bytes": 7475200
+    },
+    {
+      "path": "trials/E17_n5_default_cap01_s10006/resume.pt",
+      "bytes": 7459237,
+      "allocated_bytes": 7462912
+    },
+    {
+      "path": "trials/E17_n5_default_cap01_s10007/resume.pt",
+      "bytes": 7449565,
+      "allocated_bytes": 7450624
+    },
+    {
+      "path": "trials/E17_n5_default_cap01_s10008/resume.pt",
+      "bytes": 7495681,
+      "allocated_bytes": 7499776
+    },
+    {
+      "path": "trials/E17_n5_default_cap01_s10009/resume.pt",
+      "bytes": 7523415,
+      "allocated_bytes": 7524352
+    },
+    {
+      "path": "trials/E17_n5_default_cap01_s10010/resume.pt",
+      "bytes": 7410175,
+      "allocated_bytes": 7413760
+    },
+    {
+      "path": "trials/E17_n5_jitter03_cap002_s10001/resume.pt",
+      "bytes": 7525785,
+      "allocated_bytes": 7528448
+    },
+    {
+      "path": "trials/E17_n5_jitter03_cap002_s10002/resume.pt",
+      "bytes": 7466602,
+      "allocated_bytes": 7467008
+    },
+    {
+      "path": "trials/E17_n5_jitter03_cap002_s10003/resume.pt",
+      "bytes": 7465258,
+      "allocated_bytes": 7467008
+    },
+    {
+      "path": "trials/E17_n5_jitter03_cap002_s10004/resume.pt",
+      "bytes": 7468140,
+      "allocated_bytes": 7471104
+    },
+    {
+      "path": "trials/E17_n5_jitter03_cap002_s10005/resume.pt",
+      "bytes": 7584583,
+      "allocated_bytes": 7585792
+    },
+    {
+      "path": "trials/E17_n5_jitter03_cap002_s10006/resume.pt",
+      "bytes": 7530589,
+      "allocated_bytes": 7532544
+    },
+    {
+      "path": "trials/E17_n5_jitter03_cap002_s10007/resume.pt",
+      "bytes": 7543526,
+      "allocated_bytes": 7544832
+    },
+    {
+      "path": "trials/E17_n5_jitter03_cap002_s10008/resume.pt",
+      "bytes": 7481911,
+      "allocated_bytes": 7483392
+    },
+    {
+      "path": "trials/E17_n5_jitter03_cap002_s10009/resume.pt",
+      "bytes": 7525208,
+      "allocated_bytes": 7528448
+    },
+    {
+      "path": "trials/E17_n5_jitter03_cap002_s10010/resume.pt",
+      "bytes": 7531934,
+      "allocated_bytes": 7532544
+    },
+    {
+      "path": "trials/E18_m2_n3_adam_cap0.002_s9401/resume.pt",
+      "bytes": 5968495,
+      "allocated_bytes": 5971968
+    },
+    {
+      "path": "trials/E18_m2_n3_adam_cap0.002_s9402/resume.pt",
+      "bytes": 5918463,
+      "allocated_bytes": 5918720
+    },
+    {
+      "path": "trials/E18_m2_n3_adam_cap0.002_s9403/resume.pt",
+      "bytes": 5970546,
+      "allocated_bytes": 5971968
+    },
+    {
+      "path": "trials/E18_m2_n3_adam_cap0.01_s9401/resume.pt",
+      "bytes": 5922691,
+      "allocated_bytes": 5922816
+    },
+    {
+      "path": "trials/E18_m2_n3_adam_cap0.01_s9402/resume.pt",
+      "bytes": 5990276,
+      "allocated_bytes": 5992448
+    },
+    {
+      "path": "trials/E18_m2_n3_adam_cap0.01_s9403/resume.pt",
+      "bytes": 5956836,
+      "allocated_bytes": 5959680
+    },
+    {
+      "path": "trials/E18_m2_n5_adam_cap0.002_s9401/resume.pt",
+      "bytes": 8733955,
+      "allocated_bytes": 8736768
+    },
+    {
+      "path": "trials/E18_m2_n5_adam_cap0.002_s9402/resume.pt",
+      "bytes": 8664980,
+      "allocated_bytes": 8667136
+    },
+    {
+      "path": "trials/E18_m2_n5_adam_cap0.002_s9403/resume.pt",
+      "bytes": 8784485,
+      "allocated_bytes": 8785920
+    },
+    {
+      "path": "trials/E18_m2_n5_adam_cap0.01_s9401/resume.pt",
+      "bytes": 8678493,
+      "allocated_bytes": 8679424
+    },
+    {
+      "path": "trials/E18_m2_n5_adam_cap0.01_s9402/resume.pt",
+      "bytes": 8744073,
+      "allocated_bytes": 8744960
+    },
+    {
+      "path": "trials/E18_m2_n5_adam_cap0.01_s9403/resume.pt",
+      "bytes": 8735107,
+      "allocated_bytes": 8736768
+    },
+    {
+      "path": "trials/E19_n5_prefix300_refine300_s10001/resume.pt",
+      "bytes": 1005573,
+      "allocated_bytes": 1007616
+    },
+    {
+      "path": "trials/E19_n5_prefix300_refine300_s10002/resume.pt",
+      "bytes": 1005573,
+      "allocated_bytes": 1007616
+    },
+    {
+      "path": "trials/E19_n5_prefix300_refine300_s10003/resume.pt",
+      "bytes": 1005573,
+      "allocated_bytes": 1007616
+    },
+    {
+      "path": "trials/E19_n5_prefix300_refine300_s10004/resume.pt",
+      "bytes": 1005573,
+      "allocated_bytes": 1007616
+    },
+    {
+      "path": "trials/E19_n5_prefix300_refine300_s10005/resume.pt",
+      "bytes": 1005573,
+      "allocated_bytes": 1007616
+    },
+    {
+      "path": "trials/E19_n5_prefix300_refine300_s10006/resume.pt",
+      "bytes": 1005573,
+      "allocated_bytes": 1007616
+    },
+    {
+      "path": "trials/E19_n5_prefix300_refine300_s10007/resume.pt",
+      "bytes": 1005573,
+      "allocated_bytes": 1007616
+    },
+    {
+      "path": "trials/E19_n5_prefix300_refine300_s10008/resume.pt",
+      "bytes": 1005573,
+      "allocated_bytes": 1007616
+    },
+    {
+      "path": "trials/E19_n5_prefix300_refine300_s10009/resume.pt",
+      "bytes": 1005573,
+      "allocated_bytes": 1007616
+    },
+    {
+      "path": "trials/E19_n5_prefix300_refine300_s10010/resume.pt",
+      "bytes": 1005573,
+      "allocated_bytes": 1007616
+    },
+    {
+      "path": "trials/E20_n5_p0.055_balanced_s6101/resume.pt",
+      "bytes": 230439723,
+      "allocated_bytes": 234946560
+    },
+    {
+      "path": "trials/E20_n5_p0.055_balanced_s6102/resume.pt",
+      "bytes": 228470201,
+      "allocated_bytes": 234946560
+    },
+    {
+      "path": "trials/E20_n5_p0.055_balanced_s6103/resume.pt",
+      "bytes": 237370779,
+      "allocated_bytes": 251723776
+    },
+    {
+      "path": "trials/E20_n5_p0.055_global_s6101/resume.pt",
+      "bytes": 231926649,
+      "allocated_bytes": 234946560
+    },
+    {
+      "path": "trials/E20_n5_p0.055_global_s6102/resume.pt",
+      "bytes": 235093687,
+      "allocated_bytes": 251723776
+    },
+    {
+      "path": "trials/E20_n5_p0.055_global_s6103/resume.pt",
+      "bytes": 225729387,
+      "allocated_bytes": 234946560
+    },
+    {
+      "path": "trials/E21_n5_adam_nh12_s10001/resume.pt",
+      "bytes": 11271516,
+      "allocated_bytes": 11272192
+    },
+    {
+      "path": "trials/E21_n5_adam_nh12_s10002/resume.pt",
+      "bytes": 11453050,
+      "allocated_bytes": 11456512
+    },
+    {
+      "path": "trials/E21_n5_adam_nh12_s10003/resume.pt",
+      "bytes": 11292583,
+      "allocated_bytes": 11292672
+    },
+    {
+      "path": "trials/E21_n5_adam_nh12_s10004/resume.pt",
+      "bytes": 11292583,
+      "allocated_bytes": 11292672
+    },
+    {
+      "path": "trials/E21_n5_adam_nh12_s10005/resume.pt",
+      "bytes": 11246607,
+      "allocated_bytes": 11247616
+    },
+    {
+      "path": "trials/E21_n5_adam_nh12_s10006/resume.pt",
+      "bytes": 11261975,
+      "allocated_bytes": 11264000
+    },
+    {
+      "path": "trials/E21_n5_adam_nh12_s10007/resume.pt",
+      "bytes": 11237002,
+      "allocated_bytes": 11239424
+    },
+    {
+      "path": "trials/E21_n5_adam_nh12_s10008/resume.pt",
+      "bytes": 11219777,
+      "allocated_bytes": 11223040
+    },
+    {
+      "path": "trials/E21_n5_adam_nh12_s10009/resume.pt",
+      "bytes": 11518620,
+      "allocated_bytes": 11522048
+    },
+    {
+      "path": "trials/E21_n5_adam_nh12_s10010/resume.pt",
+      "bytes": 11499154,
+      "allocated_bytes": 11501568
+    },
+    {
+      "path": "trials/E21_n5_adam_nh3_s10001/resume.pt",
+      "bytes": 5159239,
+      "allocated_bytes": 5160960
+    },
+    {
+      "path": "trials/E21_n5_adam_nh3_s10002/resume.pt",
+      "bytes": 5137518,
+      "allocated_bytes": 5140480
+    },
+    {
+      "path": "trials/E21_n5_adam_nh3_s10003/resume.pt",
+      "bytes": 5170195,
+      "allocated_bytes": 5173248
+    },
+    {
+      "path": "trials/E21_n5_adam_nh3_s10004/resume.pt",
+      "bytes": 5111826,
+      "allocated_bytes": 5115904
+    },
+    {
+      "path": "trials/E21_n5_adam_nh3_s10005/resume.pt",
+      "bytes": 5114069,
+      "allocated_bytes": 5115904
+    },
+    {
+      "path": "trials/E21_n5_adam_nh3_s10006/resume.pt",
+      "bytes": 5069475,
+      "allocated_bytes": 5070848
+    },
+    {
+      "path": "trials/E21_n5_adam_nh3_s10007/resume.pt",
+      "bytes": 5190825,
+      "allocated_bytes": 5193728
+    },
+    {
+      "path": "trials/E21_n5_adam_nh3_s10008/resume.pt",
+      "bytes": 5121885,
+      "allocated_bytes": 5124096
+    },
+    {
+      "path": "trials/E21_n5_adam_nh3_s10009/resume.pt",
+      "bytes": 5194413,
+      "allocated_bytes": 5197824
+    },
+    {
+      "path": "trials/E21_n5_adam_nh3_s10010/resume.pt",
+      "bytes": 5136428,
+      "allocated_bytes": 5140480
+    },
+    {
+      "path": "trials/E22_n7_cold_nh4_60k_s9101/resume.pt",
+      "bytes": 61913823,
+      "allocated_bytes": 61915136
+    },
+    {
+      "path": "trials/E22_n7_cold_nh4_60k_s9102/resume.pt",
+      "bytes": 61336497,
+      "allocated_bytes": 61337600
+    }
+  ]
+}

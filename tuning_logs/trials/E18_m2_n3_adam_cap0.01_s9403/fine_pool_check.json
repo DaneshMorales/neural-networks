@@ -1,0 +1,13 @@
+{
+  "id": "E18_m2_n3_adam_cap0.01_s9403",
+  "candidate_count": 9,
+  "original_witness_fine_p": 0.06337613582611086,
+  "fine_pool_p": 0.0633761411905289,
+  "winner_kind": "recent p=0.0633760588575 stage",
+  "selection_calls": 62,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 0.09748020800179802,
+  "checked_utc": "2026-11-27T13:45:31.760062+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

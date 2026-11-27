@@ -1,0 +1,39 @@
+{
+  "source_trial": "E03_n5_bounds_20_s4102",
+  "source_epoch": 2283,
+  "source_lineage": 18440,
+  "cached_ci": 0.0001366352674199156,
+  "recomputed_ci": 0.0001366352674199156,
+  "extraction_error": 0.0,
+  "stages": [
+    {
+      "stage": 0,
+      "label": "New scout, epoch 2283",
+      "threshold_p": 0.06339583396911624,
+      "ci_at_006338": 0.00010420829114821117,
+      "ci_at_00634": -2.724790255026477e-05
+    },
+    {
+      "stage": 1,
+      "label": "After foraging, epoch 2301",
+      "threshold_p": 0.06344061613082888,
+      "ci_at_006338": 0.00039825329133114096,
+      "ci_at_00634": 0.00026686510429430044
+    },
+    {
+      "stage": 2,
+      "label": "Saved Bee winner",
+      "threshold_p": 0.06344865202903749,
+      "ci_at_006338": 0.00044998810902274755,
+      "ci_at_00634": 0.0003188946495527034
+    },
+    {
+      "stage": 3,
+      "label": "After 300 Adam updates",
+      "threshold_p": 0.06345194578170778,
+      "ci_at_006338": 0.00047117257194395634,
+      "ci_at_00634": 0.00034018772060129265
+    }
+  ],
+  "analysis_seconds": 1.9500212499988265
+}

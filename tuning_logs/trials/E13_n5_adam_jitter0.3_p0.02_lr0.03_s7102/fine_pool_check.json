@@ -1,0 +1,13 @@
+{
+  "id": "E13_n5_adam_jitter0.3_p0.02_lr0.03_s7102",
+  "candidate_count": 9,
+  "original_witness_fine_p": 0.06345168292522431,
+  "fine_pool_p": 0.06345168828964234,
+  "winner_kind": "recent p=0.0634515541237 stage",
+  "selection_calls": 62,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 0.1924449580037617,
+  "checked_utc": "2026-11-27T13:45:26.194311+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

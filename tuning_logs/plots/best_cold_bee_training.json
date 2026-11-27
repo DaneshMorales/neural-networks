@@ -1,0 +1,9 @@
+{
+  "source": "trials/E03_n5_bounds_20_s4102",
+  "all_evaluation_count": 106245,
+  "site_histories": 463,
+  "epochs": 3320,
+  "epoch_sampling": false,
+  "candidate_sampling": false,
+  "score_context": "pre-continuation update; p panel uses post-continuation values"
+}

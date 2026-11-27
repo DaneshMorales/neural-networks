@@ -1,0 +1,11 @@
+{
+  "models.nn_state": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/source_snapshot/models/nn_state.py",
+  "utils.entropies": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/source_snapshot/utils/entropies.py",
+  "utils.channels": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/source_snapshot/utils/channels.py",
+  "utils.algebra": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/source_snapshot/utils/algebra.py",
+  "utils.rbm_state": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/source_snapshot/utils/rbm_state.py",
+  "optimizer": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/source_snapshot/optimizer/__init__.py",
+  "optimizer.adam_optimizer": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/source_snapshot/optimizer/adam_optimizer.py",
+  "optimizer.bee_optimizer": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/source_snapshot/optimizer/bee_optimizer.py",
+  "optimizer.continuation_policy.grad_policy": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/source_snapshot/optimizer/continuation_policy/grad_policy.py"
+}

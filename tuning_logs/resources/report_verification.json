@@ -1,0 +1,110 @@
+{
+  "checked_utc": "2026-11-27T20:47:16.965709+00:00",
+  "tuning_rerun": false,
+  "objective_evaluations_performed": 0,
+  "retained_original_files_checked": 5291,
+  "retained_original_sha256_mismatches": [],
+  "csv_trial_rows": 610,
+  "remaining_history_files": 0,
+  "remaining_resume_files": 0,
+  "pdf_pages_visually_reviewed": 19,
+  "pdf_render_warnings": 0,
+  "pdfs": [
+    {
+      "path": "Apologies.pdf",
+      "pages": 4,
+      "bytes": 52552,
+      "sha256": "e01f341e9a81a01e77a1782908b44b37eb9f62b499ba1f6e4cacb58d9c7067f4"
+    },
+    {
+      "path": "Tuning_Report.pdf",
+      "pages": 15,
+      "bytes": 2227789,
+      "sha256": "940f36179ef9adaa7b3a8715fa95f6ab2cd093dc39a57ba87c1befea570a0b9c"
+    }
+  ],
+  "plots": [
+    {
+      "path": "report_plots/01_central_observation.png",
+      "sha256": "2aa53fe1da00c75ddc07974585742d6b20f711d5cbf43c91ac51c8d1c3dda208",
+      "redrawn_from_retained_files_matches": true
+    },
+    {
+      "path": "report_plots/02_initial_p_adam.png",
+      "sha256": "98bdf99480ee3b6d67abdd49aead84a563f69b8663cab6d51fe4182437bd043b",
+      "redrawn_from_retained_files_matches": true
+    },
+    {
+      "path": "report_plots/03_initial_p_bee.png",
+      "sha256": "ef3ec81072b2e942850b530c98a2c07281952244f2c5cb9817dd4701941869b9",
+      "redrawn_from_retained_files_matches": true
+    },
+    {
+      "path": "report_plots/04_continuation_caps.png",
+      "sha256": "cc380bbf9ecd167d3aad0f22186d6f285e70dd6474b88874ffcf233244b03206",
+      "redrawn_from_retained_files_matches": true
+    },
+    {
+      "path": "report_plots/05_warmup.png",
+      "sha256": "880c19743305552ad0635c8e6f6faafd93f15c84ea82dc63b05d2403d4967ff4",
+      "redrawn_from_retained_files_matches": true
+    },
+    {
+      "path": "report_plots/06_bee_breadth.png",
+      "sha256": "d70dc939e7d81a78ab78e7831379aed8b750d38efd85e4b6b5c8415a99017925",
+      "redrawn_from_retained_files_matches": true
+    },
+    {
+      "path": "report_plots/07_widths.png",
+      "sha256": "388f39226c6449d373af7621e04197b3355dacda83b089da7a4e9f2a4951e0d9",
+      "redrawn_from_retained_files_matches": true
+    },
+    {
+      "path": "report_plots/08_refinement.png",
+      "sha256": "e4ba4dfcaf31e329e78116dc3ddf3900cd2e496b45ad5f83b61a20832c761017",
+      "redrawn_from_retained_files_matches": true
+    },
+    {
+      "path": "report_plots/09_scaling.png",
+      "sha256": "c57926ef833e13755860e28740227bb572448c4f7d84ca1d1a3f0440c1633ec1",
+      "redrawn_from_retained_files_matches": true
+    },
+    {
+      "path": "report_plots/10_proposal_quality.png",
+      "sha256": "f62e6833c227691472d8fe279d201c0900465cc1886a3b15fc9e8e318d310d46",
+      "redrawn_from_retained_files_matches": true
+    }
+  ],
+  "all_10_plots_redrawn_after_cleanup_from_csv_json_only": true,
+  "revision_history": [
+    {
+      "revision": "Previous optimizer-order clarification",
+      "details": {
+        "finding": "No preferred order between Adam and Bee was established. Standalone Adam continuation and Bee followed by Adam refinement are separate results.",
+        "tuning_report_changed_pages": [
+          1,
+          9
+        ],
+        "apologies_changed_pages": [
+          4
+        ],
+        "changed_pages_rendered_and_visually_reviewed": true,
+        "all_other_page_text_unchanged": true,
+        "raw_data_hashes_unchanged": true,
+        "tuning_report_sha256": "417cdf184273307b07b1a247157a7ab8f9e03a65f86399f4a1d684a3cdf47955"
+      }
+    }
+  ],
+  "recommendation_report_revision": {
+    "recommendations_page": 1,
+    "exact_settings_and_phase_changes_page": 2,
+    "evidence_and_limits_page": 3,
+    "untested_n_guidance_page": 4,
+    "findings_recommendations_and_untested_proposals_separately_labelled": true,
+    "evidence_checked_against_retained_configs_and_results": true,
+    "all_15_pages_rendered_and_visually_reviewed": true,
+    "new_optimization_or_objective_evaluations": 0,
+    "raw_data_and_existing_plots_unchanged": true,
+    "apologies_pdf_unchanged": true
+  }
+}

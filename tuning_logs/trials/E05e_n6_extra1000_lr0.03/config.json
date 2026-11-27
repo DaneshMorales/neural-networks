@@ -1,0 +1,25 @@
+{
+  "id": "E05e_n6_extra1000_lr0.03",
+  "experiment": "E05e",
+  "n": 6,
+  "m": 1,
+  "nh": 7,
+  "seed": 4102,
+  "p_start": 0.06340194041728975,
+  "max_seconds": 60,
+  "max_epochs": 1000,
+  "max_calls": 1000000,
+  "threads": 1,
+  "training_deadline_utc": "2026-11-27T13:15:18+00:00",
+  "checkpoint_every_seconds": 30,
+  "optimizer": {
+    "optimizerType": "Adam",
+    "lr": 0.03,
+    "backprop_through_updates": false
+  },
+  "policy": null,
+  "variant": "extra1000_fixed_p_refine",
+  "warmup_epochs": 0,
+  "initial_checkpoint": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/validation/E05d_n6_nh7_lr0.03/witness.pt",
+  "use_checkpoint_p": false
+}

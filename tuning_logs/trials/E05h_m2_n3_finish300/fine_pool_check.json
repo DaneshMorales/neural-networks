@@ -1,0 +1,13 @@
+{
+  "id": "E05h_m2_n3_finish300",
+  "candidate_count": 1,
+  "original_witness_fine_p": 0.0633765918016434,
+  "fine_pool_p": 0.0633765918016434,
+  "winner_kind": "original witness",
+  "selection_calls": 27,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 0.03946791699854657,
+  "checked_utc": "2026-11-27T12:44:22.722140+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

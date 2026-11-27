@@ -1,0 +1,18 @@
+{
+  "original_repository_removed_from_import_path": true,
+  "model_module": "/Users/jacklee/Documents/Codex/2026-11-22/torc/work/portable_checks/source_snapshot/models/nn_state.py",
+  "checks": [
+    {
+      "n": 5,
+      "p": 0.06345199942588808,
+      "verified": true,
+      "gradient_verified": true
+    },
+    {
+      "n": 9,
+      "p": 0.06345201015472414,
+      "verified": true,
+      "gradient_verified": true
+    }
+  ]
+}

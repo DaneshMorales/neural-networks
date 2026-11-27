@@ -1,0 +1,66 @@
+[
+  {
+    "id": "E05a_n5_archive_continuation_lr0.01_parent4101",
+    "epochs": 1000,
+    "adam_gradient_records": 1000,
+    "first_gradient_shape": [
+      96
+    ],
+    "parameter_tensors": [
+      "rbm_am.weights",
+      "rbm_am.visible_bias",
+      "rbm_am.hidden_bias",
+      "rbm_ph.weights",
+      "rbm_ph.visible_bias",
+      "rbm_ph.hidden_bias"
+    ]
+  },
+  {
+    "id": "E05b_n5_best_bee_lr0.001",
+    "epochs": 1000,
+    "adam_gradient_records": 1000,
+    "first_gradient_shape": [
+      96
+    ],
+    "parameter_tensors": [
+      "rbm_am.weights",
+      "rbm_am.visible_bias",
+      "rbm_am.hidden_bias",
+      "rbm_ph.weights",
+      "rbm_ph.visible_bias",
+      "rbm_ph.hidden_bias"
+    ]
+  },
+  {
+    "id": "E05d_n1_nh2_lr0.01",
+    "epochs": 300,
+    "adam_gradient_records": 300,
+    "first_gradient_shape": [
+      16
+    ],
+    "parameter_tensors": [
+      "rbm_am.weights",
+      "rbm_am.visible_bias",
+      "rbm_am.hidden_bias",
+      "rbm_ph.weights",
+      "rbm_ph.visible_bias",
+      "rbm_ph.hidden_bias"
+    ]
+  },
+  {
+    "id": "E17_n5_default_cap01_s10001",
+    "epochs": 2000,
+    "adam_gradient_records": 2000,
+    "first_gradient_shape": [
+      96
+    ],
+    "parameter_tensors": [
+      "rbm_am.weights",
+      "rbm_am.visible_bias",
+      "rbm_am.hidden_bias",
+      "rbm_ph.weights",
+      "rbm_ph.visible_bias",
+      "rbm_ph.hidden_bias"
+    ]
+  }
+]

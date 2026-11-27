@@ -1,0 +1,13 @@
+{
+  "id": "E20_n5_p0.055_balanced_s6101",
+  "candidate_count": 13,
+  "original_witness_fine_p": 0.06337211251258851,
+  "fine_pool_p": 0.06337211251258851,
+  "winner_kind": "original witness",
+  "selection_calls": 39,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 2.2999622909992468,
+  "checked_utc": "2026-11-27T13:14:29.005882+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

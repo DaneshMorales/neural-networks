@@ -1,0 +1,10 @@
+{
+  "hour": 8,
+  "reviewed_utc": "2026-11-27T13:59:24.070580+00:00",
+  "completed": 610,
+  "controller_state": "finished",
+  "worker_ids": [],
+  "failed": 0,
+  "recoveries": 0,
+  "action": "complete; controller clean exit previously observed; final verification and handover passed"
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "source_trial": "E08_m2_n3_p0.04_s5101",
+    "threshold_p": 0.06337640404701236,
+    "reference_entropy_bits": 0.9999439104644233,
+    "reference_mass_beyond_two": 7.082243486811317e-13,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E08_m2_n3_p0.04_s5102",
+    "threshold_p": 0.06337609827518464,
+    "reference_entropy_bits": 1.000014215787006,
+    "reference_mass_beyond_two": 6.838291986587511e-07,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E08_m2_n3_p0.055_s5101",
+    "threshold_p": 0.06337640404701236,
+    "reference_entropy_bits": 0.9999439104644233,
+    "reference_mass_beyond_two": 7.082243486811317e-13,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E08_m2_n3_p0.055_s5102",
+    "threshold_p": 0.06337610363960268,
+    "reference_entropy_bits": 1.0000139884066654,
+    "reference_mass_beyond_two": 6.721829561711769e-07,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E08_m2_n3_p0.062_s5101",
+    "threshold_p": 0.06337640404701236,
+    "reference_entropy_bits": 0.9999439104644233,
+    "reference_mass_beyond_two": 7.082243486811317e-13,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E08_m2_n3_p0.062_s5102",
+    "threshold_p": 0.06337604463100435,
+    "reference_entropy_bits": 1.0000162305697844,
+    "reference_mass_beyond_two": 7.878101542031962e-07,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E08_m2_n5_p0.04_s5101",
+    "threshold_p": 0.06337619483470919,
+    "reference_entropy_bits": 0.9998998499706098,
+    "reference_mass_beyond_two": 3.074400718721716e-08,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E08_m2_n5_p0.04_s5102",
+    "threshold_p": 0.06337397396564486,
+    "reference_entropy_bits": 0.9999585743809818,
+    "reference_mass_beyond_two": 7.1247990374735405e-09,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E08_m2_n5_p0.055_s5101",
+    "threshold_p": 0.06337619483470919,
+    "reference_entropy_bits": 0.9998998499706098,
+    "reference_mass_beyond_two": 3.074400718721716e-08,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E08_m2_n5_p0.055_s5102",
+    "threshold_p": 0.06336833059787753,
+    "reference_entropy_bits": 0.999373316703396,
+    "reference_mass_beyond_two": 6.298311694137226e-07,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E08_m2_n5_p0.062_s5101",
+    "threshold_p": 0.06337652742862704,
+    "reference_entropy_bits": 0.9999946903838746,
+    "reference_mass_beyond_two": 2.3696943872988186e-08,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E08_m2_n5_p0.062_s5102",
+    "threshold_p": 0.06337330877780917,
+    "reference_entropy_bits": 1.000000968186,
+    "reference_mass_beyond_two": 7.53258753221058e-08,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E18_m2_n3_adam_cap0.002_s9401",
+    "threshold_p": 0.06337600708007815,
+    "reference_entropy_bits": 0.9999825056237535,
+    "reference_mass_beyond_two": 8.57490609011544e-07,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E18_m2_n3_adam_cap0.002_s9402",
+    "threshold_p": 0.06337595343589786,
+    "reference_entropy_bits": 1.0000289020171054,
+    "reference_mass_beyond_two": 1.488027240929246e-06,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E18_m2_n3_adam_cap0.002_s9403",
+    "threshold_p": 0.06337586760520939,
+    "reference_entropy_bits": 1.000031003516826,
+    "reference_mass_beyond_two": 1.7114208520058444e-06,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E18_m2_n3_adam_cap0.01_s9401",
+    "threshold_p": 0.063376162648201,
+    "reference_entropy_bits": 0.9999883145658043,
+    "reference_mass_beyond_two": 6.212710264970035e-07,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E18_m2_n3_adam_cap0.01_s9402",
+    "threshold_p": 0.0628406596183777,
+    "reference_entropy_bits": 1.0000246081151,
+    "reference_mass_beyond_two": 1.4555289485762133e-06,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E18_m2_n3_adam_cap0.01_s9403",
+    "threshold_p": 0.06337613582611086,
+    "reference_entropy_bits": 1.0000162861896682,
+    "reference_mass_beyond_two": 1.00817043137848e-06,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E18_m2_n5_adam_cap0.002_s9401",
+    "threshold_p": 0.06345123767852784,
+    "reference_entropy_bits": 1.0000088784448105,
+    "reference_mass_beyond_two": 7.067101138438921e-07,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E18_m2_n5_adam_cap0.002_s9402",
+    "threshold_p": 0.06345138788223267,
+    "reference_entropy_bits": 0.9999915842379203,
+    "reference_mass_beyond_two": 4.2960364184293115e-07,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E18_m2_n5_adam_cap0.002_s9403",
+    "threshold_p": 0.06329757928848267,
+    "reference_entropy_bits": 1.0000191015235247,
+    "reference_mass_beyond_two": 1.1279116388848372e-06,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E18_m2_n5_adam_cap0.01_s9401",
+    "threshold_p": 0.06345154881477356,
+    "reference_entropy_bits": 1.000007702647632,
+    "reference_mass_beyond_two": 4.2962308739624406e-07,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E18_m2_n5_adam_cap0.01_s9402",
+    "threshold_p": 0.06345170438289643,
+    "reference_entropy_bits": 0.9999985912503746,
+    "reference_mass_beyond_two": 4.351201779648513e-08,
+    "verified": true,
+    "gradient_verified": true
+  },
+  {
+    "source_trial": "E18_m2_n5_adam_cap0.01_s9403",
+    "threshold_p": 0.06329797089099884,
+    "reference_entropy_bits": 1.0000093975513664,
+    "reference_mass_beyond_two": 5.016418091879484e-07,
+    "verified": true,
+    "gradient_verified": true
+  }
+]
