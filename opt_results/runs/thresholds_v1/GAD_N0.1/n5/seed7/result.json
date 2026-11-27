@@ -1,0 +1,194 @@
+{
+  "case": {
+    "N": 0.1,
+    "cap": 0.999,
+    "channel": "GAD",
+    "key": "GAD_N0.1",
+    "start": 0.1,
+    "step": 0.01
+  },
+  "elapsed_seconds": 281.2222991660001,
+  "fingerprint": "e4bff1707fa06aaf548a2ccaf5b9226a727820a73349a58973e1eae02c0dc922",
+  "interpretation": "observed positive-CI lower bound; optimizer failure is not an upper bound",
+  "n": 5,
+  "phases": {
+    "Adam": {
+      "epochs": 2212,
+      "final_ci": 9.999999992515995e-07,
+      "final_p": 0.43818384793940035,
+      "p_gradient_evaluations": 2212,
+      "p_step_count": 2212,
+      "stop_reason": "time_budget",
+      "window_decays": []
+    },
+    "Bee": {
+      "epochs": 305,
+      "final_ci": 0.5776418750497192,
+      "final_p": 0.21000000000000008,
+      "p_gradient_evaluations": 305,
+      "p_step_count": 11,
+      "stop_reason": "time_budget",
+      "window_decays": [
+        {
+          "average_wait": 1.0,
+          "ci": 0.6036104832273712,
+          "ci_growth": 0.0,
+          "decay_after": 2.0,
+          "decay_mode": "dynamic",
+          "epoch": 5,
+          "new_threshold": 9.000000000000001e-09,
+          "old_threshold": 1e-08,
+          "p": 0.12,
+          "waited_epochs": 3
+        },
+        {
+          "average_wait": 2.3333333333333335,
+          "ci": 0.6034743339152582,
+          "ci_growth": 0.0,
+          "decay_after": 4.666666666666667,
+          "decay_mode": "dynamic",
+          "epoch": 12,
+          "new_threshold": 8.100000000000001e-09,
+          "old_threshold": 9.000000000000001e-09,
+          "p": 0.13,
+          "waited_epochs": 5
+        },
+        {
+          "average_wait": 3.5,
+          "ci": 0.650693210642006,
+          "ci_growth": 0.0,
+          "decay_after": 7.0,
+          "decay_mode": "dynamic",
+          "epoch": 29,
+          "new_threshold": 7.290000000000001e-09,
+          "old_threshold": 8.100000000000001e-09,
+          "p": 0.16000000000000003,
+          "waited_epochs": 8
+        },
+        {
+          "average_wait": 3.5,
+          "ci": 0.650693210642006,
+          "ci_growth": 0.0,
+          "decay_after": 7.0,
+          "decay_mode": "dynamic",
+          "epoch": 37,
+          "new_threshold": 6.561000000000001e-09,
+          "old_threshold": 7.290000000000001e-09,
+          "p": 0.16000000000000003,
+          "waited_epochs": 8
+        },
+        {
+          "average_wait": 5.857142857142857,
+          "ci": 0.6485495330769848,
+          "ci_growth": 0.0,
+          "decay_after": 11.714285714285714,
+          "decay_mode": "dynamic",
+          "epoch": 53,
+          "new_threshold": 5.904900000000001e-09,
+          "old_threshold": 6.561000000000001e-09,
+          "p": 0.17000000000000004,
+          "waited_epochs": 12
+        },
+        {
+          "average_wait": 7.625,
+          "ci": 0.6292697675915124,
+          "ci_growth": 0.0,
+          "decay_after": 15.25,
+          "decay_mode": "dynamic",
+          "epoch": 77,
+          "new_threshold": 5.314410000000001e-09,
+          "old_threshold": 5.904900000000001e-09,
+          "p": 0.18000000000000005,
+          "waited_epochs": 16
+        },
+        {
+          "average_wait": 9.777777777777779,
+          "ci": 0.6071279332250978,
+          "ci_growth": 0.0,
+          "decay_after": 19.555555555555557,
+          "decay_mode": "dynamic",
+          "epoch": 108,
+          "new_threshold": 4.7829690000000014e-09,
+          "old_threshold": 5.314410000000001e-09,
+          "p": 0.19000000000000006,
+          "waited_epochs": 20
+        },
+        {
+          "average_wait": 12.636363636363637,
+          "ci": 0.5776418750497192,
+          "ci_growth": 0.0,
+          "decay_after": 25.272727272727273,
+          "decay_mode": "dynamic",
+          "epoch": 165,
+          "new_threshold": 4.304672100000002e-09,
+          "old_threshold": 4.7829690000000014e-09,
+          "p": 0.21000000000000008,
+          "waited_epochs": 26
+        },
+        {
+          "average_wait": 12.636363636363637,
+          "ci": 0.5776418750497192,
+          "ci_growth": 0.0,
+          "decay_after": 25.272727272727273,
+          "decay_mode": "dynamic",
+          "epoch": 191,
+          "new_threshold": 3.8742048900000014e-09,
+          "old_threshold": 4.304672100000002e-09,
+          "p": 0.21000000000000008,
+          "waited_epochs": 26
+        },
+        {
+          "average_wait": 12.636363636363637,
+          "ci": 0.5776418750497192,
+          "ci_growth": 0.0,
+          "decay_after": 25.272727272727273,
+          "decay_mode": "dynamic",
+          "epoch": 217,
+          "new_threshold": 3.4867844010000014e-09,
+          "old_threshold": 3.8742048900000014e-09,
+          "p": 0.21000000000000008,
+          "waited_epochs": 26
+        },
+        {
+          "average_wait": 12.636363636363637,
+          "ci": 0.5776418750497192,
+          "ci_growth": 0.0,
+          "decay_after": 25.272727272727273,
+          "decay_mode": "dynamic",
+          "epoch": 243,
+          "new_threshold": 3.1381059609000013e-09,
+          "old_threshold": 3.4867844010000014e-09,
+          "p": 0.21000000000000008,
+          "waited_epochs": 26
+        },
+        {
+          "average_wait": 12.636363636363637,
+          "ci": 0.5776418750497192,
+          "ci_growth": 0.0,
+          "decay_after": 25.272727272727273,
+          "decay_mode": "dynamic",
+          "epoch": 269,
+          "new_threshold": 2.8242953648100014e-09,
+          "old_threshold": 3.1381059609000013e-09,
+          "p": 0.21000000000000008,
+          "waited_epochs": 26
+        },
+        {
+          "average_wait": 12.636363636363637,
+          "ci": 0.5776418750497192,
+          "ci_growth": 0.0,
+          "decay_after": 25.272727272727273,
+          "decay_mode": "dynamic",
+          "epoch": 295,
+          "new_threshold": 2.541865828329001e-09,
+          "old_threshold": 2.8242953648100014e-09,
+          "p": 0.21000000000000008,
+          "waited_epochs": 26
+        }
+      ]
+    }
+  },
+  "seed": 7,
+  "threshold_ci": 9.999999992515995e-07,
+  "threshold_p": 0.43818384793940035
+}
