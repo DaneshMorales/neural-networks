@@ -32,16 +32,22 @@ p change. Repeated `train()` calls continue the interval; they do not reset it.
 
 ```python
 GradPolicy(growth_threshold=1e-6, target_ci=1e-6, min_ci=1e-6,
-           max_step=1e-4, max_p=None)
+           max_step=1e-4, max_p=None,
+           dynamic_window_decay=True, window_decay=0.9,
+           decay_patience=50, min_growth_threshold=None)
 ```
 
 | Parameter | Accepted values | Meaning |
 | --- | --- | --- |
-| `growth_threshold` | finite real > 0 | Required CI gain since this p stage began. |
+| `growth_threshold` | finite real > 0 | Initial required CI gain since a p stage began; may decay. |
 | `target_ci` | finite real | Predicted CI **after** advancing p; not the amount to drop. |
 | `min_ci` | finite real | Do not advance when current CI is below this value. |
 | `max_step` | finite real > 0 | Maximum increment per decision; limits the linear approximation. |
 | `max_p` | finite real or `None` | Optional p ceiling. |
+| `dynamic_window_decay` | bool, default `True` | Set the decay wait from twice the running mean of completed p-stage waits. False uses fixed patience. |
+| `window_decay` | finite real, 0 < value < 1 | Multiplier retained per reduction. Default `0.9` retains 90%, removing 10%. |
+| `decay_patience` | Python int > 0 or `None` | Initial fallback wait; also the fixed-mode interval. Default 50 is provisional. `None` disables all window decay. |
+| `min_growth_threshold` | finite real > 0 or `None` | Effective-window floor, at most the initial threshold. `None` uses `growth_threshold / 1000`. |
 
 Use the optimizer's **best CI and its matching weights**. Once the growth and
 minimum-CI conditions hold, a negative slope gives:
@@ -54,6 +60,44 @@ Also cap at `max_p`. Wait if CI is at/below the target, the slope is missing or
 nonnegative, or the ceiling is reached. After stepping, use the **actual rescored
 CI** as the next growth baseline. A step cap or channel nonlinearity can leave CI
 away from the target; this proof of concept does not perform a line search.
+
+### Growth-window decay
+
+A completed wait counts optimizer updates from the start of a p stage to its
+successful p change. Dynamic mode uses the arithmetic mean of these completed
+waits. If the growth gate remains unmet for **more than twice that mean**,
+multiply the effective window by `window_decay`, capped below by
+`min_growth_threshold`. For example, completed waits of 20 and 30 give a mean of
+25: wait 50 still does not decay; the next check after 50 can reduce the window.
+
+A reduction restarts the wait, so subsequent epochs do not immediately reduce it
+again. A successful p change also restarts the clock and CI baseline, retaining
+the smaller window. The mean uses the full completed stage duration, including
+any waits before earlier reductions. Zero-duration manual p changes are excluded.
+Completed waits enter the mean when their `p_step` summaries reach the next check.
+
+Before the first completed wait, use `decay_patience`. With
+`dynamic_window_decay=False`, use that fixed interval throughout. Meeting the
+growth gate restarts the wait even if another CI/slope condition blocks a p step.
+At the p ceiling, no further decay is issued. At the window floor, reductions
+stop; p steps still require positive measured growth and the existing CI/slope gates.
+
+The configured `growth_threshold` stays unchanged; `current_growth_threshold`
+shows the effective value. Repeated `train()` calls retain the schedule. The
+policy derives its state from summaries and caches new observations; repeated
+checks of the same records do not add decay events.
+
+### Tuning target
+
+Treat the best CI evaluated at each p as the CI of a variable, trained state.
+Tune toward a **low, roughly flat, steadily declining CI-vs-p envelope** near the
+observed threshold. A large CI reserve followed by the rapid terminal drop seen
+in these runs motivates comparing earlier or larger p advances.
+
+Use `growth_threshold` and its decay for cadence, `target_ci` for the predicted
+CI left after an advance, and `max_step` for the p-increment cap. If that cap keeps
+the step small, CI can remain well above the target. Judge changes using measured
+`dci_dp`, the actual rescored `ci_after`, and the near-zero plots.
 
 `dCI/dp` holds model weights fixed. It does not differentiate through training.
 GradPolicy requests one extra objective evaluation per update on an independent
@@ -117,6 +161,18 @@ propagate; the preceding optimization update remains completed.
 - `optimizer.getPGradient()`: compute fixed-weight dCI/dp at the current best model.
 - `optimizer.pGradientEvaluations`: extra objective calls made for these derivatives.
 - `optimizer.history`: unchanged backend update records, paired with their original p.
+- `policy.current_growth_threshold`: current effective growth window.
+- `policy.average_wait` / `policy.completedWindowWaits`: running mean (`None`
+  before any completion) and its positive completed-stage epoch counts.
+- `policy.windowHistory`: one diagnostic per processed update: `epoch`, `p`, `ci`,
+  `ci_growth`, `growth_threshold`, `waited_epochs`, `average_wait`, `decay_after`,
+  `decay_mode`, `decayed`, `proposed_p_step`, and `reason`. Proposed steps are
+  decisions; `optimizer.pHistory` records successful changes.
+- `policy.decayHistory`: reductions computed from these summaries, with `epoch`,
+  `p`, `ci`, `ci_growth`, `waited_epochs`, `old_threshold`, `new_threshold`,
+  `average_wait`, `decay_after`, and `decay_mode` (`bootstrap`, `dynamic`, or `fixed`).
+  Logs describe the most recently checked history; a fresh/replaced history can
+  reconstruct them. No extra objective evaluations are used for window decay.
 
 Population rescoring remains in each backend's `refreshHistory`; Adam's existing
 plotter observes its refreshed scores. Graphing and tqdm run after continuation.
