@@ -197,13 +197,13 @@ def getState(model: FeedForwardState, labels: torch.Tensor) -> torch.Tensor:
             reference basis string r and system basis string a.
     """
 
+    if getattr(model, "readout", None) in ("polar", "log-real"):
+        return _normalized_log_state(model, labels)
     # Combine the network's two real components into one complex amplitude per label.
     real_part, imaginary_part = model.psi_RA(labels)
     amplitudes = torch.complex(real_part, imaginary_part)
-
     # Normalize over all reference and system labels.
-    norm = torch.linalg.vector_norm(amplitudes)
-    return amplitudes / norm
+    return amplitudes / torch.linalg.vector_norm(amplitudes)
 
 
 def initialize_nn_state(n_qubits_sys: int,
@@ -231,3 +231,17 @@ def initialize_nn_state(n_qubits_sys: int,
     labels = ff_labels(n_qubits_sys, n_qubits_ref, state_structure=state_structure, encoding=encoding)
     model = make_ff(labels.shape[-1], hidden_layers, readout, seed, state_structure=state_structure)
     return model, labels, getState(model, labels)
+
+
+def _normalized_log_state(model: FeedForwardState, labels: torch.Tensor) -> torch.Tensor:
+    """Normalize polar or Schmidt amplitudes without exponentiating a large common offset."""
+    outputs = model(labels)
+    log_magnitude = outputs[..., 0]
+    # This common scale cancels in the normalization. The largest magnitude becomes 1.
+    magnitude = torch.exp(log_magnitude - log_magnitude.max())
+    if model.readout == "log-real":
+        coefficients = magnitude / torch.linalg.vector_norm(magnitude)
+        return torch.diag(torch.complex(coefficients, torch.zeros_like(coefficients)))
+
+    amplitudes = torch.polar(magnitude, outputs[..., 1])
+    return amplitudes / torch.linalg.vector_norm(amplitudes)
