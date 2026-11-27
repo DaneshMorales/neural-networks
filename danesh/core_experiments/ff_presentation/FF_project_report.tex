@@ -1,0 +1,819 @@
+% AMATH 649 / CS 679 -- self-contained source; all neural-network drawings are TikZ.
+% Report: pdflatex FF_project_report.tex  (run twice for references).
+% Talk:   pdflatex -jobname=FF_project_talk "\def\FFslides{1}\input{FF_project_report.tex}"
+% Run the talk command twice as well. No external images, data files or .bib file are required.
+\newif\ifFFTalk
+\ifdefined\FFslides\FFTalktrue\else\FFTalkfalse\fi
+\ifFFTalk
+  \documentclass[aspectratio=169,11pt]{beamer}
+\else
+  \documentclass[11pt,letterpaper]{article}
+\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,tabularx,graphicx,tikz}
+\usepackage{colortbl}
+\usetikzlibrary{arrows.meta,positioning,calc,backgrounds}
+\definecolor{Ink}{HTML}{173443}
+\definecolor{Teal}{HTML}{006C70}
+\definecolor{Pale}{HTML}{EAF4F2}
+\definecolor{Muted}{HTML}{475F69}
+\definecolor{Ochre}{HTML}{944021}
+\definecolor{Warm}{HTML}{FAEEE6}
+\definecolor{Edge}{HTML}{77A1A1}
+\providecommand{\ket}[1]{\lvert #1\rangle}
+\providecommand{\bra}[1]{\langle #1\rvert}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\Ic}{I_{\mathrm c}}
+\providecommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcommand{\sourcefoot}[1]{\par\vspace{.35em}{\scriptsize\sffamily\color{Muted}#1\par}}
+% Syntax: horizontal unit in cm, vertical unit in cm, node diam. in mm,
+% layer-size/layer-caption list, lowest vertical position for captions.
+\newcommand{\layerdrawing}[5]{%
+\begin{tikzpicture}[x=#1cm,y=#2cm,line cap=round,
+  neuron/.style={circle,minimum size=#3mm,inner sep=0pt,outer sep=0pt,line width=.7pt},
+  labeltext/.style={align=center,font=\small\sffamily,text=Ink}]
+  \def\prevN{0}
+  \foreach \num/\captiontxt [count=\lidx from 1,remember=\num as \prevN] in {#4}{
+    \pgfmathtruncatemacro{\prior}{\lidx-1}
+    \foreach \j in {1,...,\num}{
+      \coordinate (p\lidx-\j) at ({\lidx-1},{(\num+1)/2-\j});
+      \ifnum\lidx>1
+        \foreach \k in {1,...,\prevN}{\draw[Edge,line width=.45pt] (p\prior-\k)--(p\lidx-\j);}
+      \fi
+    }
+  }
+  \foreach \num/\captiontxt [count=\lidx from 1] in {#4}{
+    \foreach \j in {1,...,\num}{
+      \ifnum\lidx=1 \node[neuron,draw=Teal,fill=white] at (p\lidx-\j) {};
+      \else
+            \node[neuron,draw=Teal,fill=Pale] at (p\lidx-\j) {};
+      \fi
+    }
+    \node[labeltext,anchor=north] at ({\lidx-1},{#5}) {\captiontxt};
+  }
+\end{tikzpicture}}
+\newcommand{\depolNet}{\layerdrawing{2.2}{.42}{4.1}{3/{shared bits\\$x_1,x_2,x_3$},1/{cosine},1/{ReLU},1/{ReLU},1/{log amplitude\\$u$}}{-1.55}}
+\newcommand{\gadNet}{\layerdrawing{2.45}{.52}{4.3}{2/{reference bit\\Hamming weight},2/{cosine},2/{tanh},2/{real part\\imaginary part}}{-1.05}}
+\newcommand{\rawGadNet}{\layerdrawing{2.65}{.38}{3.15}{4/{one reference bit\\three system bits},8/{8 cosine units},8/{8 tanh units},2/{real part\\imaginary part}}{-4.1}}
+\newcommand{\rawNet}{\layerdrawing{2.35}{.40}{3.15}{6/{six bits\\$(r,a)$},3/{cosine},3/{ReLU},3/{ReLU},2/{log magnitude\\phase}}{-3.15}}
+\ifFFTalk
+  \usefonttheme{professionalfonts}
+  \setbeamercolor{normal text}{fg=Ink,bg=white}
+  \setbeamercolor{frametitle}{fg=Ink,bg=white}
+  \setbeamerfont{frametitle}{size=\LARGE,series=\bfseries}
+  \setbeamercolor{structure}{fg=Teal}
+  \title{Feed-forward networks for quantum channel codes}\setbeamertemplate{navigation symbols}{}
+  \setbeamersize{text margin left=9mm,text margin right=9mm}
+  \setbeamertemplate{frametitle}{\vspace{4mm}\insertframetitle\par\vspace{1.2mm}{\color{Teal}\hrule height .8pt}}
+  \setbeamertemplate{footline}{\hspace*{9mm}{\scriptsize\color{Muted}AMATH 649 / CS 679\enspace\textperiodcentered\enspace Feed-forward quantum codes}\hfill{\scriptsize\color{Teal}\insertframenumber/\inserttotalframenumber}\hspace*{9mm}\vspace{3mm}}
+  \newcommand{\bigpoint}[1]{\par\smallskip{\large\bfseries\color{Teal}#1\par}}
+  \hypersetup{pdftitle={Feed-forward neural networks for quantum channel codes -- presentation}}
+\else
+  \usepackage[left=.82in,right=.82in,top=.73in,bottom=.78in,footskip=.38in,headheight=15pt]{geometry}
+  \usepackage{titlesec,fancyhdr,enumitem}
+  \usepackage[colorlinks=true,linkcolor=Teal,urlcolor=Teal,citecolor=Teal]{hyperref}
+  \hypersetup{pdftitle={Feed-forward neural networks for quantum channel codes},pdfauthor={AMATH 649 / CS 679 project},bookmarksnumbered=true}
+  \setlength{\parindent}{0pt}\setlength{\parskip}{.38em}
+  \setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.17}
+  \setlist{leftmargin=1.65em,itemsep=.20em,topsep=.25em}
+  \raggedbottom\setcounter{secnumdepth}{2}
+  \titleformat{\section}{\sffamily\LARGE\bfseries\color{Ink}}{\thesection}{.55em}{}
+  \titleformat{\subsection}{\sffamily\large\bfseries\color{Teal}}{\thesubsection}{.55em}{}
+  \titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{Ink}}{}{0pt}{}
+  \titlespacing*{\section}{0pt}{.5em}{.45em}\titlespacing*{\subsection}{0pt}{.64em}{.25em}
+  \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+  \fancyfoot[L]{\footnotesize\sffamily\color{Muted}AMATH 649 / CS 679\enspace\textperiodcentered\enspace Feed-forward quantum codes}
+  \fancyfoot[R]{\small\sffamily\color{Teal}\thepage}
+\fi
+\begin{document}
+\ifFFTalk
+\begin{frame}{Can a small network learn a quantum code?}
+Start with three uses of the depolarizing channel. A network assigns an amplitude to each basis label. Training searches for amplitudes that increase coherent information.
+\begin{center}\depolNet\end{center}
+\[
+ \ket{\psi_\theta}\ \propto\ \sum_{x\in\{0,1\}^3} e^{u_\theta(x)}\ket{x}_R\ket{x}_A,
+ \qquad R_3=\frac{S(B)-S(RB)}{3}.
+\]
+\bigpoint{This network has ten trainable weights and biases.}
+\sourcefoot{Our implementation and trial T00022. Benchmark family: Bausch and Leditzky (2020), Sec. 5 and App. C.}
+\end{frame}
+
+\begin{frame}{Three depolarizing benchmarks, three matches}
+At the same noise level $p=0.2523$, each additional free logical bit gives a Bell pair between one input qubit and the reference.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}c l r r@{}}
+\toprule Uses & Repetition blocks & Smallest Schmidt FF & Rate ($10^{-3}$ bits/use)\\
+\midrule 3 & $3$ & 10 parameters & 1.060\\
+4 & $3+1$ & 11 parameters & 0.854\\
+5 & $3+1+1$ & 96 parameters & 0.731\\ \bottomrule
+\end{tabular}\end{center}
+Three uses give $\ket{000}$ and $\ket{111}$. Five give eight words $\ket{bbbuv}$, with $b,u,v\in\{0,1\}$.
+\sourcefoot{Trials T00022, T00031 and T06071. Analytic product targets: Bausch and Leditzky, App. C, Table 11.}
+\end{frame}
+
+\begin{frame}{Why can the joint fidelity be 0.250?}
+Flip the last two bits of both registers in our 10-parameter run. The system words now line up with the analytic benchmark.
+\[
+\begin{aligned}
+ \ket{\psi_{\rm FF}}&\simeq(\textcolor{Teal}{\ket{000}_R}\ket{000}_A+\textcolor{Teal}{\ket{111}_R}\ket{111}_A)/\sqrt2,\\
+ \ket{\psi_{\rm rep}}&=(\textcolor{Teal}{\ket{000}_R}\ket{000}_A+\textcolor{Teal}{\ket{001}_R}\ket{111}_A)/\sqrt2 .
+\end{aligned}
+\]
+One branch coincides, giving $|1/2|^2=0.250$. Two reference-only CNOTs take $111\mapsto001$ and fix $000$. Then the full-state fidelity is \textbf{1.000}.
+\bigpoint{All 44 rate matches reproduced the reduced input to numerical precision.}
+\sourcefoot{Smallest aligned input fidelity across the 44 trials: 0.999999999617. See compare\_states.ipynb.}
+\end{frame}
+
+\begin{frame}{18 parameters beat all 13 GAD targets}
+For generalized amplitude damping we gave the network one reference bit $r$ and the number of ones in the system string. Strings of equal weight receive the same amplitude.
+\begin{center}\gadNet\end{center}
+Each dense layer has $(2+1)\times2=6$ weights and biases. Three layers give \textbf{18 parameters}. We trained fresh weights at each noise and blocklength.
+\bigpoint{BL used 182, 306 and 462 parameters at 3, 4 and 5 uses.}
+\sourcefoot{BL = Bausch and Leditzky (2020), Tables 1 and 4--7.}
+\end{frame}
+
+\begin{frame}{How close did the best GAD rates get to Zhu's?}
+Our 74-parameter FF against Zhu et al.'s two-dimensional reference, at matching noise settings.
+\begin{center}
+\begin{tabular}{@{}c p{10.7cm}@{}}
+\toprule Uses & What the comparison showed\\ \midrule
+3 & All five matched the released rates to numerical precision.\\[2pt]
+4 & All five agreed at the paper's printed precision.\\[2pt]
+5 & Four exceeded the rank-two-reference benchmark. At $N=0.1$, our best was 5.91\% below.\\ \bottomrule
+\end{tabular}\end{center}
+At five uses and $N=0.2$, the rates were \textbf{0.00254142} (ours) and \textbf{0.00253664} (Zhu) bits/use. Both states were scored with the same channel.
+\sourcefoot{Zhu et al. (2025), Sec. 4.4.1 and Tables 1--5. Five-use $N=0.1,0.3$ use printed rates because the corresponding dimension-two circuits were unavailable in the pinned release.}
+\end{frame}
+
+\begin{frame}{What changes when we remove symmetry?}
+At three uses and $N=0.1$, the 9-parameter network beat BL in \textbf{4 of 80} starts. Best rate: 0.001748 bits/use. Median: effectively zero.
+\medskip
+\begin{center}
+\begin{tabular}{@{}l r l@{}}
+\toprule Input & Parameters & How it reached all five three-use BL targets\\ \midrule
+Hamming weight & 9 & Trained from scratch\\
+Individual bits & 130 & Trained from scratch, one reference bit\\
+Individual bits & 114 & Initialized from screened codewords\\
+\bottomrule
+\end{tabular}\end{center}
+\smallskip With six raw input bits and fresh PSO plus refinement, both 26 and 182 parameters gave \textbf{0/24} above BL at $N=0.1$.
+\end{frame}
+
+\begin{frame}{What we built and how to reproduce it}
+\textbf{From labels to rates.} We built and tested feed-forward wavefunctions, channel scoring, optimizer comparisons and Schmidt-codeword extraction using PyTorch and the project's quantum-channel routines.
+\medskip
+
+\textbf{To reproduce the numbers.} The core notebook reconstructs selected inputs and scores them. The accomplishments notebook rechecks 3,600 symmetric restarts. The state-comparison notebook applies the winning transformations to the saved kets.
+\medskip
+
+\bigpoint{We recovered the depolarizing inputs. Small GAD networks beat the earlier rates, sometimes in only a few seeds.}
+\sourcefoot{Project entry points: FF\_core\_experiments.ipynb, FF\_accomplishments.ipynb, and benchmark\_comparison/compare\_states.ipynb. Literature: Bausch \& Leditzky (2020), Zhu et al. (2025).}
+\end{frame}
+\else
+{\small\sffamily\bfseries\color{Teal} AMATH 649 / CS 679 \hfill FEED-FORWARD EXPERIMENTS}\par
+\vspace{.35em}
+{\sffamily\bfseries\fontsize{26}{29}\selectfont\color{Ink} Learning quantum channel codes\\with small feed-forward networks\par}
+\vspace{.35em}{\color{Edge}\hrule height .8pt}\medskip
+Start with three uses of the depolarizing channel. A known code uses two system words, $\ket{000}$ and $\ket{111}$. Can a network trained from random weights find their equal mixture by optimizing only an entropy difference? We repeat the test at four and five uses, then ask how small the network can be on the less symmetric generalized amplitude damping channel (GAD). The benchmarks come from Bausch and Leditzky (BL) and Zhu et al.\ \cite{bl,zhu}
+
+\subsection*{From one network output to one experimentally tested rate}
+\begin{enumerate}
+\item \textbf{Assign an amplitude.} Let $a$ label a basis string of the $n$ system qubits and $r$ a string of $m$ reference qubits. For raw inputs, one FF with shared weights is evaluated on every pair $(r,a)$. Two outputs $(u,v)$ give $z_{ra}=u+iv$ (Cartesian) or $z_{ra}=e^{u+iv}$ (polar). Normalize once over the entire matrix:
+\[
+ C_{ra}=\frac{z_{ra}}{\sqrt{\sum_{r',a'}|z_{r'a'}|^2}},\qquad
+ \ket{\psi_{RA}}=\sum_{r,a} C_{ra}\ket r_R\ket a_A .
+\]
+\item \textbf{Send only $A$ through the channel.} Use the same channel independently $n$ times. Form $\rho_{RB}=(\mathrm{id}_R\otimes\mathcal N^{\otimes n})(\ket\psi\!\bra\psi)$ and $\rho_B=\Tr_R\rho_{RB}$. The reference is noiseless.
+\item \textbf{Score and update.} The rate is $R_n=[S(\rho_B)-S(\rho_{RB})]/n$, where $S(\rho)=-\sum_j\lambda_j\log_2\lambda_j$ in bits. Train on $-R_n$, retain the best parameters of each restart, and rescore the saved state. This is variational optimization. No correct codeword is supplied to fresh training. Each positive rate certifies an achievable lower bound on quantum capacity.
+\end{enumerate}
+\subsection*{The smallest three-use depolarizing match}
+\begin{center}\depolNet\end{center}
+This Schmidt-diagonal model takes three individual bits and gives one log amplitude. It places $e^{u(x)}$ on $\ket{x}_R\ket{x}_A$ and zero on other pairs before normalization. Each edge has a weight and each non-input node has a bias. The four affine layers contribute $4+2+2+2=10$ parameters. Trial T00022 reached $0.001059721$ bits/use.
+\sourcefoot{Reading order: depolarizing rates and fidelities (Sec.~\ref{sec:depol}), GAD rankings and codewords (Sec.~\ref{sec:gad}), then implementation, controls and a timed speaking guide.}
+\clearpage
+\section{Depolarizing noise on three, four and five qubits}
+\label{sec:depol}
+
+\subsection{Construct the target before training}
+Each of the $n$ system qubits goes through the same channel,
+$\mathcal D_p(\rho)=(1-p)\rho+pI/2$, at $p=0.2523$. In its Pauli
+representation each of $X,Y,Z$ has probability $p/4$. The reference $R$
+stays outside the channel. For a block of $k$ uses, define the purified
+repetition input
+\[
+ \ket{\phi_k}=\tfrac{1}{\sqrt{2}}
+ \bigl(\ket{0}_R\ket{0}^{\otimes k}_A+\ket{1}_R\ket{1}^{\otimes k}_A\bigr).
+\]
+In particular, $\phi_1$ is a Bell pair. At this noise level the product
+benchmarks of Bausch and Leditzky (BL) are $\phi_3$,
+$\phi_3\otimes\phi_1$, and $\phi_3\otimes\phi_1^{\otimes2}$,
+respectively \cite[Sec.~5 and App.~C, Table~11]{bl}. Coherent information
+adds for independent product inputs through product channels. If $J_k$ is
+the total coherent information of $\phi_k$, the three target rates are
+$J_3/3$, $(J_3+J_1)/4$, and $(J_3+2J_1)/5$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}clrrr@{}}
+\toprule
+Uses & Repetition blocks & Target rate & Our rate & Selected trial\\
+\midrule
+3 & $3$ & 1.060 & 1.060 & \texttt{T06273}\\
+4 & $3+1$ & 0.854 & 0.854 & \texttt{T06151}\\
+5 & $3+1+1$ & 0.731 & 0.731 & \texttt{T06071}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rates here are in $10^{-3}$ bits per channel use. The targets were rescored
+from the analytic kets. At four uses the value differs from the paper's
+plotted reference line by $1.60\times10^{-8}$ bits/use. At five uses the
+paper supplies the construction. The quoted number is our evaluation of
+that construction. The archive's numerical match tolerance is
+$10^{-10}$ bits/use before display rounding.
+
+\subsection{Three uses recover two complementary codewords}
+The raw network in \texttt{T06273} read all six individual reference and
+system bits. Its layers were $6\to6\to6\to6\to2$, with cosine, ReLU and
+ReLU hidden activations and polar outputs (log magnitude and phase).
+Particle swarm optimization (PSO) with 20 particles and seed 1 reached the
+target at step 5 of 100 in the original log. The replay supplying the stored weights reached its best at step 85. After aligning the wires and bits, the two
+system words are $\ket{000}$ and $\ket{111}$ with weights $1/2$.
+\texttt{T00019} matched with 53 parameters, three hidden layers of width
+three, and the same raw polar readout. The 41-parameter, two-hidden-layer
+model \texttt{T00018} fell short by $1.35\times10^{-10}$ bits/use.
+A Schmidt-diagonal FF reading only $x$ and placing amplitudes on
+$\ket{x}_R\ket{x}_A$ matched with 10 parameters (\texttt{T00022}).
+
+In the 100-particle, 500-update sweep, raw polar PSO passed the original
+$10^{-8}$ tolerance in 26/26 runs and the tighter $10^{-10}$ tolerance in
+24/26. The matched-budget Cartesian PSO runs had 0/26 hits. The tested
+Adam and SGD settings had 0/157, while a separate artificial-bee-colony
+run reached the target. BL's full FF used Cartesian output. The
+replicated experimental result is the rate and the form of the code.
+The observed optimizer hit counts apply to our initialization and budgets.
+
+\clearpage
+\subsection{Four uses recover a repetition block and a Bell pair}
+The 65-parameter Schmidt FF in \texttt{T06151} used three hidden layers of
+width four, cosine/ReLU/ReLU activations, and one log-magnitude output.
+Seed 2 reached the product rate with 16 particles and 100 PSO updates.
+Its four equally weighted system strings are
+\[
+ 0001,\quad 0101,\quad 1010,\quad 1110.
+\]
+Their encoding rule is $\ket{a,b}\mapsto\ket{a,b,a,1-a}$. Flip the
+last qubit, then reorder positions as $(1,3,4,2)$ to obtain
+$\ket{aaa\,b}$. The first logical bit has three physical copies, and the
+second logical bit occupies one qubit. An 11-parameter network also
+matched. Its widths were $4\to1\to1\to1\to1$ (\texttt{T00031}).
+
+Our saved raw-input searches reached about $0.795$ in scaled units,
+$6.97\%$ below the product rate. This value agrees at displayed
+precision with using the three-qubit repetition resource and fixing
+the extra input in a pure state. Numerically, $J_3/4=0.000794791$
+bits/use. BL's four-use full FF reached the product rate in their
+PSO comparison, while its artificial-bee-colony runs reached this lower
+plateau. Our Schmidt search recovered the higher rate
+\cite[App.~H, Figs.~13 and 15]{bl}.
+
+\subsection{Five uses recover eight equally weighted system strings}
+\texttt{T06071} used $5\to5\to5\to5\to1$, the same activations and
+Schmidt log-magnitude readout, and 96 parameters. Its occupied system
+strings obey
+\[
+  \ket{a,b,c}\longmapsto\ket{a,b,c,a,a}.
+\]
+Reordering positions as $(1,4,5,2,3)$ gives $\ket{aaa\,bc}$.
+The three free logical bits give eight strings, each with probability
+$1/8$. The target input thus has rank eight. The raw run with two
+reference qubits could purify an input of rank at most four.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Five-use FF & Seed / particles & PSO updates & Dominant weights & Rate\\
+\midrule
+Schmidt, width 5 & 1 / 20 & 100 & $2\times 1/2$ & 0.636\\
+Schmidt, width 5 & 2 / 20 & 500 & $4\times 1/4$ & 0.683\\
+Schmidt, width 5 & 3 / 40 & 500 & $8\times 1/8$ & 0.731\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row agrees with $J_3/5$, the second with $(J_3+J_1)/5$,
+and the third with the full target. Seed 3 reached the final plateau by
+update 192. Both seed and swarm size changed, so their individual
+effects require a controlled comparison.
+
+For the raw FF, the short screening run \texttt{T00047} recorded
+$0.320$ with 12 particles and 12 updates. The separate executed five-use raw
+experiment in \texttt{danesh/danesh.ipynb} reached $0.636$ with two reference
+bits, width-eight hidden layers, seed 1, 100 particles and 500 updates.
+Neither run reached $0.731$. The Schmidt savings at three and four uses
+are 10 versus BL's 40 Schmidt parameters and 11 versus BL's 65,
+respectively. These counts describe the smallest matches observed in
+our searches.
+
+\clearpage
+\subsection{Test state equivalence directly}
+Coherent information is one real number computed from two entropies.
+Different channel inputs can have the same value. For example,
+$\ket{0}$ and $\ket{+}=(\ket{0}+\ket{1})/\sqrt2$ each have zero
+coherent information through any channel when the reference is in a
+product state. Their squared input overlap is $1/2$, even after a bit
+flip. In our data, equivalence can be established by examining the
+trained amplitudes.
+
+\begin{enumerate}
+\item \textbf{Joint state.} For normalized kets, compute
+$F_{RA}=|\langle\psi_{\rm rep}|(U_R\otimes U_A)|\psi_{\rm FF}\rangle|^2$.
+The restricted search independently reorders wires and applies
+unconditional $X$ gates within each register. Pad a shorter reference
+on the left with zero qubits before taking the inner product.
+\item \textbf{Channel input.} Trace out $R$ and compare the density
+matrices on $A$ after system wire swaps and flips. For normalized
+coefficient matrices $C,D$ with reference rows, the squared Uhlmann
+fidelity at a fixed alignment is $F_A=\|CD^\dagger\|_*^2$, where the
+nuclear norm sums singular values. This comparison permits any
+unitary change of reference basis.
+\end{enumerate}
+
+For the smallest three-use Schmidt FF (\texttt{T00022}), the two main
+strings before alignment were $011$ and $100$. Flip the bits selected
+by mask $011$ in both registers. To numerical precision the kets are
+\begin{align*}
+ \ket{\psi_{\rm FF}}&\simeq
+ (\ket{000}_R\ket{000}_A+\ket{111}_R\ket{111}_A)/\sqrt{2},\\
+ \ket{\psi_{\rm rep}}&=
+ (\ket{000}_R\ket{000}_A+\ket{001}_R\ket{111}_A)/\sqrt{2}.
+\end{align*}
+Both system marginals assign probability $1/2$ to the same two
+codewords, giving $F_A=1.000$. Our two reference labels differ in
+three positions and the benchmark labels differ in one. Swaps and
+unconditional flips preserve Hamming distance, so only one branch can
+align, giving $F_{RA}=(1/2)^2=0.250$. Apply two reference-only CNOTs
+controlled by the third bit and targeting the first and second bits.
+They map $111$ to $001$ and preserve $000$. The joint fidelity then
+becomes $1.000$. The same transformation takes
+$\ket{bbb\,s}_R$ to $\ket{00b\,s}_R$ in the four- and five-use Schmidt
+examples, with $s$ carrying the additional independent bits.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Trial & Model & Joint, swaps/$X$ & System, swaps/$X$ & Joint, decoded $R$\\
+\midrule
+\texttt{T00022} & 3 uses, 10 params. & 0.250 & 1.000 & 1.000\\
+\texttt{T00031} & 4 uses, 11 params. & 0.250 & 1.000 & 1.000\\
+\texttt{T06151} & 4 uses, 65 params. & 0.250 & 1.000 & 1.000\\
+\texttt{T06071} & 5 uses, 96 params. & 0.250 & 1.000 & 1.000\\
+\bottomrule
+\end{tabular}
+\end{center}
+The comparison archive contains 38, 5 and 1 fresh rate matches at three,
+four and five uses. All 44 had aligned system fidelity above
+$0.9999999996$. Thirty had restricted joint fidelity rounding to
+$0.250$. For raw three-use \texttt{T00019}, swaps and flips gave $1.000$. In \texttt{T00004}, flipping just the last system qubit raised the joint fidelity from $1.83\times10^{-258}$ to $1.000$. These checks compare with BL's analytic repetition
+products. Trial IDs identify the saved amplitudes used in
+\texttt{compare\_states.ipynb}.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.38cm,line width=.7pt,font=\small\sffamily]
+\foreach \wire/\v in {1/2,2/1,3/0}{
+ \draw[Muted] (0,\v)--(3.0,\v);
+ \node[left] at (0,\v) {$R_{\wire}$};
+}
+\foreach \px/\py in {1/2,2/1}{
+ \draw[Teal] (\px,0)--(\px,\py);
+ \fill[Teal] (\px,0) circle (2pt);
+ \draw[Teal,fill=white] (\px,\py) circle (4pt);
+ \draw[Teal] ([xshift=-4pt]\px,\py)--([xshift=4pt]\px,\py)
+              ([yshift=-4pt]\px,\py)--([yshift=4pt]\px,\py);
+}
+\node[right,align=left,text=Ink] at (3.4,1){$\ket{bbb}_R\longmapsto\ket{00b}_R$\\system wires untouched};
+\end{tikzpicture}
+\end{center}
+
+\clearpage
+\section{Generalized amplitude damping at three, four and five uses}
+\label{sec:gad}
+The second experiment asks whether a smaller network can improve a published achievable rate. Bausch and Leditzky (BL) used 182, 306 and 462 trainable parameters at three, four and five uses. Zhu et al. later optimized input codes geometrically and published a stronger set of rates. We compare to both at identical bath occupations $N$ and damping probabilities $\gamma$.~\cite{bl,zhu}
+
+\subsection{Specify the channel and score every input on the same grid}
+In the computational basis, write $s=\sqrt{1-\gamma}$. The four Kraus operators used by the project are
+\[
+\begin{aligned}
+ K_0&=\sqrt{1-N}\,\mathrm{diag}(1,s),&
+ K_1&=\sqrt{(1-N)\gamma}\,\ket{0}\bra{1},\\
+ K_2&=\sqrt{N}\,\mathrm{diag}(s,1),&
+ K_3&=\sqrt{N\gamma}\,\ket{1}\bra{0}.
+\end{aligned}
+\]
+Thus $1\to0$ and $0\to1$ occur with probabilities $(1-N)\gamma$ and $N\gamma$, respectively. We apply this map independently to each system qubit, leave $R$ untouched and compute coherent information per use. In particular, flipping all system bits exchanges the two transitions and can change the score at fixed $N$.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.04}
+\begin{tabular}{@{}rrr rrr l@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Rate in $10^{-3}$ bits/use} & \\
+\cmidrule(lr){4-6}
+$n$ & $N$ & $\gamma$ & Our FF & BL & Zhu, $d_R=2$ & Our trial \\
+\midrule
+3 & 0.1 & 0.44035 & 1.752 & 0.576 & 1.752 & T00178 \\
+3 & 0.2 & 0.41488 & 2.456 & 1.692 & 2.456 & T00436 \\
+3 & 0.3 & 0.40102 & 2.821 & 2.189 & 2.821 & T00592 \\
+3 & 0.4 & 0.39392 & 2.852 & 2.346 & 2.852 & T00926 \\
+3 & 0.5 & 0.39169 & 2.790 & 2.395 & 2.790 & T01157 \\
+\addlinespace[2pt]
+4 & 0.1 & 0.44035 & 2.066 & 1.268 & 2.066 & T01461 \\
+4 & 0.2 & 0.41488 & 2.463 & 1.413 & 2.463 & T01738 \\
+4 & 0.3 & 0.40102 & 2.797 & 0.736 & 2.797 & T01914 \\
+4 & 0.4 & 0.39392 & 2.838 & 1.759 & 2.838 & T02155 \\
+4 & 0.5 & 0.39169 & 2.749 & 1.791 & 2.749 & T02399 \\
+\addlinespace[2pt]
+5 & 0.1 & 0.44035 & 1.799 & 0.915 & 1.912$^\dagger$ & T02665 \\
+5 & 0.2 & 0.41488 & 2.541 & 0.980 & 2.537 & T02939 \\
+5 & 0.3 & 0.40102 & 2.848 & --- & 2.846$^\dagger$ & T03181 \\
+5 & 0.4 & 0.39392 & 2.847 & --- & 2.846 & T03291 \\
+5 & 0.5 & 0.39169 & 2.723 & 1.339 & 2.722 & T03532 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each FF row is a best-rate representative from fresh training of the 74-parameter model. BL entries are their published positive rates. A dash marks an unreported benchmark. For Zhu, the comparison uses their released two-dimensional-reference circuit evaluated by our scorer, or their published number where marked $^\dagger$. We treat rates within $10^{-10}$ bits/use as a numerical match for released states. For printed-only rates we use half a unit in the last published decimal.~\cite{bl,zhu}
+
+\clearpage
+\subsection{Train smaller networks and count how often they succeed}
+The symmetric model receives the reference bit $r$ and the number of ones $k$ in the system string $x$. For fixed $r$, strings such as $001$, $010$ and $100$ therefore receive one common complex amplitude $a_{r,1}$. In the normalized Dicke basis
+\[
+ \ket{D^{(n)}_k}=\binom nk^{-1/2}\!\sum_{|x|=k}\ket{x},\qquad
+ \ket{\psi_{RA}}\ \propto\ \sum_{r,k}\sqrt{\binom nk}\,a_{r,k}\ket r_R\ket{D^{(n)}_k}_A .
+\]
+The square root accounts for how many computational strings share a network output. A hidden width $w$ gives layers $2\to w\to w\to2$ and $w^2+6w+2$ parameters including biases. The hidden layers use cosine and $\tanh$, respectively. The outputs give the real and imaginary parts of the amplitude.
+
+\begin{center}\gadNet\end{center}
+
+At every setting we trained each width from 80 random initializations with 300 Adam updates, learning rate 0.02 and initialization scale 3. The table counts strict improvements over the 13 positive BL rates. Each width has $13\times80=1{,}040$ comparable starts. The same architecture gets fresh weights at each setting. The completed nine-parameter grid combines 1,120 new runs with 80 earlier runs at three uses and $N=0.1$.
+
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrc@{}}\toprule
+Width & Parameters & Settings beating BL & Individual starts beating BL\\\midrule
+1 & 9  & 10/13 & 36/1,040 \\
+2 & 18 & 13/13 & 93/1,040 \\
+3 & 29 & 13/13 & 177/1,040 \\
+6 & 74 & 13/13 & 212/1,040 \\ \bottomrule
+\end{tabular}
+\end{center}
+Nine parameters suffice at all five three-use settings, at $N=0.1,0.2,0.3$ for four uses, and at $N=0.1,0.2$ for five. At three uses and $N=0.1$, the 9-parameter network reached $0.00174824$ bits/use in seed~67, or $3.04$ times BL's rate. Four of 80 starts beat BL and the median was effectively zero. The width-two model succeeded in 9/80 starts there. The nine-parameter best stayed below Zhu's dimension-two rate at every setting. The closest was three uses, $N=0.1$, at 0.190\% below. The maxima measure attainability, and the counts measure reliability under this budget.
+
+\clearpage
+\subsection{Remove the Hamming-weight input}
+With one reference qubit and three system qubits, the raw network reads $(r,x_1,x_2,x_3)$. This lets it assign different amplitudes to different positions of a single excitation. Across the saved fresh trials, the smallest raw model to exceed BL at all five three-use settings had \textbf{130 parameters}, compared with BL's 182. It used $4\to8\to8\to2$, cosine then $\tanh$, Cartesian outputs and Adam. It also used fewer reference qubits than BL's three-use network.
+\begin{center}\rawGadNet\end{center}
+
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}r l rrr l@{}}\toprule
+ & & \multicolumn{3}{c}{Rate in $10^{-3}$ bits/use} &\\
+\cmidrule(lr){3-5}
+$N$ & Fresh trial & Raw FF & BL & Zhu, $d_R=2$ & Versus Zhu \\ \midrule
+0.1 & T05795 & 1.752 & 0.576 & 1.752 & Match \\
+0.2 & T05450 & 2.456 & 1.692 & 2.456 & Match \\
+0.3 & T05372 & 2.245 & 2.189 & 2.821 & 20.43\% below \\
+0.4 & T05333 & 2.852 & 2.346 & 2.852 & Match \\
+0.5 & T05252 & 2.783 & 2.395 & 2.790 & 0.27\% below \\ \bottomrule
+\end{tabular}
+\end{center}
+At $N=0.3$, a larger 210-parameter raw network (T05386) came within 0.043\% of Zhu's rate. At four and five uses, every saved fresh raw network with a positive published BL target fell short of it. These observations describe the architectures, initializations and budgets we tested.
+
+A separate control screened 280 candidate supports, selected a state by its coherent information, and loaded weights representing it into a $4\to16\to2$ ReLU network before Adam refinement. This \textbf{114-parameter} raw Cartesian model beat BL and matched Zhu at all five three-use settings. The initialization had already supplied the support. The subsequent experimental audit also tests whether a small network with the same six raw input bits as BL can represent or discover a successful state.
+
+\subsection{Compare the published rates with the published kets}
+The rate table and state comparisons answer different reproducibility questions. Normalizing and scoring the printed BL amplitudes reproduced 9 of 13 published rates within $10^{-6}$ bits/use. At $(n,N)=(3,0.5)$ and $(4,0.3)$ the literal kets scored $-0.007220$ and $-0.000539$ bits/use although their printed rates were positive. At $(4,0.5)$ and $(5,0.5)$ the deviations were $4.60\times10^{-6}$ and $5.91\times10^{-6}$ bits/use. The rate table uses the printed rate. A fidelity labeled BL uses the normalized printed amplitudes. The available evidence does not resolve the discrepancies.~\cite{bl}
+
+\clearpage
+\subsection{Extract the three-use codewords at \texorpdfstring{$N=0.1$}{N=0.1}}
+For each state write $\ket{\psi_{RA}}=\sum_j\sqrt{p_j}\ket{u_j}_R\ket{c_j}_A$ with orthonormal reference and system kets. SVD of the saved amplitude matrix gives the probabilities $p_j$ and the system words $\ket{c_j}$. Here $\ket{D_1}=(\ket{001}+\ket{010}+\ket{100})/\sqrt3$ and $\ket{D_2}=(\ket{011}+\ket{101}+\ket{110})/\sqrt3$ denote the three-qubit Dicke kets. Define $\ket{G(q)}=\sqrt q\ket{000}+\sqrt{1-q}\ket{111}$.
+
+\begin{center}
+\small\setlength{\tabcolsep}{6pt}\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}l r l l@{}}\toprule
+Input & $p_1$ & $\ket{c_1}$ & $\ket{c_2}$ \\ \midrule
+BL, normalized printed ket & 0.63457 & $\simeq\ket{D_1}$ & $\simeq\ket{000}$ \\
+Our 18-parameter FF, seed 75 & 0.51543 & $\simeq\ket{D_2}$ & $\simeq0.57777\ket{000}+0.81620\ket{111}$ \\
+Zhu, released $d_R=2$ circuit & 0.51540 & $\simeq\ket{D_2}$ & $\simeq0.57772\ket{000}+0.81624\ket{111}$ \\ \bottomrule
+\end{tabular}
+\end{center}
+The second probability is $1-p_1$ at the displayed precision. We fixed the arbitrary phase of each Schmidt word and applied local system phase rotations to the FF and Zhu inputs so that their dominant coherences have the same phase. These rotations preserve the GAD rate. With that alignment the two full reduced inputs have trace distance $1.11\times10^{-4}$. The printed BL ket instead gives appreciable weight to the single-excitation sector.~\cite{bl,zhu}
+
+The extracted words suggest a two-variable check using
+\[
+ \ket{\psi(w,q)}=\sqrt{w}\ket{0}_R\ket{D_2}_A+
+                    \sqrt{1-w}\ket{1}_R\ket{G(q)}_A .
+\]
+At $(w,q)=(1/2,1/3)$ the rate is $0.00174113$ bits/use. A direct optimization of just these two numbers gives $w\simeq0.515398$, $q\simeq0.333757$ and $0.001751573$ bits/use. This independently reproduces the width-six result using an explicit input ket.
+
+\paragraph{A different training outcome reproduced BL's system input.}
+Raw seed~108 produced approximately $\ket{D_2}$ and $\ket{111}$. Applying $X^{\otimes3}$ to $A$ takes these to $\ket{D_1}$ and $\ket{000}$. Each extracted word then has squared overlap about \textbf{0.999906} with its BL counterpart. The mixture weight still differs. A subsequent scan varied the population on $D_1$ at the original channel parameters.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Seed 108 input & $p_1$ & $10^3\,R_3$ & $F(\rho_A,\rho_A^{\rm BL})$ & $F_{RA}$, fixed $R$ \\ \midrule
+Trained (T06136) & 0.500 & 0.476 & $8.55\times10^{-13}$ & $2.25\times10^{-13}$ \\
+Three system flips & 0.500 & $-0.118$ & 0.982 & 0.055 \\
+Flips and weight scan (T06274) & 0.635 & 0.576 & \textbf{0.999999946} & 0.040 \\ \bottomrule
+\end{tabular}
+\end{center}
+Only the first row is a fresh training result. The last row recovers BL's channel input to high accuracy after changing the trained state. Its reference carries a different encoding of the Schmidt labels, which accounts for the small fixed-reference overlap.
+
+\clearpage
+\subsection{Check which improvements survive a stronger benchmark}
+At three uses, the width-six rates agree with Zhu's five released $d_R=2$ inputs to within $4.3\times10^{-14}$ bits/use. At four uses, all five agree at the precision printed by Zhu. Against the released circuits, four differences are positive and between $1.18\times10^{-10}$ and $9.45\times10^{-9}$ bits/use. The fifth is below the $10^{-10}$ match tolerance. These small differences justify a replication claim at the published precision.~\cite{zhu}
+
+For a four-use example, T01461 at $N=0.1$ has Schmidt probabilities $(0.51993,0.48007)$, also seen in Zhu's circuit. Our normalized words have dominant terms
+\[
+\begin{aligned}
+\ket{c_1}&\simeq(0.551+0.146i)\ket{D^{(4)}_1}+0.822\ket{1111},\\
+\ket{c_2}&\simeq(0.177+0.047i)\ket{0000}+0.983\ket{D^{(4)}_3}.
+\end{aligned}
+\]
+BL's leading word at this setting is approximately $\ket{1111}$ with probability 0.628. For the selected FF run, wire swaps and bit flips give joint fidelities 0.081 to BL and 0.265 to Zhu. Those values compare particular purifications under the stated operations.~\cite{bl,zhu}
+
+At five uses the width-six FF exceeds four of five dimension-two targets. The first column of differences below uses a released dimension-two circuit where available. The last column is a separate test against the released dimension-three state at the same point. Signs give the ordering. Units are $10^{-6}$ bits/use, which exposes differences hidden by three-decimal displays.
+
+\begin{center}
+\small\setlength{\tabcolsep}{7pt}\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}rrl r@{}}\toprule
+$N$ & FF minus Zhu $d_R=2$ & Source of $d_R=2$ value & FF minus Zhu $d_R=3$ \\ \midrule
+0.1 & $-113.071$ & Printed rate & $-112.276$ \\
+0.2 & $+4.781$ & Released circuit & $+16.940$ \\
+0.3 & $+1.502$ & Printed rate & $+97.546$ \\
+0.4 & $+0.926$ & Released circuit & $+87.725$ \\
+0.5 & $+0.689$ & Released circuit & $+563.358$ \\ \bottomrule
+\end{tabular}
+\end{center}
+At $N=0.1$ the shortfall against the printed two-dimensional target is 5.91\%. At $N=0.2$, the FF gives $0.002541418$ bits/use and the released dimension-two state gives $0.002536637$, a gain of about 0.19\%. Holding both input states fixed and varying only $\gamma$ from 0.41288 to 0.41688 in steps of 0.001 leaves positive margins between $4.65$ and $4.91$ in units of $10^{-6}$ bits/use. Both inputs were scored on the same channel at each point. This checks a narrow neighborhood without retraining.~\cite{zhu}
+
+\paragraph{What the five-use network found.}
+At $N=0.2$, the two principal Schmidt weights of the width-six run (seed 53, T02939) are 0.50058 and 0.49942. In the five-qubit Dicke basis its words are approximately
+\[
+\begin{aligned}
+\ket{c_1}&\simeq-(0.013+0.013i)\ket{D^{(5)}_0}-(0.091+0.040i)\ket{D^{(5)}_2}
+             +0.995\ket{D^{(5)}_4},\\
+\ket{c_2}&\simeq-(0.035+0.037i)\ket{D^{(5)}_1}-(0.492+0.215i)\ket{D^{(5)}_3}
+             +0.842\ket{D^{(5)}_5}.
+\end{aligned}
+\]
+The coefficients are rounded. The first word concentrates about 99\% of its probability on four excitations. The second puts about 71\% on five excitations and 29\% on three. BL's leading printed word is instead approximately $\ket{10111}$. Even the comparison with Zhu's nearby rate gives an aligned system fidelity of only 0.294 under system-wire swaps and bit flips. Scoring these states compares achievable lower bounds for the channel. Establishing an optimal code would require an independent upper bound.~\cite{bl,zhu}
+
+\clearpage
+\section{GAD codewords from the saved states}
+\label{sec:gad-word-examples}
+
+Each pair of rows below comes from a single normalized joint ket. With
+amplitudes $C_{rx}$, write $C=U\,\mathrm{diag}(s_j)\,V^\dagger$. The
+system words $\ket{w_j}$ have the coefficients in row $j$ of $V^\dagger$,
+and $q_j=s_j^2$. We fix the phase of each word by making its largest
+computational-basis coefficient real and positive. Within a repeated
+Schmidt probability the basis can be chosen freely. The five-use
+probabilities are close enough that the two studies can order their
+dominant modes differently.
+
+In the symmetric FF rows $D_w$ denotes the normalized equal superposition
+of all $n$-bit strings with $w$ ones. The BL rows use their normalized
+printed kets \cite{bl}, and the Zhu rows use their released two-dimensional
+reference circuits \cite{zhu}. All entries retain the saved system wire
+order. The last column gives the omitted probability of that particular
+word, calculated before rounding the coefficients.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}l r l r@{}}
+\toprule
+Source & $q_j$ & Leading terms of $\ket{w_j}$ & Omitted\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Four uses}\quad $N=0.1,\ \gamma=0.44035$\quad FF trial \texttt{T01461}}\\[3pt]
+Our FF & 0.520 & $.822\ket{D_4}+(.551+.146i)\ket{D_1}$ & $<0.001\%$\\
+       & 0.480 & $.983\ket{D_3}+(.177+.047i)\ket{D_0}$ & $<0.001\%$\\
+BL     & 0.628 & $\ket{1111}$ & $<0.001\%$\\
+       & 0.372 & $.708\ket{1010}+(.705+.037i)\ket{0101}$ & $<0.001\%$\\
+Zhu R2 & 0.520 & $.822\ket{1111}+(-.271+.087i)\ket{0001}$ & 24.32\%\\
+       & 0.480 & $.492\ket{1011}+(.349+.346i)\ket{1101}$ & 51.68\%\\
+\midrule
+\multicolumn{4}{@{}l}{\textbf{Five uses}\quad $N=0.2,\ \gamma=0.41488$\quad FF trial \texttt{T02939}}\\[3pt]
+Our FF & 0.501 & $.995\ket{D_4}-(.091+.040i)\ket{D_2}$ & 0.03\%\\
+       & 0.499 & $.842\ket{D_5}-(.492+.214i)\ket{D_3}$ & 0.26\%\\
+BL     & 0.594 & $\ket{10111}$ & $<0.001\%$\\
+       & 0.406 & $.709\ket{00110}+(.651-.272i)\ket{10001}$ & $<0.001\%$\\
+Zhu R2 & 0.501 & $.843\ket{11111}+(.151+.079i)\ket{10101}$ & 26.11\%\\
+       & 0.499 & $.445\ket{01111}+(-.420+.149i)\ket{11110}$ & 60.36\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{A direct test of the phases}
+At four uses our first word puts about $67.6\%$ of its mass on
+$1111$. Zhu's first word has the same concentration, while amplitudes
+on the weight-one strings carry different phases. We tested independent
+phase gates $D_j=\mathrm{diag}(1,e^{i\theta_j})$ on our system qubits.
+The GAD channel commutes with these rotations in the sense that
+$\mathcal N(D_j\rho D_j^\dagger)=D_j\mathcal N(\rho)D_j^\dagger$.
+They preserve our rate. The following choices achieve the indicated
+\emph{reduced-input} fidelities to Zhu R2 using the full saved states.
+The two alignment columns are evaluated separately.
+
+\begin{center}
+\small
+\begin{tabular}{@{}crrl@{}}
+\toprule
+Uses & Best swaps/$X$ & Phase gates & Angles in radians, first system bit on the left\\
+\midrule
+4 & 0.325 & 0.99999993 & $(0.56902,\ 1.96134,\ 1.17904,\ -0.13165)$\\
+5 & 0.294 & 0.999523 & $(0.80943,\ -2.58040,\ -0.33507,\ -0.64000,\ -1.99208)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+To verify the witnesses, multiply each FF amplitude $C_{rx}$ by
+$\exp(i\sum_j x_j\theta_j)$ and take the squared nuclear norm of the
+resulting amplitude matrix times Zhu's adjoint. A fidelity close to one
+here concerns the density matrix sent into the channel. At five uses
+the small difference in coherent information between the two trained
+inputs remains measurable.
+\clearpage
+\section{State comparisons at every setting}\label{sec:all-states}
+Each row uses the same fresh trial as the channel's rate table. The joint columns give squared inner products of normalized purifications. The system columns give squared Uhlmann fidelity of the reduced inputs. All values are rounded to three decimals. A value displayed as 0.000 may be small and positive.
+\begin{center}\small\setlength{\tabcolsep}{5.2pt}\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}l r r l rrr rrr@{}}
+\toprule
+ & & & &\multicolumn{3}{c}{Bausch--Leditzky}&\multicolumn{3}{c}{Zhu, $d_R=2$}\\
+\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Channel & $n$ & $p$ or $N$ & Trial & Joint & Joint$^*$ & System$^*$ & Joint & Joint$^*$ & System$^*$\\
+\midrule
+Depolarizing & 3 & 0.2523 & T06273 & 0.250 & 1.000 & 1.000 & --- & --- & --- \\
+\addlinespace[2pt]
+Depolarizing & 4 & 0.2523 & T06151 & 0.063 & 0.250 & 1.000 & --- & --- & --- \\
+\addlinespace[2pt]
+Depolarizing & 5 & 0.2523 & T06071 & 0.016 & 0.250 & 1.000 & --- & --- & --- \\
+\addlinespace[2pt]
+GAD & 3 & 0.1 & T00178 & 0.014 & 0.370 & 0.838 & 0.001 & 0.123 & 0.595 \\
+GAD & 3 & 0.2 & T00436 & 0.000 & 0.190 & 0.855 & 0.090 & 0.205 & 0.422 \\
+GAD & 3 & 0.3 & T00592 & 0.000 & 0.149 & 0.853 & 0.007 & 0.444 & 0.549 \\
+GAD & 3 & 0.4 & T00926 & 0.001 & 0.181 & 0.832 & 0.138 & 0.304 & 0.569 \\
+GAD & 3 & 0.5 & T01157 & 0.000 & 0.172 & 0.467 & 0.036 & 0.123 & 0.170 \\
+\addlinespace[2pt]
+GAD & 4 & 0.1 & T01461 & 0.030 & 0.081 & 0.221 & 0.265 & 0.265 & 0.325 \\
+GAD & 4 & 0.2 & T01738 & 0.000 & 0.197 & 0.541 & 0.010 & 0.129 & 0.311 \\
+GAD & 4 & 0.3 & T01914 & 0.059 & 0.069 & 0.208 & 0.005 & 0.187 & 0.395 \\
+GAD & 4 & 0.4 & T02155 & 0.000 & 0.119 & 0.752 & 0.009 & 0.144 & 0.235 \\
+GAD & 4 & 0.5 & T02399 & 0.000 & 0.247 & 0.760 & 0.018 & 0.227 & 0.438 \\
+\addlinespace[2pt]
+GAD & 5 & 0.1 & T02665 & 0.000 & 0.084 & 0.241 & --- & --- & --- \\
+GAD & 5 & 0.2 & T02939 & 0.000 & 0.126 & 0.222 & 0.231 & 0.231 & 0.294 \\
+GAD & 5 & 0.3 & T03181 & --- & --- & --- & --- & --- & --- \\
+GAD & 5 & 0.4 & T03291 & --- & --- & --- & 0.028 & 0.243 & 0.343 \\
+GAD & 5 & 0.5 & T03532 & 0.000 & 0.130 & 0.657 & 0.004 & 0.172 & 0.563 \\
+\bottomrule\end{tabular}\end{center}
+\textbf{How to read the columns.} Joint uses the saved wire order with zero padding on the reference when needed. Joint$^*$ independently optimizes wire permutations and unconditional bit flips inside $R$ and $A$. System$^*$ first traces out $R$ and optimizes the system wire order and bit flips. The maximizing transformations can differ. A dash means no comparison state was available at that setting.
+
+\textbf{One row to take into the presentation.} At four depolarizing uses, trial T06151 has $F_{RA}=0.0625$ in the original wire order. Swaps and flips raise it to 0.250. The reduced system input already reaches 1.000 under its own wire alignment. Adding the reference decoder in Sec.~\ref{sec:depol} makes the joint fidelity 1.000 as well.
+
+\textbf{A different alignment on GAD.} The star columns enumerate only swaps and flips. Section~\ref{sec:gad-word-examples} gives explicit local phase gates that raise reduced-input fidelity to Zhu to $0.99999993$ at four uses and $0.999523$ at five uses for the two indicated examples. These values come from the same saved trials T01461 and T02939.
+\clearpage
+\section{How we implemented and verified the search}\label{sec:implementation}
+\subsection{From basis labels to a trainable wavefunction}
+The project implements fully connected amplitude networks with one real parameter for each weight and bias. At each hidden layer $h^{(j)}=\sigma_j(W_jh^{(j-1)}+b_j)$; the last affine layer has linear outputs. For widths $d_0,\ldots,d_L$, the trainable count is $\sum_{j=1}^{L}(d_{j-1}+1)d_j$. Activations and global normalization add no parameters.
+
+\begin{center}\rawNet\end{center}
+The 53-parameter raw network that matched the three-use depolarizing target (T00019). The six inputs specify two separate strings. The output coordinates are log magnitude and phase. The parameter count is $7\cdot3+4\cdot3+4\cdot3+4\cdot2=53$. All connections are shown, with biases implicit. The 130-parameter raw GAD model instead uses four inputs, two width-eight layers and two Cartesian outputs, giving $5\cdot8+9\cdot8+9\cdot2=130$.
+\subsection{A minimal example using the project's own functions}
+Run this example from the \code{neural-networks} directory to score one initialized three-use state. After loading saved weights into the model, recompute \code{psi_RA = getState(model, labels)} before calling \code{ci_rate}. The example deliberately uses the same function names as the experiment notebook.
+\begin{small}
+\begin{verbatim}
+import torch.nn as nn
+from utils.channels import depolarizingKraus
+from utils.entropies import ci_rate
+from utils.ff_state import Cosine, getState, initialize_nn_state
+
+model, labels, psi_RA = initialize_nn_state(
+    n_qubits_sys=3, n_qubits_ref=3,
+    hidden_layers=[(1, Cosine), (1, nn.ReLU), (1, nn.ReLU)],
+    state_structure="schmidt", encoding="bitstring", readout="log-real",
+    seed=1,
+)
+rate = ci_rate(psi_RA, depolarizingKraus(0.2523), n_qubits_sys=3)
+\end{verbatim}
+\end{small}
+\textbf{How the weights move.} Adam differentiates $-R_n$ through the network, channel and entropy calculation. In PSO each particle is an entire candidate weight vector. Its velocity uses inertia, the best point that particle has visited, and a swarm or neighborhood best. The optional coordinate search then tries both signs of a step along a single weight and keeps improvements. These procedures use coherent information as their training signal.
+
+\textbf{What came from where.} BL supplied the amplitude-network approach and channel benchmarks. Zhu et al. supplied printed rates and released circuits. The project's FF work includes the label and readout variants, compact architectures, optimization comparisons, saved-state rescoring, and analyses of fidelities and codewords. PyTorch implements tensor algebra and automatic differentiation. PSO backends include library implementations and a project NumPy solver. The two-channel case studies use the project's channel and entropy routines.\ \cite{bl,zhu,release}
+\clearpage
+\subsection{How to reproduce each type of claim}
+The experiment notebooks are in \code{danesh/core_experiments/}.
+\begin{description}[leftmargin=1.2em,labelwidth=0pt,style=nextline]
+\item[Recover the three product codes and the 15 GAD rates.] Open \code{FF_core_experiments.ipynb}. The selected weights and settings are in \code{reference_runs.json} beside it. Run the saved-state sections first. A fresh run produces a trajectory and a seed-specific best score. For the original three-use depolarizing demonstration only its score and configuration survived. The distributed weights come from a successful replay. The original and replay reached the same displayed rate at different updates.
+\item[Count every restart in the original size sweep.] Open \code{FF_accomplishments.ipynb}. Its embedded snapshot includes the three-width grid and the trained weights. The rescoring cells use all 3,600 states, including failures. The nine-parameter grid is a separate experiment. Count strict wins against a published value before rounding for display.
+\item[Verify a comparison from the amplitudes.] Open the \code{benchmark_comparison} folder beside these notebooks. Keep \code{compare_states.ipynb} beside \code{channel_comparison.html}. Select a trial ID and reference. The notebook pads unused reference rows for the joint comparison, applies wire orders and masks, extracts Schmidt words, and computes overlaps and the two-CNOT check. The HTML contains the actual state packets. The project kernel used for these checks is \code{qec-ff-np1}.
+\item[Reproduce a training or transfer test.] Open \code{FF_overnight.ipynb}. It builds the networks with \code{utils/ff_state.py} and trains them with \code{utils/ff_training.py}. Its configuration specifies the seed set, optimizer budget and checkpoint locations. The frozen Zhu comparison used the authors' released data at commit \code{8af2343} and recomputed both candidate rates on one scorer.\ \cite{release}
+\end{description}
+\subsection{What matching coherent information tells us}
+The scalar $R_n$ depends on the channel input $\rho_A$ and the channel. It has no dependence on how a reference purifies $\rho_A$. Even different system inputs can give the same score. For a positive-rate example, rotate all three system qubits of the depolarizing repetition input with a Hadamard gate $H$. Covariance of the depolarizing channel preserves its rate. The uniform mixtures of $\ket{000},\ket{111}$ and $\ket{+++},\ket{---}$ nevertheless have squared fidelity $1/4$. Indeed, the overlap matrix of their two equally weighted branches is $\frac1{2\sqrt8}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$, whose singular values sum to $1/2$. Wire swaps and $X$ flips of the latter mixture leave it unchanged.
+
+In the depolarizing experiment, the assertion that the inputs agree comes from the stored amplitudes. Each system symmetry tested there preserves the rate. On GAD, wire permutations still preserve the rate at fixed noise, but a system bit flip generally changes it. A large fidelity after system flips measures structural similarity. Rescoring the transformed input tests its performance. Seed 108 shows the distinction directly.
+\clearpage
+\section{Optimizer and initialization experiments}
+\label{sec:optimizer-audit}
+
+\subsection{What changed at fixed channel noise?}
+
+The three-use depolarizing sweep used the same raw network and the same swarm budget for its two readouts. Polar amplitudes reached the analytic rate to within $1.16\times10^{-9}$ bits/use in all 26 initial populations. With the report's tighter $10^{-10}$ tolerance, 24 of the 26 qualify. Cartesian amplitudes gave 0/26 matches. The six Adam and SGD configurations, each run for 500 updates, gave 0/157 matches in total. A separate artificial-bee-colony run reached the target with a polar readout. The 26 PSO trials varied the initial population seed and held the evolution seed fixed.
+
+For GAD, consider $n=3$, $N=0.1$, $\gamma=0.44035$, where Bausch--Leditzky (BL) reported $0.00057598$ bits/use~\cite{bl}. Except for the explicitly mixed sweep, the raw GAD experiments below use all six input bits. A hit in this table means a fresh trial strictly exceeded that printed rate.
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.38\linewidth}rX@{}}
+\toprule
+Experiment & Above BL & What was observed \\
+\midrule
+Early Cartesian PSO followed by coordinate search & 0/26 & Best rate $-0.000874$. \\
+Adam, 98 or 182 parameters & 0/12 each & With matched seeds and 300 updates, four shallow runs had positive rates. All deep runs finished below zero. \\
+Long PSO and coordinate search, seeds 101--108 & 0/8 per cap & Velocity caps 10 and 1 gave best rates $0.000564$ and $0.000461$, respectively. \\
+Bees Algorithm and artificial bee colony & 0/8 each & At 50,500 evaluations per optimizer and seed, the Bees Algorithm reached $0.000450$. The best colony result was within $5\times10^{-10}$ of zero. \\
+Mixed raw architectures and optimizers & 38/596 & Varied reference dimensions, widths, initial scales, optimizers, and Cartesian or polar readouts. Best rate $0.001752$. \\
+Paper-style PyGMO PSO and coordinate search, 182 parameters & 1/32 & Four settings shared seed labels 201--208. Baseline seed 207 reached $0.001718$. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\paragraph{Why keep the local refinement?}
+The winning seed 207 ranked 26th of 32 after its swarm finished at $-0.003806$. Its baseline used 200 particles, 500 PSO updates, and an allowance of 100,000 coordinate-search evaluations. The first positive rate appeared at evaluation 86,679 of refinement. It passed BL at 90,626 and finished at $0.0017183933$. Screening trials by their final swarm score would have discarded this winner.
+
+\paragraph{What changes when a target is supplied?}
+Five supervised fits of the 182-parameter network to the normalized BL Table 1 ket achieved joint fidelity above $0.99997$. Refining seed 1 with Adam gave $0.000575918$ bits/use. Five fresh starts with the same refinement schedule stayed below zero. In the mixed sweep, 2/3 support-initialized trials and 0/18 continuations of previous runs exceeded BL at this setting. These denominators belong to their own initialization procedures.
+
+\clearpage
+\subsection{Can a raw network represent the small symmetric solutions?}
+\label{sec:transfer}
+
+A width-two symmetric model uses $r$ and the Hamming weight $h(x)=\sum_{i=1}^{n}x_i$. For one first-layer neuron let its preactivation be $a r+b h(x)+c$. Build a dense raw model with input $(x_1,\ldots,x_n,r_1,\ldots,r_n)$. Give each system input weight $b$, give $r_1$ weight $a$, and set the remaining reference weights to zero. Copy the bias $c$ and all later weights. The resulting preactivation is identical for every bit string, and the additional reference qubits factor into $\ket{+}^{\otimes(n-1)}$ after normalization. They contribute zero entropy.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+System uses & 3 & 4 & 5 \\
+\midrule
+Learned symmetric widths & $2\to2\to2\to2$ & $2\to2\to2\to2$ & $2\to2\to2\to2$ \\
+Constructed raw widths & $6\to2\to2\to2$ & $8\to2\to2\to2$ & $10\to2\to2\to2$ \\
+Parameters in the raw network & 26 & 30 & 34 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Across all 15 noise settings the maximum absolute error was below $6.5\times10^{-16}$ in any normalized amplitude and $4.5\times10^{-16}$ bits/use in rate. This is a constructive representation result. Random optimization of the same weights is a separate experiment.
+
+\paragraph{A paired test of that distinction.}
+The overnight experiment trained both the 26- and 182-parameter raw networks from fresh swarms on the three-use BL setting above. Both use three reference and three system qubits, system-first bit inputs, Cartesian outputs, 200 particles, 500 updates and up to 100,000 refinement evaluations. All 24 seed pairs (41001--41024) completed on 26 November 2026. Neither architecture produced a positive rate or exceeded BL in any pair. In all 24 saved 26-parameter kets the leading squared Schmidt coefficient was at least $1-1.2\times10^{-15}$. The reference and system were effectively in a product state, so $S(RB)=S(B)$ to numerical precision. The 182-parameter median was $-0.000893$ bits/use. Seven of its final scores were within $10^{-10}$ of zero and the other 17 were lower. The earlier 182-parameter success (seed 207) used a different sweep. The explicit weight transfer above shows that a 26-parameter network can represent a successful state even though these 24 fresh searches missed it.
+
+\paragraph{A frozen-state test at five uses.}
+At $n=5$, $N=0.2$, the 74-parameter optimum at $\gamma=0.41488$ exceeded Zhu's released two-dimensional-reference circuit by $4.78\times10^{-6}$ bits/use~\cite{zhu}. Keeping both states fixed, we evaluated them at the five points $\gamma=0.41288,0.41388,0.41488,0.41588,0.41688$. Their rate difference stayed positive, from $4.65\times10^{-6}$ to $4.91\times10^{-6}$ bits/use. At $N=0.1$, the five-use FF remains below both the printed dimension-two result and the released dimension-three result. More fresh starts or a larger reference register would test whether this gap comes from the search or the chosen family.
+
+\paragraph{Evidence and counting.}
+The comparison table is a frozen snapshot from 26 November 2026 at 16:06 Toronto time. It indexes 6,277 saved state records over 18 settings, including 40 tagged fits, warm starts, structured starts or postprocessed records. Some selected runs also appear in more than one source. Counts above use the named sweep, seed and configuration. Successive checkpoints from one swarm constitute one trial. The paired update uses completed checkpoint files from the later run of \texttt{FF\_overnight.ipynb}. The supervised fits, paired search and width transfer are reproducible from \texttt{FF\_accomplishments.ipynb} or the dedicated overnight notebook, as appropriate.
+\clearpage
+\section{Speaking guide and questions}\label{sec:talk}
+\subsection*{A seven-slide route through the feed-forward results}
+Allow about 7 minutes 30 seconds for this part of the 15-minute team presentation. Each cue points to the evidence on its numbered slide.
+\begin{description}[leftmargin=1.3em]
+\item[1 \quad 0:00--1:00.] Point to one input string and follow it through the ten-parameter network. The network proposes a state. An entropy difference tells us how good it is for this channel. Introduce $R$ as the record we keep, and $A$ as the qubits we send.
+\item[2 \quad 1:00--2:05.] Start with the two three-use words. Append one free Bell-paired input at four uses and a second at five. Read the three rates in bits per use. The five-use comparison is with the analytic product construction.
+\item[3 \quad 2:05--3:20.] Point to $A$ in the two kets, then to $R$. Only the record of the second branch differs. Two CNOTs on the reference prove the full-state match for the illustrated Schmidt run. The 44-run claim uses the reduced channel inputs.
+\item[4 \quad 3:20--4:30.] Replace the individual system bits by their Hamming weight on GAD. Count six parameters per affine layer. All 13 positive BL rates were exceeded, with a new training run at each noise point.
+\item[5 \quad 4:30--5:35.] Use Zhu's stronger benchmark. Three and four uses agree to the stated precision. At five uses give one positive margin and the missed $N=0.1$ target. Distinguish a printed number from a released state that we could rescore.
+\item[6 \quad 5:35--6:40.] Contrast the best nine-parameter seed with its 4/80 success count. Explain how reference size and initialization change the comparison. With all six raw bits, the final paired search gave 0/24 hits for both 26 and 182 parameters.
+\item[7 \quad 6:40--7:30.] Name what the team implemented and where to verify it. End with the two scientific claims. We recovered the depolarizing channel inputs, and a small symmetric FF exceeded the earlier GAD rates with measurable seed dependence.
+\end{description}
+\subsection*{Questions worth being ready for}
+\textbf{Does this establish the capacity?} Every valid normalized input certifies its own achieved rate. Capacity also involves optimization over inputs and blocklengths. Our numerical search supplies lower bounds.
+
+\textbf{What is the fairest small-model comparison?} Report the number of reference qubits, allowed support and initialization along with the parameter count. The raw six-bit transfers keep BL's input count. The 130-parameter raw GAD model uses one reference qubit, and the 18-parameter model additionally enforces equal amplitudes on strings of equal weight.
+
+\textbf{What would resolve the largest remaining uncertainty?} The most concrete gap is five-use GAD at $N=0.1$. A matched-budget comparison of larger raw or less restricted families across fresh seeds could test whether optimization or the symmetric family limits the rate. Recompute every candidate with the same evaluator and report the distribution across starts.
+\clearpage
+\subsection*{Project evidence and attribution}
+For the repository walkthrough, open the three example notebooks in Sec.~\ref{sec:implementation} and show one checkpoint ID from the rate table. The companion comparison HTML and workbook preserve architectures, optimizer settings, comparison states and source records. The full saved-state catalog has 18 channel settings. A seed frequency comes from a named sweep, and a state equivalence comes from its saved amplitudes.
+
+This report and the presentation were drafted with OpenAI Codex using the supplied project code, saved results and primary publications. The marking scheme asks the team to declare GenAI use in its GitHub README according to the course policy~\cite{rubric}. The submitted declaration must reflect the team's actual use of assistance in both writing and code. Classroom publication and submission were outside the scope of this report.
+
+\begin{thebibliography}{9}
+\bibitem{bl} J. Bausch and F. Leditzky. \emph{Quantum codes from neural networks}. New Journal of Physics \textbf{22}, 023005 (2020). GAD rates and kets in Sec.~4.1 and App.~A, depolarizing repetitions in Sec.~5 and App.~C of the preprint. \href{https://doi.org/10.1088/1367-2630/ab6cdd}{Journal article}, \href{https://arxiv.org/abs/1806.08781}{arXiv:1806.08781}.
+\bibitem{zhu} C. Zhu, H. Mao, K. Fang and X. Wang. \emph{Geometric optimization for quantum communication}. Version 2, 2025. GAD coherent information in Sec.~4.4.1 and Tables~1--5. \href{https://arxiv.org/html/2509.15106v2}{arXiv:2509.15106v2}.
+\bibitem{release} C. Zhu et al. \emph{qcapacity-rieopt}, released GAD code states. Commit \code{8af2343}. \href{https://github.com/Chengkai-Zhu/qcapacity-rieopt/tree/8af23430a130a66dbfe888dcdbe87894b0cf265a}{Pinned data and code}.
+\bibitem{rubric} AMATH 649 / CS 679. \emph{Project Evaluation Marking Scheme} (2026), supplied with the project. The assessed components are the presentation (60), coding content (25), and evidence of reproducibility (15).
+\end{thebibliography}
+\fi
+\end{document}

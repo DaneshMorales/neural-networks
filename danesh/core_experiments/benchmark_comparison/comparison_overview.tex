@@ -1,0 +1,160 @@
+\documentclass[10pt]{article}
+\usepackage[letterpaper,landscape,left=.54in,right=.54in,top=.43in,bottom=.43in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,array,booktabs,tabularx,fancyhdr}
+\usepackage[table]{xcolor}
+\usepackage[colorlinks=true,urlcolor=link]{hyperref}
+\definecolor{ink}{HTML}{183144}\definecolor{muted}{HTML}{455C69}
+\definecolor{link}{HTML}{066B79}\definecolor{rulec}{HTML}{B7C8CD}
+\definecolor{pale}{HTML}{EAF2F3}\definecolor{win}{HTML}{166045}
+\definecolor{match}{HTML}{215984}\definecolor{below}{HTML}{903F35}
+\newcommand{\head}[1]{\bfseries\color{ink}#1}
+\newcommand{\none}{\textcolor{muted}{---}}
+\newcommand{\won}{\textcolor{win}{Higher}}\newcommand{\tie}{\textcolor{match}{Match}}
+\newcommand{\lost}{\textcolor{below}{Lower}}
+\newcommand{\ruledhead}[1]{{\fontsize{19.5}{22}\selectfont\bfseries\color{ink}#1}\par\vspace{5pt}}
+\newcommand{\subhead}[1]{\par\vspace{8pt}{\fontsize{13}{15}\selectfont\bfseries\color{ink}#1}\par\vspace{4pt}}
+\newcommand{\captionnote}[1]{\par\vspace{4pt}{\fontsize{9}{11}\selectfont\color{muted}#1\par}}
+\newcommand{\bd}[1]{\bfseries #1}
+\newcolumntype{Y}{>{\raggedleft\arraybackslash}X}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlength{\parindent}{0pt}\arrayrulecolor{rulec}\pagestyle{fancy}\fancyhf{}\fancyfoot[R]{\scriptsize\color{muted}\thepage\,/\,\pageref*{last-page}}\renewcommand{\headrulewidth}{0pt}\setlength{\footskip}{16pt}
+\begin{document}\sffamily\color{ink}
+\pdfbookmark[0]{Best rates by channel setting}{results}
+\ruledhead{Coherent information and state fidelity by channel setting}
+Each row identifies a fresh run selected for its coherent information at that setting. Its rate, parameter count and fidelities all come from that trial.\par\vspace{7pt}
+\begingroup\fontsize{9.3}{11.1}\selectfont\renewcommand{\arraystretch}{1.16}\setlength{\tabcolsep}{3.4pt}
+\begin{tabularx}{\linewidth}{lcrrlrYYYllYYYY}
+\rowcolor{pale}\multicolumn{4}{l}{\head{Channel setting}}&
+\multicolumn{2}{c}{\head{Our selected run}}&
+\multicolumn{3}{c}{\head{Rate ($10^{-3}$ bits/use)}}&
+\multicolumn{2}{c}{\head{Our rate vs.}}&
+\multicolumn{2}{c}{\head{Joint $F$ (swaps/$X$)}}&\multicolumn{2}{c}{\head{System $F$ (swaps/$X$)}}\\
+\rowcolor{pale}\head{Channel}&\head{Uses}&\head{$N$ or $p$}&\head{Damping $\gamma$}&\head{Trial ID}&\head{Params.}&\multicolumn{1}{r}{\head{Ours}}&\multicolumn{1}{r}{\head{Felix}}&\multicolumn{1}{r}{\head{Zhu R2}}&\multicolumn{1}{r}{\head{Felix}}&\multicolumn{1}{r}{\head{Zhu R2}}&\multicolumn{1}{r}{\head{Felix}}&\multicolumn{1}{r}{\head{Zhu R2}}&\multicolumn{1}{r}{\head{Felix}}&\multicolumn{1}{r}{\head{Zhu R2}}\\
+GAD & 3 & 0.1 & 0.44035 & T00178 & 74 & \textbf{1.752} & 0.576 & 1.752 & \won & \tie & 0.370 & 0.123  & 0.838 & 0.595 \\
+GAD & 3 & 0.2 & 0.41488 & T00436 & 74 & \textbf{2.456} & 1.692 & 2.456 & \won & \tie & 0.190 & 0.205  & 0.855 & 0.422 \\
+GAD & 3 & 0.3 & 0.40102 & T00592 & 74 & \textbf{2.821} & 2.189 & 2.821 & \won & \tie & 0.149 & 0.444  & 0.853 & 0.549 \\
+GAD & 3 & 0.4 & 0.39392 & T00926 & 74 & \textbf{2.852} & 2.346 & 2.852 & \won & \tie & 0.181 & 0.304  & 0.832 & 0.569 \\
+GAD & 3 & 0.5 & 0.39169 & T01157 & 74 & \textbf{2.790} & 2.395 & 2.790 & \won & \tie & 0.172 & 0.123  & 0.467 & 0.170 \\
+\midrule
+GAD & 4 & 0.1 & 0.44035 & T01461 & 74 & \textbf{2.066} & 1.268 & 2.066 & \won & \won\textsuperscript{*} & 0.081 & 0.265  & 0.221 & 0.325 \\
+GAD & 4 & 0.2 & 0.41488 & T01738 & 74 & \textbf{2.463} & 1.413 & 2.463 & \won & \won\textsuperscript{*} & 0.197 & 0.129  & 0.541 & 0.311 \\
+GAD & 4 & 0.3 & 0.40102 & T01914 & 74 & \textbf{2.797} & 0.736 & 2.797 & \won & \tie & 0.069 & 0.187  & 0.208 & 0.395 \\
+GAD & 4 & 0.4 & 0.39392 & T02155 & 74 & \textbf{2.838} & 1.759 & 2.838 & \won & \won\textsuperscript{*} & 0.119 & 0.144  & 0.752 & 0.235 \\
+GAD & 4 & 0.5 & 0.39169 & T02399 & 74 & \textbf{2.749} & 1.791 & 2.749 & \won & \won\textsuperscript{*} & 0.247 & 0.227  & 0.760 & 0.438 \\
+\midrule
+GAD & 5 & 0.1 & 0.44035 & T02665 & 74 & \textbf{1.799} & 0.915 & 1.912 & \won & \lost & 0.084 & \none  & 0.241 & \none \\
+GAD & 5 & 0.2 & 0.41488 & T02939 & 74 & \textbf{2.541} & 0.980 & 2.537 & \won & \won & 0.126 & 0.231  & 0.222 & 0.294 \\
+GAD & 5 & 0.3 & 0.40102 & T03181 & 74 & \textbf{2.848} & \none & 2.846 & \none & \won & \none & \none  & \none & \none \\
+GAD & 5 & 0.4 & 0.39392 & T03291 & 74 & \textbf{2.847} & \none & 2.846 & \none & \won & \none & 0.243  & \none & 0.343 \\
+GAD & 5 & 0.5 & 0.39169 & T03532 & 74 & \textbf{2.723} & 1.339 & 2.722 & \won & \won & 0.130 & 0.172  & 0.657 & 0.563 \\
+\midrule
+Depolarizing & 3 & 0.2523 & \none & T06273 & 140 & \textbf{1.060} & 1.060 & \none & \tie & \none & 1.000 & \none  & 1.000 & \none \\
+\midrule
+Depolarizing & 4 & 0.2523 & \none & T06151 & 65 & \textbf{0.854} & 0.854 & \none & \tie & \none & 0.250 & \none  & 1.000 & \none \\
+\midrule
+Depolarizing & 5 & 0.2523 & \none & T06071 & 96 & \textbf{0.731} & 0.731 & \none & \tie & \none & 0.250 & \none  & 1.000 & \none \\
+\bottomrule\end{tabularx}\endgroup
+\captionnote{GAD uses bath parameter $N$. The depolarizing channel uses noise parameter $p$. A rate of 1.752 means 0.001752 bits per channel use. A dash means a benchmark, a ket or a noise parameter is unavailable. Trials within $10^{-12}$ bits/use of the best fresh rate may share the optimum.}
+\captionnote{Felix denotes Bausch--Leditzky. At five depolarizing uses the benchmark is the analytic repetition-product rate. Zhu R2 uses the rescored reference-dimension-two circuit when available, or the printed rate at five uses with $N=0.1,0.3$. *The four indicated gains are below $10^{-8}$ bits/use and agree at the precision printed in the paper. The numerical match tolerance is $10^{-10}$ bits/use. For printed-only rates it is half the last reported decimal unit.}
+\captionnote{Aligned joint fidelity is $|\langle\psi^{\rm ref}_{RA}|U_R\otimes U_A|\psi^{\rm ours}_{RA}\rangle|^2$, maximized over wire swaps and Pauli-$X$ bit flips within each register. System fidelity compares the reduced channel inputs after optimal system swaps and flips, tracing out the reference. Page~\pageref*{bitflip-examples} explains the depolarizing entries with joint $F=0.250$ and system $F=1.000$. Felix's printed kets for GAD-3 $N=0.5$ and GAD-4 $N=0.3$ give different rates from the ones printed alongside them.}
+\vspace{5pt}\href{https://arxiv.org/pdf/1806.08781v2}{Bausch and Leditzky, GAD tables and repetition codes}\qquad
+\href{https://arxiv.org/html/2509.15106v2}{Zhu et al., GAD circuits and rates}
+\clearpage\pdfbookmark[0]{Network size and encoding}{size}
+\ruledhead{How small a network reached Felix's rate?}
+\textbf{Eighteen parameters} beat all 13 published GAD benchmarks. \textbf{Nine parameters} beat 10, including all five three-use settings. Each setting was trained separately from random initialization.\par
+\subhead{Minimum observed parameter count on GAD}
+\begingroup\renewcommand{\arraystretch}{1.32}\begin{tabularx}{\linewidth}{lYYYYY Y}
+\rowcolor{pale}\head{Channel uses}&\multicolumn{1}{r}{\head{$N=0.1$}}&\multicolumn{1}{r}{\head{$N=0.2$}}&\multicolumn{1}{r}{\head{$N=0.3$}}&\multicolumn{1}{r}{\head{$N=0.4$}}&\multicolumn{1}{r}{\head{$N=0.5$}}&\multicolumn{1}{r}{\head{Felix's network}}\\
+3 & 9 & 9 & 9 & 9 & 9 & 182 \\
+4 & 9 & 9 & 9 & 18 & 18 & 306 \\
+5 & 9 & 9 & \none & \none & 18 & 462 \\
+\bottomrule\end{tabularx}\endgroup
+\captionnote{Each number is the smallest tested fresh network that reached or exceeded the published rate. Both dashes correspond to settings with no published Felix GAD rate.}
+\subhead{GAD encoding and network layers}
+The GAD networks on this page used a symmetric encoding. Page~\pageref*{raw-networks} gives the results using individual bits. Their two inputs were one reference bit and the number of ones in the system bit string. Cosine and tanh hidden layers fed two Cartesian outputs (real and imaginary amplitude). Adam optimized the coherent information.\par\vspace{5pt}
+\begingroup\renewcommand{\arraystretch}{1.25}\begin{tabularx}{\linewidth}{l l l L}
+\rowcolor{pale}\head{Parameters}&\head{Input $\to$ hidden $\to$ output widths}&\head{Hidden activations}&\multicolumn{1}{l}{\head{Role in this report}}\\
+9  & $2\to1\to1\to2$ & cosine, tanh & Smallest GAD network in 10 published settings.\\
+18 & $2\to2\to2\to2$ & cosine, tanh & Beat all 13 published GAD rates.\\
+74 & $2\to6\to6\to2$ & cosine, tanh & Supplied all 15 GAD best-rate representatives on page 1.\\
+\bottomrule\end{tabularx}\endgroup
+\captionnote{At three uses, $N=0.1$, the 9-parameter run T06235 (seed 67) achieved 1.748 vs. Felix's 0.576 and Zhu's 1.752 in $10^{-3}$ bits/use. Four of 80 fresh starts beat Felix at this setting.}
+\subhead{Depolarizing networks}
+\begingroup\renewcommand{\arraystretch}{1.25}\begin{tabularx}{\linewidth}{l L L r}
+\rowcolor{pale}\head{Uses}&\multicolumn{1}{l}{\head{Page 1 network}}&\multicolumn{1}{l}{\head{Smallest fresh network matching Felix's rate}}&\head{Smallest trial ID}\\
+3&140 parameters, raw polar output&10 parameters, Schmidt log-real output&T00022\\
+4&65 parameters, Schmidt log-real output&11 parameters, Schmidt log-real output&T00031\\
+5&96 parameters, Schmidt log-real output&96 parameters, Schmidt log-real output&T06071\\
+\bottomrule\end{tabularx}\endgroup
+\captionnote{These networks used particle swarm optimization and three hidden layers with cosine, ReLU and ReLU activations. The three page 1 runs used widths (6,6,6), (4,4,4) and (5,5,5). The raw polar model takes both bit strings. The Schmidt models take one string shared by matching system and reference labels.}
+\clearpage\pdfbookmark[0]{What a bit flip recovered}{states}
+\label{bitflip-examples}\ruledhead{When does a bit flip recover the same state?}
+\subhead{A single system flip recovers Felix's three-use depolarizing state}
+In fresh trial \textbf{T00004}, the two dominant terms of our state, up to a common phase, were
+\[
+\frac{\vert000\rangle_R\vert001\rangle_A+\vert001\rangle_R\vert110\rangle_A}{\sqrt 2}
+\quad\xrightarrow{\;X\ \mathrm{on\ the\ last\ system\ qubit}\;}\quad
+\frac{\vert000\rangle_R\vert000\rangle_A+\vert001\rangle_R\vert111\rangle_A}{\sqrt 2}.
+\]
+The ket on the right is Felix's repetition state with the reference padded on the left. The squared joint overlap rose from $1.83\times10^{-258}$ to \textbf{1.000}. Across the archive, seven trials rose from below 0.0005 to within $10^{-8}$ of one using bit flips alone. Four more needed a swap as well. All eleven were three-use depolarizing trials.\par
+\par\vspace{5pt}
+\begingroup\renewcommand{\arraystretch}{1.12}\begin{tabularx}{\linewidth}{l L r r r}
+\rowcolor{pale}\head{Trial}&\multicolumn{1}{l}{\head{Channel and operations giving the largest overlap with Felix}}&\head{Saved joint $F$}&\head{Best flips only}&\head{Best flips + swaps}\\
+T00004 & Depolarizing. Flip the last system qubit. & $1.83\times10^{-258}$ & 1.000 & 1.000\\
+T00015 & Depolarizing. Swap the two reference wires, then flip $R_2,A_2,A_3$. & $2.39\times10^{-84}$ & 0.250 & 1.000\\
+T06011 & GAD. Flip the last reference qubit. & $2.73\times10^{-42}$ & 0.994323 & 0.994323\\
+\bottomrule\end{tabularx}\endgroup
+\captionnote{These examples came from the full archive. Among the best-rate runs on page 1, nine had zero saved overlap with Felix. All nine were GAD runs. Their best joint fidelities after all allowed flips and swaps ranged from 0.084 to 0.247.}
+\subhead{Why some depolarizing joint fidelities are 0.250}
+In the 10-parameter Schmidt run T00022, flips align the two system words with the analytic repetition code. The joint kets then have the following forms to numerical precision. The benchmark's one-qubit reference is padded with two zero qubits.
+\[
+\vert\psi_{\rm ours}\rangle \simeq
+\frac{\vert000\rangle_R\vert000\rangle_A+\vert111\rangle_R\vert111\rangle_A}{\sqrt 2},
+\qquad
+\vert\psi_{\rm rep}\rangle =
+\frac{\vert000\rangle_R\vert000\rangle_A+\vert001\rangle_R\vert111\rangle_A}{\sqrt 2}.
+\]
+The reference labels differ in three positions in our ket and one in the benchmark. Wire swaps and unconditional bit flips preserve this distance. Only one of the two equal-amplitude terms can coincide, giving $F_{RA}=(1/2)^2=0.250$. Two reference-only CNOTs ($R_3\to R_1$ and $R_3\to R_2$, counting from the left) map $111$ to $001$ and fix $000$. With this decoding, the full joint fidelity is \textbf{1.000}. The same decoding works after wire alignment for T00031, T06151 and T06071.\\[3pt]
+\textbf{Channel input.} Across all 44 archived fresh depolarizing rate matches at $p=0.2523$, system-only swaps and flips gave $F(\rho_A^{\rm ours},\rho_A^{\rm rep})>0.9999999996$. Thirty of those trials had joint fidelity rounding to 0.250 under wire swaps and flips alone.
+\subhead{Two GAD codewords match closely at three uses, seed 108}
+Flipping all three system bits takes $\vert111\rangle$ to $\vert000\rangle$ and takes
+$(\vert011\rangle+\vert101\rangle+\vert110\rangle)/\sqrt{3}$ to
+$(\vert001\rangle+\vert010\rangle+\vert100\rangle)/\sqrt{3}$.
+The two leading extracted codewords then each have squared overlap \textbf{0.999906} with Felix's corresponding codeword.\par\vspace{7pt}
+\begingroup\renewcommand{\arraystretch}{1.45}\begin{tabularx}{\linewidth}{L Y Y Y Y}
+\rowcolor{pale}\multicolumn{1}{l}{\head{Seed 108 input}}&\multicolumn{1}{r}{\head{Leading Schmidt weight}}&\multicolumn{1}{r}{\head{Rate ($10^{-3}$ bits/use)}}&\multicolumn{1}{r}{\head{System-input fidelity}}&\multicolumn{1}{r}{\head{Joint fidelity, reference fixed}}\\
+Raw trained state (T06136)&0.500&0.476&$8.55\times10^{-13}$&$2.25\times10^{-13}$\\
+After three system bit flips&0.500&$-0.118$&0.982&0.055\\
+After flips and weight scan (T06274)&0.635&0.576&\textbf{0.999999946}&0.040\\
+\bottomrule\end{tabularx}\endgroup
+\captionnote{The reference is Felix's normalized printed GAD ket at $N=0.1$, $\gamma=0.44035$. All three rates were evaluated at those same channel parameters. The last row includes a separate adjustment after training.}
+\captionnote{System-input fidelity compares the two reduced states $\rho_A=\mathrm{Tr}_R\,\vert\psi_{RA}\rangle\langle\psi_{RA}\vert$. The last column compares the full kets with the reference register held fixed.}
+\clearpage\pdfbookmark[0]{Smallest networks with individual bit inputs}{raw}
+\label{raw-networks}
+\ruledhead{Smallest networks using individual system bits}
+\subhead{Three-use GAD with one reference bit}
+The smallest raw-input network trained from scratch that beat Felix had \textbf{130 parameters} at each of the five noise settings. Felix used 182 parameters and three reference bits. Our four inputs were $(r,a_1,a_2,a_3)$. The model could assign different amplitudes to $001$, $010$ and $100$ despite their equal Hamming weight. Its widths were $4\to8\to8\to2$, with cosine then tanh hidden activations, real and imaginary outputs, and Adam. Each row shows the best saved rate at that minimum size.\par\vspace{5pt}
+\begingroup\renewcommand{\arraystretch}{1.21}\begin{tabularx}{\linewidth}{r r l r Y Y Y l Y Y}
+\rowcolor{pale}\multicolumn{4}{l}{\head{Setting and fresh trial}}&\multicolumn{3}{c}{\head{Rate ($10^{-3}$ bits/use)}}&\multicolumn{1}{l}{\head{Rate comparison}}&\multicolumn{2}{c}{\head{Aligned joint fidelity}}\\
+\rowcolor{pale}\head{$N$}&\head{$\gamma$}&\head{Trial ID}&\head{Seed}&\multicolumn{1}{r}{\head{Ours}}&\multicolumn{1}{r}{\head{Felix}}&\multicolumn{1}{r}{\head{Zhu R2}}&\head{Ours vs.\ Zhu R2}&\multicolumn{1}{r}{\head{Felix}}&\multicolumn{1}{r}{\head{Zhu R2}}\\
+0.1 & 0.44035 & T05795 & 10027 & 1.752 & 0.576 & 1.752 & \tie & 0.086 & 0.404 \\
+0.2 & 0.41488 & T05450 & 10005 & 2.456 & 1.692 & 2.456 & \tie & 0.169 & 0.375 \\
+0.3 & 0.40102 & T05372 & 10003 & 2.245 & 2.189 & 2.821 & 20.43\% below & 0.225 & 0.248 \\
+0.4 & 0.39392 & T05333 & 10005 & 2.852 & 2.346 & 2.852 & \tie & 0.277 & 0.324 \\
+0.5 & 0.39169 & T05252 & 10003 & 2.783 & 2.395 & 2.790 & 0.27\% below & 0.269 & 0.246 \\
+\bottomrule\end{tabularx}\endgroup
+\captionnote{A 114-parameter raw-input model ($4\to16\to2$, ReLU, Cartesian outputs, Adam) also beat Felix and matched Zhu at all five settings. Its initial weights already encoded a state chosen by screening 280 candidate supports. At $N=0.1$, the 26-parameter raw model returned effectively zero coherent information for all 11 completed overnight seeds through 41011.}
+\captionnote{At four and five GAD uses, every saved fresh raw-input run with a published Felix target fell short. At five uses Felix gave targets at $N=0.1,0.2,0.5$.}
+\subhead{Depolarizing channel at $p=0.2523$}
+The raw models read the reference and system bit strings separately. The Schmidt models read each bit of a single string $x$ and restrict amplitudes to $\vert x\rangle_R\vert x\rangle_A$. Both retain bit positions. The table compares the smallest observed match in each family.\par\vspace{5pt}
+\begingroup\renewcommand{\arraystretch}{1.19}\begin{tabularx}{\linewidth}{r L r l l r}
+\rowcolor{pale}\head{Uses}&\multicolumn{1}{l}{\head{Raw-input result}}&\head{Raw trial ID}&\head{Raw rate}&\head{Smallest Schmidt match}&\head{Felix rate}\\
+3 & 53 parameters, match & T00019 & 1.060 & 10 parameters (T00022) & 1.060\\
+4 & Best raw rate, 86 parameters & T00043 & 0.795 & 11 parameters (T00031) & 0.854\\
+5 & Best raw rate, 352 parameters & T00047 & 0.320 & 96 parameters (T06071) & 0.731\\
+\bottomrule\end{tabularx}\endgroup
+\captionnote{All rates are in $10^{-3}$ bits/use. The 53-parameter model used $6\to3\to3\to3\to2$, cosine/ReLU/ReLU, polar outputs and particle swarm optimization. Its full joint fidelity with Felix reached 1.000 after swaps and bit flips. The 41-parameter raw model (T00018) fell short by $1.35\times10^{-10}$ bits/use, just outside the $10^{-10}$ match tolerance.}
+\captionnote{At four and five uses, the highest observed raw rates fell short by 6.97\% and 56.26\%, respectively. The Schmidt matches used log-real outputs, cosine/ReLU/ReLU and particle swarm optimization. Their hidden widths were $(1,1,1)$ at three and four uses and $(5,5,5)$ at five uses.}
+\label{last-page}
+\end{document}

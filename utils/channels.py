@@ -1,5 +1,8 @@
 import torch
-from algebra import *
+if __package__:
+    from .algebra import *
+else:
+    from algebra import *
 import numpy as np
 
 
@@ -132,3 +135,34 @@ def applyGeneralizedAmplitudeDamping(psi_RA : torch.Tensor,
                         where rho_RA = |psi_RA><psi_RA|.
     """
     return applyChannel_toPure(psi_RA, generalizedAmplitudeDampingKraus(gamma, N), n)
+
+
+def paper_target(channel, noise: dict, n: int) -> float | None:
+    """Look up the paper's benchmark for the chosen channel.
+
+    Args:
+        channel: depolarizingKraus or generalizedAmplitudeDampingKraus.
+        noise: Dictionary with p for depolarizing noise, or gamma and N for GAD.
+        n: Number of system qubits sent through the channel.
+    Returns:
+        Published CI in bits per use, or None if this combination has no listed rate.
+    """
+    # Older notebooks import this file as "channels", newer ones as "utils.channels".
+    # The same function loaded both ways has equal code but distinct object identities.
+    implementation = getattr(channel, "__code__", None)
+    if implementation == depolarizingKraus.__code__ and noise["p"] == 0.2523:
+        return {3: 0.00105972, 4: 0.000854292}.get(n)
+
+    # Each row lists the reported GAD neural-code rates for n = 3, 4, 5.
+    gad = {
+        (0.44035, 0.1): (0.00057598, 0.0012683, 0.00091537),
+        (0.41488, 0.2): (0.0016923, 0.0014132, 0.00098025),
+        (0.40102, 0.3): (0.0021889, 0.00073635, None),
+        (0.39392, 0.4): (0.0023456, 0.0017592, None),
+        (0.39169, 0.5): (0.0023948, 0.0017913, 0.0013393),
+    }
+    if implementation == generalizedAmplitudeDampingKraus.__code__ and n in (3, 4, 5):
+        row = gad.get((noise["gamma"], noise["N"]))
+        if row is not None:
+            return row[n - 3]
+    return None

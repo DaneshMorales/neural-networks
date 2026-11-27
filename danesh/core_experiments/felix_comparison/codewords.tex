@@ -1,0 +1,488 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=.8in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,longtable,array,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\Tr}{\operatorname{Tr}}
+\setlength{\parindent}{0pt}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{\fill}
+\setlength{\LTpre}{3pt}
+\setlength{\LTpost}{3pt}
+\renewcommand{\arraystretch}{1.2}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries Fidelity of the learned quantum codes}\par\smallskip
+Bausch--Leditzky reference states and our highest-rate saved inputs at each comparable setting. 2026-11-26 15:35 EST\par\medskip
+For an input $\ket{\psi}=\sum_{r,x}M_{rx}\ket{r}_R\ket{x}_A$, let $B$ and $O$ be the normalized reference-by-system amplitude matrices for the published and learned inputs.
+\begin{align*}
+ F_{RA}&=\left|\sum_{r,x}\overline{B_{rx}}\,O_{rx}\right|^2,
+ & F_A&=F(\rho_A^{\rm BL},\rho_A^{\rm ours})=\|BO^\dagger\|_1^2,\\
+ F_{jk}&=\big|\langle c_j^{\rm BL}\mid c_k^{\rm ours}\rangle\big|^2.
+\end{align*}
+$F_{RA}$ uses the saved computational labels. When references differ in size, the shorter label is prefixed with zeros, so reference index $r$ maps to the same integer $r$ in the larger register. $F_A$ is the largest joint-state fidelity available by changing only the reference basis after padding. The system-qubit order and phases are kept as recorded. Exact zeros in $F_{RA}$ can result when the occupied reference labels are disjoint.
+
+\medskip
+For GAD, the reference amplitudes are reconstructed and normalized from the printed table entries. Rounding limits their precision. For depolarizing noise, the reference is the repetition-product construction. Coherent information selects our network at each setting. For ties within $10^{-12}$ bits/use, the archived width-six GAD or primary depolarizing replication takes precedence if it is among the tied states. The entire cross-overlap matrix matters because Schmidt weights can change order. Equal Schmidt weights allow rotations of the codeword basis within the associated subspace.
+
+\medskip
+No printed GAD input is available at five uses for $N=0.3$ or $0.4$. Codeword overlap matrices are rounded to five decimal places.
+
+On each comparison page, weights $p_j$ are listed in descending order. A codeword's largest coefficient sets its global phase. The ket retains at most the four largest coefficients of magnitude at least $0.0005$. Coefficients are rounded to three decimal places. The omitted squared norm sums the undisplayed terms before rounding. For symmetric words, $\ket{D_w^{(n)}}=\binom nw^{-1/2}\sum_{|x|=w}\ket{x}$. Full numerical amplitudes, all codewords, and the overlap matrices are in \texttt{comparisons.json}.
+
+\medskip
+\href{https://doi.org/10.1088/1367-2630/ab6cdd}{J.~Bausch and F.~Leditzky, \emph{Quantum Codes from Neural Networks}}.\par
+\section*{Highest-rate saved inputs}
+\begingroup\small\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{@{}l r r r r r@{}}
+\toprule Channel & Uses & $N$ or $p$ & Our CI/use & $F_{RA}$ & $F_A$ \\ \midrule\endhead
+GAD & 3 & 0.1 & 0.001751573 & $0.013756$ & $0.059104$ \\
+GAD & 3 & 0.2 & 0.002456454 & $0$ & $0.100917$ \\
+GAD & 3 & 0.3 & 0.002821255 & $0$ & $0.114688$ \\
+GAD & 3 & 0.4 & 0.002851667 & $0.001171$ & $0.139494$ \\
+GAD & 3 & 0.5 & 0.002790099 & $0$ & $0.274157$ \\
+GAD & 4 & 0.1 & 0.002065662 & $0.029581$ & $0.220536$ \\
+GAD & 4 & 0.2 & 0.002463337 & $0$ & $0.541043$ \\
+GAD & 4 & 0.3 & 0.002797300 & $0.058692$ & $0.207861$ \\
+GAD & 4 & 0.4 & 0.002837663 & $0$ & $0.042211$ \\
+GAD & 4 & 0.5 & 0.002749126 & $0$ & $0.039134$ \\
+GAD & 5 & 0.1 & 0.001799329 & $0$ & $0.241243$ \\
+GAD & 5 & 0.2 & 0.002541418 & $0$ & $0.059257$ \\
+GAD & 5 & 0.5 & 0.002722890 & $0$ & $0.011978$ \\
+Depolarizing & 3 & 0.2523 & 0.001059721 & $0.250000$ & $1$ \\
+Depolarizing & 4 & 0.2523 & 0.000854308 & $0.062500$ & $0.250000$ \\
+Depolarizing & 5 & 0.2523 & 0.000731060 & $0.015625$ & $0.062500$ \\
+\bottomrule\end{longtable}
+\endgroup
+\clearpage\section*{GAD, 3 uses, $N=0.1$}
+\noindent Channel damping $\gamma=0.44035$. 
+Our model is symmetric 74, 74 parameters, seed 35.\par
+\smallskip In bits per channel use, our rate is $0.001751573$, the reconstructed reference gives $0.000575989$ and the published value is $0.000575980$.\par
+\smallskip\textbf{Joint fidelity} $0.01375569$\qquad\textbf{System fidelity} $0.05910409$\par
+\par\medskip\noindent\textbf{Bausch--Leditzky printed input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.634571$ & \(0.577\ket{100} +0.577\ket{010}\) \newline \(+0.577\ket{001}\) & $0$ \\
+2 & $0.365429$ & \(\ket{D^{(3)}_{0}}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.515398$ & \(\ket{D^{(3)}_{2}}\) & $8.50\!\times\!10^{-14}$ \\
+2 & $0.484602$ & \(0.816\ket{D^{(3)}_{3}} +(0.500+0.289i)\ket{D^{(3)}_{0}}\) & $8.42\!\times\!10^{-14}$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 0.00000 & 0.00000 \\
+2 & 0.00000 & 0.33376 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{GAD, 3 uses, $N=0.2$}
+\noindent Channel damping $\gamma=0.41488$. 
+Our model is symmetric 74, 74 parameters, seed 38.\par
+\smallskip In bits per channel use, our rate is $0.002456454$, the reconstructed reference gives $0.001692338$ and the published value is $0.001692300$.\par
+\smallskip\textbf{Joint fidelity} $0$\qquad\textbf{System fidelity} $0.10091679$\par
+\par\medskip\noindent\textbf{Bausch--Leditzky printed input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.604220$ & \(0.577\ket{001} +0.577\ket{100}\) \newline \(+0.577\ket{010}\) & $0$ \\
+2 & $0.395780$ & \(\ket{D^{(3)}_{0}}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.528330$ & \(0.857\ket{D^{(3)}_{3}} -(0.352+0.376i)\ket{D^{(3)}_{1}}\) & $4.06\!\times\!10^{-13}$ \\
+2 & $0.471670$ & \(0.998\ket{D^{(3)}_{2}} -(0.042+0.045i)\ket{D^{(3)}_{0}}\) & $3.28\!\times\!10^{-13}$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 0.26534 & 0.00000 \\
+2 & 0.00000 & 0.00380 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{GAD, 3 uses, $N=0.3$}
+\noindent Channel damping $\gamma=0.40102$. 
+Our model is symmetric 74, 74 parameters, seed 8.\par
+\smallskip In bits per channel use, our rate is $0.002821255$, the reconstructed reference gives $0.002188872$ and the published value is $0.002188900$.\par
+\smallskip\textbf{Joint fidelity} $0$\qquad\textbf{System fidelity} $0.11468803$\par
+\par\medskip\noindent\textbf{Bausch--Leditzky printed input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.588794$ & \(0.577\ket{100} +0.577\ket{001}\) \newline \(+0.577\ket{010}\) & $0$ \\
+2 & $0.411206$ & \(\ket{D^{(3)}_{0}}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.506137$ & \(0.850\ket{D^{(3)}_{3}} -(0.235-0.472i)\ket{D^{(3)}_{1}}\) & $5.81\!\times\!10^{-13}$ \\
+2 & $0.493863$ & \(0.994\ket{D^{(3)}_{2}} -(0.050-0.101i)\ket{D^{(3)}_{0}}\) & $5.81\!\times\!10^{-13}$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 0.27819 & 0.00000 \\
+2 & 0.00000 & 0.01267 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{GAD, 3 uses, $N=0.4$}
+\noindent Channel damping $\gamma=0.39392$. 
+Our model is symmetric 74, 74 parameters, seed 38.\par
+\smallskip In bits per channel use, our rate is $0.002851667$, the reconstructed reference gives $0.002345581$ and the published value is $0.002345600$.\par
+\smallskip\textbf{Joint fidelity} $0.00117069$\qquad\textbf{System fidelity} $0.13949444$\par
+\par\medskip\noindent\textbf{Bausch--Leditzky printed input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.576584$ & \(0.579\ket{010} +(0.577+0.002i)\ket{001}\) \newline \(+(0.576+0.017i)\ket{100}\) & $0$ \\
+2 & $0.423416$ & \(\ket{D^{(3)}_{0}}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.506879$ & \(0.987\ket{D^{(3)}_{2}} -(0.151+0.058i)\ket{D^{(3)}_{0}}\) & $2.08\!\times\!10^{-11}$ \\
+2 & $0.493121$ & \(0.828\ket{D^{(3)}_{3}} -(0.523+0.200i)\ket{D^{(3)}_{1}}\) & $2.08\!\times\!10^{-11}$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 0.00000 & 0.31398 \\
+2 & 0.02600 & 0.00000 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{GAD, 3 uses, $N=0.5$}
+\noindent Channel damping $\gamma=0.39169$. 
+Our model is symmetric 74, 74 parameters, seed 35.\par
+\smallskip In bits per channel use, our rate is $0.002790099$, the reconstructed reference gives $-0.007219717$ and the published value is $0.002394800$.\par
+\smallskip\textbf{Joint fidelity} $0$\qquad\textbf{System fidelity} $0.27415724$\par
+\smallskip\emph{Reference reconstruction.} The normalized printed ket has negative CI; the paper reports positive CI.\par
+\par\medskip\noindent\textbf{Bausch--Leditzky printed input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.904692$ & \(0.953\ket{100} +(0.130+0.170i)\ket{111}\) \newline \(+(0.130+0.170i)\ket{010}\) & $0$ \\
+2 & $0.095308$ & \(\ket{110}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.510276$ & \(0.972\ket{D^{(3)}_{1}} +(0.236+0.004i)\ket{D^{(3)}_{3}}\) & $5.00\!\times\!10^{-12}$ \\
+2 & $0.489724$ & \(0.770\ket{D^{(3)}_{0}} +(0.638+0.012i)\ket{D^{(3)}_{2}}\) & $4.99\!\times\!10^{-12}$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 0.42694 & 0.00000 \\
+2 & 0.00000 & 0.13592 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{GAD, 4 uses, $N=0.1$}
+\noindent Channel damping $\gamma=0.44035$. 
+Our model is symmetric 74, 74 parameters, seed 51.\par
+\smallskip In bits per channel use, our rate is $0.002065662$, the reconstructed reference gives $0.001268360$ and the published value is $0.001268300$.\par
+\smallskip\textbf{Joint fidelity} $0.02958055$\qquad\textbf{System fidelity} $0.22053556$\par
+\par\medskip\noindent\textbf{Bausch--Leditzky printed input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.627728$ & \(\ket{D^{(4)}_{4}}\) & $0$ \\
+2 & $0.372272$ & \(0.708\ket{1010} +(0.705+0.037i)\ket{0101}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.519933$ & \(0.822\ket{D^{(4)}_{4}} +(0.551+0.146i)\ket{D^{(4)}_{1}}\) & $4.94\!\times\!10^{-13}$ \\
+2 & $0.480067$ & \(0.983\ket{D^{(4)}_{3}} +(0.177+0.047i)\ket{D^{(4)}_{0}}\) & $2.89\!\times\!10^{-13}$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 0.67571 & 0.00000 \\
+2 & 0.00000 & 0.00000 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{GAD, 4 uses, $N=0.2$}
+\noindent Channel damping $\gamma=0.41488$. 
+Our model is symmetric 74, 74 parameters, seed 60.\par
+\smallskip In bits per channel use, our rate is $0.002463337$, the reconstructed reference gives $0.001413156$ and the published value is $0.001413200$.\par
+\smallskip\textbf{Joint fidelity} $0$\qquad\textbf{System fidelity} $0.54104271$\par
+\par\medskip\noindent\textbf{Bausch--Leditzky printed input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.504758$ & \(\ket{D^{(4)}_{4}}\) & $0$ \\
+2 & $0.495242$ & \(0.595\ket{1101} +(0.579+0.013i)\ket{1011}\) \newline \(+(0.536-0.150i)\ket{0110}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.506521$ & \(0.990\ket{D^{(4)}_{3}} -(0.139+0.010i)\ket{D^{(4)}_{0}}\) & $1.30\!\times\!10^{-8}$ \\
+2 & $0.493479$ & \(0.890\ket{D^{(4)}_{4}} -(0.454+0.034i)\ket{D^{(4)}_{1}}\) & $1.43\!\times\!10^{-8}$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 0.00000 & 0.79263 \\
+2 & 0.33809 & 0.00000 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{GAD, 4 uses, $N=0.3$}
+\noindent Channel damping $\gamma=0.40102$. 
+Our model is symmetric 74, 74 parameters, seed 38.\par
+\smallskip In bits per channel use, our rate is $0.002797300$, the reconstructed reference gives $-0.000539468$ and the published value is $0.000736350$.\par
+\smallskip\textbf{Joint fidelity} $0.05869227$\qquad\textbf{System fidelity} $0.20786111$\par
+\smallskip\emph{Reference reconstruction.} The normalized printed ket has negative CI; the paper reports positive CI.\par
+\par\medskip\noindent\textbf{Bausch--Leditzky printed input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.507421$ & \(\ket{D^{(4)}_{4}}\) & $0$ \\
+2 & $0.492579$ & \(0.824\ket{1010} +(0.540+0.173i)\ket{0101}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.509285$ & \(0.994\ket{D^{(4)}_{3}} -(0.064+0.087i)\ket{D^{(4)}_{1}}\) & $5.38\!\times\!10^{-12}$ \\
+2 & $0.490715$ & \(0.873\ket{D^{(4)}_{4}} -(0.289+0.392i)\ket{D^{(4)}_{2}}\) \newline \(+(0.005-0.015i)\ket{D^{(4)}_{0}}\) & $5.37\!\times\!10^{-12}$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 0.00000 & 0.76216 \\
+2 & 0.00000 & 0.07481 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{GAD, 4 uses, $N=0.4$}
+\noindent Channel damping $\gamma=0.39392$. 
+Our model is symmetric 74, 74 parameters, seed 38.\par
+\smallskip In bits per channel use, our rate is $0.002837663$, the reconstructed reference gives $0.001759248$ and the published value is $0.001759200$.\par
+\smallskip\textbf{Joint fidelity} $0$\qquad\textbf{System fidelity} $0.04221101$\par
+\par\medskip\noindent\textbf{Bausch--Leditzky printed input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.577096$ & \(0.578\ket{0101} +0.577\ket{0110}\) \newline \(+0.577\ket{1100}\) & $0$ \\
+2 & $0.422904$ & \(\ket{0100}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.522848$ & \(0.992\ket{D^{(4)}_{3}} -(0.014+0.123i)\ket{D^{(4)}_{1}}\) & $1.68\!\times\!10^{-12}$ \\
+2 & $0.477152$ & \(0.880\ket{D^{(4)}_{4}} -(0.055+0.472i)\ket{D^{(4)}_{2}}\) \newline \(+(0.003-0.001i)\ket{D^{(4)}_{0}}\) & $1.68\!\times\!10^{-12}$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 0.00000 & 0.11281 \\
+2 & 0.00386 & 0.00000 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{GAD, 4 uses, $N=0.5$}
+\noindent Channel damping $\gamma=0.39169$. 
+Our model is symmetric 74, 74 parameters, seed 38.\par
+\smallskip In bits per channel use, our rate is $0.002749126$, the reconstructed reference gives $0.001795896$ and the published value is $0.001791300$.\par
+\smallskip\textbf{Joint fidelity} $0$\qquad\textbf{System fidelity} $0.03913421$\par
+\par\medskip\noindent\textbf{Bausch--Leditzky printed input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.566620$ & \(0.580\ket{0110} +0.577\ket{0101}\) \newline \(+(0.574+0.002i)\ket{1100}\) & $0$ \\
+2 & $0.433380$ & \(\ket{0100}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.536288$ & \(0.991\ket{D^{(4)}_{3}} -(0.051+0.125i)\ket{D^{(4)}_{1}}\) & $3.51\!\times\!10^{-13}$ \\
+2 & $0.463712$ & \(0.890\ket{D^{(4)}_{4}} -(0.172+0.422i)\ket{D^{(4)}_{2}}\) \newline \(-(0.003-0.003i)\ket{D^{(4)}_{0}}\) & $3.51\!\times\!10^{-13}$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 0.00000 & 0.10391 \\
+2 & 0.00457 & 0.00000 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{GAD, 5 uses, $N=0.1$}
+\noindent Channel damping $\gamma=0.44035$. 
+Our model is symmetric 74, 74 parameters, seed 44.\par
+\smallskip In bits per channel use, our rate is $0.001799329$, the reconstructed reference gives $0.000915887$ and the published value is $0.000915370$.\par
+\smallskip\textbf{Joint fidelity} $0$\qquad\textbf{System fidelity} $0.24124325$\par
+\par\medskip\noindent\textbf{Bausch--Leditzky printed input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.673803$ & \(\ket{D^{(5)}_{5}}\) & $0$ \\
+2 & $0.326197$ & \(0.798\ket{10101} +(0.586+0.138i)\ket{01010}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.529363$ & \(0.979\ket{D^{(5)}_{4}} -(0.204+0.021i)\ket{D^{(5)}_{0}}\) \newline \(+0.009i\ket{D^{(5)}_{5}} +(0.001-0.008i)\ket{D^{(5)}_{1}}\) & $2.04\!\times\!10^{-6}$ \\
+2 & $0.470637$ & \(0.872\ket{D^{(5)}_{5}} -(0.487+0.050i)\ket{D^{(5)}_{1}}\) \newline \(+0.010i\ket{D^{(5)}_{4}} -0.008i\ket{D^{(5)}_{0}}\) & $5.30\!\times\!10^{-5}$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 0.00008 & 0.76009 \\
+2 & 0.00000 & 0.00000 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{GAD, 5 uses, $N=0.2$}
+\noindent Channel damping $\gamma=0.41488$. 
+Our model is symmetric 74, 74 parameters, seed 53.\par
+\smallskip In bits per channel use, our rate is $0.002541418$, the reconstructed reference gives $0.000980243$ and the published value is $0.000980250$.\par
+\smallskip\textbf{Joint fidelity} $0$\qquad\textbf{System fidelity} $0.05925714$\par
+\par\medskip\noindent\textbf{Bausch--Leditzky printed input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.594112$ & \(\ket{10111}\) & $0$ \\
+2 & $0.405888$ & \(0.709\ket{00110} +(0.651-0.272i)\ket{10001}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.500576$ & \(0.995\ket{D^{(5)}_{4}} -(0.091+0.040i)\ket{D^{(5)}_{2}}\) \newline \(-(0.012+0.013i)\ket{D^{(5)}_{0}}\) & $3.26\!\times\!10^{-7}$ \\
+2 & $0.499424$ & \(0.842\ket{D^{(5)}_{5}} -(0.492+0.214i)\ket{D^{(5)}_{3}}\) \newline \(-(0.035+0.037i)\ket{D^{(5)}_{1}} +0.000\ket{D^{(5)}_{4}}\) & $3.18\!\times\!10^{-9}$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 0.19795 & 0.00000 \\
+2 & 0.00191 & 0.00000 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{GAD, 5 uses, $N=0.5$}
+\noindent Channel damping $\gamma=0.39169$. 
+Our model is symmetric 74, 74 parameters, seed 9.\par
+\smallskip In bits per channel use, our rate is $0.002722890$, the reconstructed reference gives $0.001345207$ and the published value is $0.001339300$.\par
+\smallskip\textbf{Joint fidelity} $0$\qquad\textbf{System fidelity} $0.01197822$\par
+\par\medskip\noindent\textbf{Bausch--Leditzky printed input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.610644$ & \(0.592\ket{10100} +0.592\ket{11000}\) \newline \(+(0.544+0.045i)\ket{01100}\) & $0$ \\
+2 & $0.389356$ & \(\ket{11100}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.538382$ & \(0.990\ket{D^{(5)}_{4}} -(0.132+0.057i)\ket{D^{(5)}_{2}}\) \newline \(-(0.007+0.008i)\ket{D^{(5)}_{0}}\) & $2.11\!\times\!10^{-8}$ \\
+2 & $0.461618$ & \(0.877\ket{D^{(5)}_{5}} -(0.441+0.191i)\ket{D^{(5)}_{3}}\) \newline \(-(0.001+0.001i)\ket{D^{(5)}_{1}}\) & $2.07\!\times\!10^{-8}$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 0.00616 & 0.00000 \\
+2 & 0.00000 & 0.02311 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{Depolarizing, 3 uses, $p=0.2523$}
+Our model is primary replication, 140 parameters, seed 1.\par
+\smallskip In bits per channel use, our rate is $0.001059721$, the reconstructed reference gives $0.001059721$ and the published value is $0.001059720$.\par
+\smallskip\textbf{Joint fidelity} $0.25000000$\qquad\textbf{System fidelity} $1$\par
+\smallskip Equal reference weights make the codeword basis nonunique. The individual overlaps describe this particular Schmidt decomposition.\par
+\smallskip Under the documented system-qubit permutation $(1, 2, 3)$ and bit-flip mask \texttt{000}, the system fidelity becomes $1$.\par
+\par\medskip\noindent\textbf{Bausch--Leditzky repetition-product input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.500000$ & \(\ket{D^{(3)}_{0}}\) & $0$ \\
+2 & $0.500000$ & \(\ket{D^{(3)}_{3}}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.500000$ & \(\ket{D^{(3)}_{0}}\) & $0$ \\
+2 & $0.500000$ & \(\ket{D^{(3)}_{3}}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrr@{}}\toprule
+$j\backslash k$ & 1 & 2 \\ \midrule
+1 & 1.00000 & 0.00000 \\
+2 & 0.00000 & 1.00000 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{Depolarizing, 4 uses, $p=0.2523$}
+Our model is primary replication, 65 parameters, seed 2.\par
+\smallskip In bits per channel use, our rate is $0.000854308$, the reconstructed reference gives $0.000854308$ and the published value is $0.000854292$.\par
+\smallskip\textbf{Joint fidelity} $0.06250000$\qquad\textbf{System fidelity} $0.25000000$\par
+\smallskip Equal reference weights make the codeword basis nonunique. The individual overlaps describe this particular Schmidt decomposition.\par
+\smallskip Under the documented system-qubit permutation $(1, 4, 3, 2)$ and bit-flip mask \texttt{0100}, the system fidelity becomes $1$.\par
+\par\medskip\noindent\textbf{Bausch--Leditzky repetition-product input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.250000$ & \(\ket{D^{(4)}_{0}}\) & $0$ \\
+2 & $0.250000$ & \(\ket{0001}\) & $0$ \\
+3 & $0.250000$ & \(\ket{1110}\) & $0$ \\
+4 & $0.250000$ & \(\ket{D^{(4)}_{4}}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.250000$ & \(\ket{1110}\) & $0$ \\
+2 & $0.250000$ & \(\ket{0001}\) & $0$ \\
+3 & $0.250000$ & \(\ket{0101}\) & $0$ \\
+4 & $0.250000$ & \(\ket{1010}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$j\backslash k$ & 1 & 2 & 3 & 4 \\ \midrule
+1 & 0.00000 & 0.00000 & 0.00000 & 0.00000 \\
+2 & 0.00000 & 1.00000 & 0.00000 & 0.00000 \\
+3 & 1.00000 & 0.00000 & 0.00000 & 0.00000 \\
+4 & 0.00000 & 0.00000 & 0.00000 & 0.00000 \\
+\bottomrule\end{tabular}\endgroup\par
+\clearpage\section*{Depolarizing, 5 uses, $p=0.2523$}
+Our model is primary replication, 96 parameters, seed 3.\par
+\smallskip In bits per channel use, our rate is $0.000731060$, the reconstructed reference gives $0.000731060$.\par
+\smallskip\textbf{Joint fidelity} $0.01562500$\qquad\textbf{System fidelity} $0.06250000$\par
+\smallskip Equal reference weights make the codeword basis nonunique. The individual overlaps describe this particular Schmidt decomposition.\par
+\smallskip Under the documented system-qubit permutation $(1, 4, 5, 2, 3)$ and bit-flip mask \texttt{00000}, the system fidelity becomes $1$.\par
+\par\medskip\noindent\textbf{Bausch--Leditzky repetition-product input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.125000$ & \(\ket{D^{(5)}_{0}}\) & $0$ \\
+2 & $0.125000$ & \(\ket{00001}\) & $0$ \\
+3 & $0.125000$ & \(\ket{00010}\) & $0$ \\
+4 & $0.125000$ & \(\ket{00011}\) & $0$ \\
+5 & $0.125000$ & \(\ket{11100}\) & $0$ \\
+6 & $0.125000$ & \(\ket{11101}\) & $0$ \\
+7 & $0.125000$ & \(\ket{11110}\) & $0$ \\
+8 & $0.125000$ & \(\ket{D^{(5)}_{5}}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{Our trained input}\par
+\begin{longtable}{@{}r r p{0.60\linewidth} r@{}}
+\toprule $j$ & $p_j$ & $\ket{c_j}$ (shown terms) & Omitted $\|\cdot\|^2$ \\ \midrule\endhead
+1 & $0.125000$ & \(\ket{D^{(5)}_{0}}\) & $0$ \\
+2 & $0.125000$ & \(\ket{00100}\) & $0$ \\
+3 & $0.125000$ & \(\ket{01000}\) & $0$ \\
+4 & $0.125000$ & \(\ket{01100}\) & $0$ \\
+5 & $0.125000$ & \(\ket{10011}\) & $0$ \\
+6 & $0.125000$ & \(\ket{10111}\) & $0$ \\
+7 & $0.125000$ & \(\ket{11011}\) & $0$ \\
+8 & $0.125000$ & \(\ket{D^{(5)}_{5}}\) & $0$ \\
+\bottomrule\end{longtable}
+\par\medskip\noindent\textbf{System codeword fidelities}\par
+\noindent Rows index the reference codewords in the first table. Columns index our codewords.\par
+\smallskip\begingroup\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}\toprule
+$j\backslash k$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \midrule
+1 & 1.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 \\
+2 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 \\
+3 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 \\
+4 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 \\
+5 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 \\
+6 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 \\
+7 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 \\
+8 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 0.00000 & 1.00000 \\
+\bottomrule\end{tabular}\endgroup\par
+\end{document}

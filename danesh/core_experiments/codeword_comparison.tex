@@ -1,0 +1,879 @@
+% Standalone LaTeX source. Compile twice with pdflatex; no external files needed.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.80in,top=0.75in,bottom=0.75in,includefoot,footskip=21pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,xcolor}
+\usepackage{fancyhdr,titlesec}
+\usepackage[pdfencoding=auto,psdextra]{hyperref}
+\definecolor{pine}{HTML}{155A54}
+\definecolor{ink}{HTML}{203239}
+\definecolor{soft}{HTML}{53696C}
+\hypersetup{colorlinks=true,linkcolor=pine,urlcolor=pine,pdftitle={Quantum codewords for three, four and five channel uses}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\sourcehead}[3]{\par\addvspace{7pt}{\color{pine}\rule{\linewidth}{0.35pt}}\par
+{\sffamily\bfseries #1}\hfill{\small #2}\par{\small\color{soft}#3}\par\nobreak}
+\newcommand{\newleaf}[2]{\clearpage\phantomsection\pdfbookmark[1]{#1}{#2}}
+\newcommand{\keyline}[1]{{\sffamily\bfseries\small\color{pine}#1}\par}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{7pt}{5pt}
+\titlespacing*{\subsection}{0pt}{9pt}{5pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\sffamily\color{soft}AMATH 649 \enspace / \enspace Quantum codewords}
+\fancyfoot[R]{\small\sffamily\color{soft}\thepage}
+\raggedbottom
+\begin{document}\color{ink}
+\pdfbookmark[0]{Quantum codewords}{start}
+\keyline{AMATH 649 \enspace / \enspace Final project}
+{\Huge\sffamily\bfseries Quantum codewords}\par
+{\large Three, four and five uses of the depolarizing and generalized amplitude damping channels}\par
+
+
+\section*{The 18-parameter network and Zhu's three-use GAD code}
+At bath occupation $N=0.1$ and damping $\gamma=0.44035$, Bausch and Leditzky's
+(BL) first codeword has one excitation. The symmetric feed-forward (FF) network
+and Zhu et al. both put two excitations in their first codeword. Define
+\[
+\begin{aligned}
+\ket{D_1}&=\tfrac{1}{\sqrt3}\bigl(\ket{001}+\ket{010}+\ket{100}\bigr),\\
+\ket{D_2}&=\tfrac{1}{\sqrt3}\bigl(\ket{011}+\ket{101}+\ket{110}\bigr).
+\end{aligned}
+\]
+Each row describes a system input
+$\rho_A=p_1\ket{c_1}\!\langle c_1|+p_2\ket{c_2}\!\langle c_2|$.
+The kets show the dominant amplitudes, rounded after fixing phases.
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}lcll@{}}
+\toprule
+Input & $(p_1,p_2)$ & $\ket{c_1}\ \approx$ & $\ket{c_2}\ \approx$ \\
+\midrule
+Our FF (18) & $(0.51543,0.48457)$ & $\ket{D_2}$ &
+$0.57777\ket{000}+0.81620\ket{111}$ \\
+Zhu ($|R|=2$) & $(0.51540,0.48460)$ & $\ket{D_2}$ &
+$0.57772\ket{000}+0.81624\ket{111}$ \\
+BL (printed ket) & $(0.63457,0.36543)$ & $\ket{D_1}$ & $\ket{000}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{How close are the inputs?}
+The complete 18-parameter state gives $0.001751572432$ bits/use.
+Zhu's released state gives $0.001751572793$ and BL's normalized printed
+state gives $0.000575988978$. BL report $0.00057598$.
+The 18-parameter system input and Zhu's have trace distance
+$\tfrac12\|\rho_A^{\rm FF}-\rho_A^{\rm Zhu}\|_1=1.11\times10^{-4}$
+after local phase alignment. Each of the two FF codewords has squared overlap
+above $0.999996$ with its corresponding normalized ket in the table.
+
+\medskip
+\noindent\textbf{Phase convention.}
+For the FF and Zhu rows we apply $\bigotimes_{j=1}^3\mathrm{diag}(1,e^{i\theta_j})$
+to make the $011/110$, $101/110$ and $111/000$ system coherences real and positive.
+These rotations preserve the GAD rate. For Zhu, $(\theta_1,\theta_2,\theta_3)
+\simeq(1.52887,0.09145,0.59316)$ radians. For the 18-parameter FF, each angle
+has magnitude below $10^{-6}$ radians. Each word's overall phase is arbitrary.
+
+\medskip
+\noindent\textbf{Nine parameters.}
+With the same symmetric encoding (one reference bit and the system Hamming
+weight), the best nine-parameter FF reached $0.001748241185$ bits/use.
+Its two word probabilities are $(0.51762,0.48238)$.
+The first word has squared overlap $0.95057$ with $\ket{D_2}$. The second
+has squared overlap $0.95068$ with Zhu's displayed second word after normalization.
+
+
+\smallskip\hyperlink{depol}{Depolarizing codes}\enspace $\cdot$ \enspace
+\hyperlink{conventions}{GAD notation and index}\enspace $\cdot$ \enspace
+\hyperlink{raw}{Raw network at three uses}
+
+\newleaf{Depolarizing codes}{depbookmark}\hypertarget{depol}{}
+
+\section*{Depolarizing channel}
+At $p=0.2523$ we use $\mathcal D_p(\rho)=(1-p)\rho+pI/2$ on each physical qubit.
+The table pairs each learned system ket with the corresponding ket of the
+Bausch--Leditzky repetition-product construction. Within each row the logical
+labels run in binary order. Each listed word carries the same mixture weight,
+$1/2$, $1/4$, or $1/8$, for $n=3$, $4$, or $5$, respectively.
+
+\begin{center}
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}c l l@{}}
+\toprule
+Uses & Learned system kets & Bausch--Leditzky system kets \\
+\midrule
+$3$ & $\ket{000},\ \ket{111}$ & $\ket{000},\ \ket{111}$ \\[2pt]
+$4$ & $\ket{0001},\ \ket{0101}$ & $\ket{0000},\ \ket{0001}$ \\
+ & $\ket{1010},\ \ket{1110}$ & $\ket{1110},\ \ket{1111}$ \\[2pt]
+$5$ & $\ket{00000},\ \ket{00100},\ \ket{01000},\ \ket{01100}$
+ & $\ket{00000},\ \ket{00001},\ \ket{00010},\ \ket{00011}$ \\
+ & $\ket{10011},\ \ket{10111},\ \ket{11011},\ \ket{11111}$
+ & $\ket{11100},\ \ket{11101},\ \ket{11110},\ \ket{11111}$ \\
+\bottomrule
+\end{tabular}
+\endgroup
+\end{center}
+
+\subsection*{Which physical qubits carry the repetition?}
+Let $a,b,c\in\{0,1\}$ be logical bits and $\bar a=1-a$.
+The mappings below act on every codeword in the table.
+\[
+\begin{aligned}
+ n=3:\quad &\ket{aaa} &&=\ket{aaa},\\
+ n=4:\quad &\ket{aba\bar a}
+     &&\xrightarrow{\ (1,4,3,2)\ }\ket{a\bar a ab}
+       \xrightarrow{\ X_2\ }\ket{aaab},\\
+ n=5:\quad &\ket{abcaa}
+     &&\xrightarrow{\ (1,4,5,2,3)\ }\ket{aaabc}.
+\end{aligned}
+\]
+A permutation gives the original qubit labels in their new order. $X_2$ flips
+the second qubit after reordering. Thus $a$ is encoded in a length-three
+repetition block in every case, while $b$ and $c$, when present, each use one
+physical qubit. Equal Schmidt weights allow other bases for the same code
+subspace. We compare the full system density matrices after these transformations
+and obtain squared fidelity $1.0000000000$ at all three lengths.
+
+\begin{center}
+\begingroup\small
+\begin{tabular}{@{}lrr@{}}\toprule
+Product & Learned rate & Canonical product rate \\ \midrule
+$3$ & 0.0010597210 & 0.0010597210 \\
+$3+1$ & 0.0008543080 & 0.0008543080 \\
+$3+1+1$ & 0.0007310602 & 0.0007310602 \\ \bottomrule
+\end{tabular}\endgroup
+\end{center}
+Both columns give coherent information in bits per use under the same scorer.
+The five-use benchmark is calculated from the product construction.
+Zhu et al. study depolarizing capacity bounds; their work supplies no
+corresponding three-, four-, or five-use codeword for this comparison.
+
+
+\smallskip{\small\href{https://arxiv.org/pdf/1806.08781v2}{Bausch and Leditzky, Appendix C and Table 11}\enspace $\cdot$ \enspace
+\href{https://arxiv.org/pdf/2509.15106v2}{Zhu et al., Section 3}}
+
+\newleaf{GAD notation and index}{reading}\hypertarget{conventions}{}
+\section*{Reading the GAD codewords}
+Each $\ket{c_j}$ lives on the $n$ system qubits that enter the channel. Its Schmidt probability $p_j$ gives its weight in the input mixture. If $M_{rx}$ is the amplitude of reference label $r$ and system string $x$, then
+\[
+ M=U\,\mathrm{diag}(s)\,V^\dagger,\qquad
+ \ket{c_j}=\sum_x (V^\dagger)_{jx}\ket{x},\qquad
+ \rho_A=\sum_j p_j\ket{c_j}\!\langle c_j|,\qquad p_j=s_j^2 .
+\]
+A canonical purification in a Schmidt basis is
+$\ket{\Psi}_{RA}=\sum_j\sqrt{p_j}\ket{j}_R\ket{c_j}_A$.
+The words appear in decreasing $p_j$. Two near-equal weights can exchange order between runs.
+\subsection*{Basis and phases}
+The symmetric FF receives one reference bit and the Hamming weight of the system string. Its amplitudes agree on strings of equal weight, so its kets have a shorter expansion in normalized Dicke states,
+\[
+ \ket{D_k}=\binom{n}{k}^{-1/2}\sum_{x:\,|x|=k}\ket{x}.
+\]
+Other kets use computational bit strings, leftmost bit first. The detailed expansions keep the original physical qubit coordinates and fix the largest computational-basis coefficient of each word to be real and positive. Only the opening comparison applies additional local phase rotations.
+\subsection*{Numerical precision}
+Each detailed expansion retains at least $99.99\%$ of the word's squared norm before rounding coefficients to four decimal places. Rates use the full reconstructed states and give coherent information in bits per channel use. Each BL entry also gives the paper's reported rate. The two dimension-three Zhu entries give the tiny third mixture weight separately.
+\subsection*{Choose a channel setting}
+Each link compares the 18- and 74-parameter winners, the BL ket when available, and a released Zhu circuit. The three-use $N=0.1$ entry includes the nine-parameter winner.
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lccccc@{}}\toprule
+ & $N=0.1$ & $N=0.2$ & $N=0.3$ & $N=0.4$ & $N=0.5$\\\midrule
+
+
+3 uses & \hyperlink{case31}{kets} & \hyperlink{case32}{kets} & \hyperlink{case33}{kets} & \hyperlink{case34}{kets} & \hyperlink{case35}{kets}\\
+
+4 uses & \hyperlink{case41}{kets} & \hyperlink{case42}{kets} & \hyperlink{case43}{kets} & \hyperlink{case44}{kets} & \hyperlink{case45}{kets}\\
+
+5 uses & \hyperlink{case51}{kets} & \hyperlink{case52}{kets} & \hyperlink{case53}{kets} & \hyperlink{case54}{kets} & \hyperlink{case55}{kets}\\
+
+\bottomrule\end{tabular}\end{center}
+\subsection*{Data sources}
+{\small The notebook's \texttt{reference\_runs.json} stores the trained networks. Its \texttt{published\_codewords.json} stores literature amplitudes and circuit file hashes.
+\par\href{https://arxiv.org/pdf/1806.08781v2}{Bausch and Leditzky, \emph{Quantum Codes from Neural Networks}, Tables 1 and 4--7.}
+\par\href{https://arxiv.org/abs/2509.15106}{Zhu et al., \emph{Geometric optimization for quantum communication}, Tables 1--5.}
+\enspace\href{https://github.com/Chengkai-Zhu/qcapacity-rieopt/tree/8af23430a130a66dbfe888dcdbe87894b0cf265a/data/GADC_codestates}{Released circuits.}\par}
+
+
+\newleaf{Raw training and recovery at three uses}{rawbookmark}\hypertarget{raw}{}
+\section*{Raw training and recovery of the printed code}
+Three uses of GAD at $N=0.1$, $\gamma=0.44035$. The two leading system words show how seed 207 reached a higher rate and how an additional transformation of seed 108 recovered the BL code. Compare with the \hyperlink{case31}{symmetric FF and BL kets at the same noise}.
+
+\sourcehead{Raw FF, seed 207}{$R_n=0.0017183933$}{PSO followed by pattern search.\quad $(p_1,p_2)=(0.51562,\ 0.48429)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0010-0.0203i)\ket{000}+(0.5727+0.0058i)\ket{011}-(0.0307+0.5707i)\ket{101}\\
+&\quad {}+0.5865\ket{110}-(0.0302-0.0074i)\ket{111}\\[2pt]
+\ket{c_2}&\approx (0.1418-0.5702i)\ket{000}+(0.0195+0.0049i)\ket{011}+(0.0036-0.0233i)\ket{101}\\
+&\quad {}+(0.0201+0.0049i)\ket{110}+0.8083\ket{111}
+\end{aligned}\)}\par
+
+{\small Squared system fidelity to BL is $0.064348898$. The remaining mixture weight is $9.066\times10^{-5}$.}\par
+
+\sourcehead{Raw FF, seed 108}{$R_n=0.0004762349$}{Trained state.\quad $(p_1,p_2)=(0.50020,\ 0.49980)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx 0.5773\ket{011}+0.5773\ket{101}+0.5773\ket{110}\\[2pt]
+\ket{c_2}&\approx \ket{111}
+\end{aligned}\)}\par
+
+{\small Squared system fidelity to BL is $8.550\times10^{-13}$. The remaining mixture weight is $1.053\times10^{-11}$.}\par
+
+\sourcehead{Seed 108 after transformation}{$R_n=0.0005759890$}{Bit flip on each qubit, then a weight scan.\quad $(p_1,p_2)=(0.63456,\ 0.36544)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx 0.5773\ket{001}+0.5774\ket{010}+0.5774\ket{100}\\[2pt]
+\ket{c_2}&\approx \ket{000}
+\end{aligned}\)}\par
+
+{\small Squared system fidelity to BL is $0.999999946$. The remaining mixture weight is $7.700\times10^{-12}$.}\par
+
+\medskip The seed-207 run exceeded BL's published rate of $0.00057598$ bits/use. Its squared fidelity to BL was about $0.064$. The transformed seed-108 input recovered BL's system state with squared fidelity above $0.9999999$. The bit flip and weight scan were additional operations after training.
+
+\newleaf{GAD: 3 uses, N = 0.1}{book31}\hypertarget{case31}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{3 uses \quad $N=0.1$ \quad $\gamma=0.44035$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 9 parameters}{$R_n=0.0017482412$}{Width 1, seed 67.\quad $(p_1,p_2)=(0.51762,\ 0.48238)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx 0.1203\ket{D_{0}}+0.9750\ket{D_{2}}+0.1869\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx 0.5660\ket{D_{0}}-0.2220\ket{D_{2}}+0.7939\ket{D_{3}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0017515724$}{Width 2, seed 75.\quad $(p_1,p_2)=(0.51543,\ 0.48457)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx \ket{D_{2}}\\[2pt]
+\ket{c_2}&\approx 0.5778\ket{D_{0}}+0.8162\ket{D_{3}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0017515728$}{Width 6, seed 35.\quad $(p_1,p_2)=(0.51540,\ 0.48460)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx \ket{D_{2}}\\[2pt]
+\ket{c_2}&\approx (0.5005+0.2886i)\ket{D_{0}}+0.8162\ket{D_{3}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky, normalized printed ket}{$R_n=0.0005759890$}{Table 1 rate $0.00057598$.\quad $(p_1,p_2)=(0.63457,\ 0.36543)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.5773+0.0004i)\ket{001}+(0.5774+0.0003i)\ket{010}+0.5774\ket{100}\\[2pt]
+\ket{c_2}&\approx \ket{D_{0}}
+\end{aligned}\)}\par
+
+\sourcehead{Zhu et al., released circuit ($|R|=2$)}{$R_n=0.0017515728$}{Reported $|R|=2$ rate $0.00175150$.\quad $(p_1,p_2)=(0.51540,\ 0.48460)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.3425+0.4648i)\ket{011}+(0.5062-0.2777i)\ket{101}+0.5774\ket{110}\\[2pt]
+\ket{c_2}&\approx -(0.3463-0.4625i)\ket{000}+0.8162\ket{111}
+\end{aligned}\)}\par
+
+\newleaf{GAD: 3 uses, N = 0.2}{book32}\hypertarget{case32}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{3 uses \quad $N=0.2$ \quad $\gamma=0.41488$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0024564065$}{Width 2, seed 51.\quad $(p_1,p_2)=(0.52846,\ 0.47154)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.5139-0.0001i)\ket{D_{1}}+(0.0122-0.0002i)\ket{D_{2}}+0.8577\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx 0.0607\ket{D_{0}}+0.9981\ket{D_{2}}-(0.0098+0.0002i)\ket{D_{3}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0024564539$}{Width 6, seed 38.\quad $(p_1,p_2)=(0.52833,\ 0.47167)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.3519+0.3762i)\ket{D_{1}}+0.8571\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx -(0.0421+0.0450i)\ket{D_{0}}+0.9981\ket{D_{2}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky, normalized printed ket}{$R_n=0.0016923382$}{Table 4 rate $0.00169230$.\quad $(p_1,p_2)=(0.60422,\ 0.39578)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx 0.5775\ket{001}+(0.5772+0.0001i)\ket{010}+(0.5774+0.0001i)\ket{100}\\[2pt]
+\ket{c_2}&\approx \ket{D_{0}}
+\end{aligned}\)}\par
+
+\sourcehead{Zhu et al., released circuit ($|R|=2$)}{$R_n=0.0024564539$}{Reported $|R|=2$ rate $0.00245650$.\quad $(p_1,p_2)=(0.52833,\ 0.47167)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.1553-0.2536i)\ket{001}-(0.0656+0.2901i)\ket{010}+(0.0951+0.2818i)\ket{100}\\
+&\quad {}+0.8571\ket{111}\\[2pt]
+\ket{c_2}&\approx (0.0197+0.0584i)\ket{000}+0.5763\ket{011}-(0.5732-0.0593i)\ket{101}\\
+&\quad {}-(0.3695-0.4422i)\ket{110}
+\end{aligned}\)}\par
+
+\newleaf{GAD: 3 uses, N = 0.3}{book33}\hypertarget{case33}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{3 uses \quad $N=0.3$ \quad $\gamma=0.40102$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0028212263$}{Width 2, seed 42.\quad $(p_1,p_2)=(0.50619,\ 0.49381)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx 0.5262\ket{D_{1}}-(0.0510-0.0001i)\ket{D_{2}}+0.8488\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx 0.1120\ket{D_{0}}+(0.0279+0.0001i)\ket{D_{1}}+0.9924\ket{D_{2}}+(0.0430+0.0001i)\ket{D_{3}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0028212551$}{Width 6, seed 8.\quad $(p_1,p_2)=(0.50614,\ 0.49386)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.2347-0.4724i)\ket{D_{1}}+0.8496\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx -(0.0501-0.1008i)\ket{D_{0}}+0.9936\ket{D_{2}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky, normalized printed ket}{$R_n=0.0021888718$}{Table 5 rate $0.00218890$.\quad $(p_1,p_2)=(0.58879,\ 0.41121)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.5773-0.0001i)\ket{001}+(0.5773-0.0001i)\ket{010}+0.5774\ket{100}\\[2pt]
+\ket{c_2}&\approx \ket{D_{0}}
+\end{aligned}\)}\par
+
+\sourcehead{Zhu et al., released circuit ($|R|=2$)}{$R_n=0.0028212551$}{Reported $|R|=2$ rate $0.00282130$.\quad $(p_1,p_2)=(0.50614,\ 0.49386)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.0908-0.2907i)\ket{001}+(0.0603+0.2985i)\ket{010}+(0.2792+0.1216i)\ket{100}\\
+&\quad {}+0.8496\ket{111}\\[2pt]
+\ket{c_2}&\approx (0.1032+0.0449i)\ket{000}+0.5737\ket{011}+(0.3286-0.4703i)\ket{101}\\
+&\quad {}-(0.0617-0.5704i)\ket{110}
+\end{aligned}\)}\par
+
+\newleaf{GAD: 3 uses, N = 0.4}{book34}\hypertarget{case34}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{3 uses \quad $N=0.4$ \quad $\gamma=0.39392$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0028315360$}{Width 2, seed 50.\quad $(p_1,p_2)=(0.50880,\ 0.49120)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.1000+0.1216i)\ket{D_{0}}+(0.0138-0.0971i)\ket{D_{1}}+0.9729\ket{D_{2}}\\
+&\quad {}+(0.1085+0.0849i)\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx (0.0289+0.0033i)\ket{D_{0}}-(0.2984+0.4620i)\ket{D_{1}}-(0.1297-0.1044i)\ket{D_{2}}\\
+&\quad {}+0.8179\ket{D_{3}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0028516666$}{Width 6, seed 38.\quad $(p_1,p_2)=(0.50688,\ 0.49312)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.1506+0.0577i)\ket{D_{0}}+0.9869\ket{D_{2}}\\[2pt]
+\ket{c_2}&\approx -(0.5233+0.2005i)\ket{D_{1}}+0.8282\ket{D_{3}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky, normalized printed ket}{$R_n=0.0023455815$}{Table 6 rate $0.00234560$.\quad $(p_1,p_2)=(0.57658,\ 0.42342)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.5773+0.0019i)\ket{001}+0.5789\ket{010}+(0.5755+0.0173i)\ket{100}\\[2pt]
+\ket{c_2}&\approx \ket{D_{0}}
+\end{aligned}\)}\par
+
+\sourcehead{Zhu et al., released circuit ($|R|=2$)}{$R_n=0.0028516666$}{Reported $|R|=2$ rate $0.00285170$.\quad $(p_1,p_2)=(0.50688,\ 0.49312)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.1310-0.0941i)\ket{000}+(0.2613+0.5063i)\ket{011}+0.5698\ket{101}\\
+&\quad {}-(0.5341-0.1985i)\ket{110}\\[2pt]
+\ket{c_2}&\approx -(0.3121-0.0854i)\ket{001}+(0.2628-0.1888i)\ket{010}-(0.0472+0.3201i)\ket{100}\\
+&\quad {}+0.8282\ket{111}
+\end{aligned}\)}\par
+
+\newleaf{GAD: 3 uses, N = 0.5}{book35}\hypertarget{case35}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{3 uses \quad $N=0.5$ \quad $\gamma=0.39169$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0027900471$}{Width 2, seed 49.\quad $(p_1,p_2)=(0.50981,\ 0.49019)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.0087-0.0041i)\ket{D_{0}}+0.9709\ket{D_{1}}+(0.2391-0.0002i)\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx 0.7661\ket{D_{0}}-(0.0103+0.0055i)\ket{D_{1}}+(0.6426-0.0004i)\ket{D_{2}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0027900987$}{Width 6, seed 35.\quad $(p_1,p_2)=(0.51028,\ 0.48972)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx 0.9718\ket{D_{1}}+(0.2358+0.0045i)\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx 0.7696\ket{D_{0}}+(0.6385+0.0121i)\ket{D_{2}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky, normalized printed ket}{$R_n=-0.0072197169$}{Table 7 rate $0.00239480$.\quad $(p_1,p_2)=(0.90469,\ 0.09531)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.1303+0.1698i)\ket{010}+0.9531\ket{100}+(0.1304+0.1698i)\ket{111}\\[2pt]
+\ket{c_2}&\approx \ket{110}
+\end{aligned}\)}\par
+
+{\small The printed amplitudes give $-0.00721972$ bits/use after normalization. Their norm before normalization is $2.13365$.}\par
+
+\sourcehead{Zhu et al., released circuit ($|R|=2$)}{$R_n=0.0027900987$}{Reported $|R|=2$ rate $0.00279010$.\quad $(p_1,p_2)=(0.51028,\ 0.48972)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx 0.5611\ket{001}-(0.2461+0.5042i)\ket{010}-(0.0304+0.2339i)\ket{100}\\
+&\quad {}-(0.4635-0.3162i)\ket{111}\\[2pt]
+\ket{c_2}&\approx -(0.1667-0.3288i)\ket{000}+0.7696\ket{011}+(0.3494+0.1176i)\ket{101}\\
+&\quad {}-(0.0476+0.3656i)\ket{110}
+\end{aligned}\)}\par
+
+\newleaf{GAD: 4 uses, N = 0.1}{book41}\hypertarget{case41}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{4 uses \quad $N=0.1$ \quad $\gamma=0.44035$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0020654747$}{Width 2, seed 42.\quad $(p_1,p_2)=(0.52001,\ 0.47999)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx 0.5689\ket{D_{1}}+(0.0411-0.0001i)\ket{D_{3}}+0.8214\ket{D_{4}}\\[2pt]
+\ket{c_2}&\approx 0.1829\ket{D_{0}}-0.0232\ket{D_{1}}+0.9822\ket{D_{3}}-0.0343\ket{D_{4}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0020656622$}{Width 6, seed 51.\quad $(p_1,p_2)=(0.51993,\ 0.48007)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.5505+0.1457i)\ket{D_{1}}+0.8220\ket{D_{4}}\\[2pt]
+\ket{c_2}&\approx (0.1772+0.0469i)\ket{D_{0}}+0.9831\ket{D_{3}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky, normalized printed ket}{$R_n=0.0012683601$}{Table 1 rate $0.00126830$.\quad $(p_1,p_2)=(0.62773,\ 0.37227)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx \ket{D_{4}}\\[2pt]
+\ket{c_2}&\approx (0.7052+0.0369i)\ket{0101}+0.7081\ket{1010}
+\end{aligned}\)}\par
+
+\sourcehead{Zhu et al., released circuit ($|R|=2$)}{$R_n=0.0020656613$}{Reported $|R|=2$ rate $0.00206570$.\quad $(p_1,p_2)=(0.51993,\ 0.48007)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.2713-0.0866i)\ket{0001}-(0.1535+0.2398i)\ket{0010}+(0.0603-0.2782i)\ket{0100}\\
+&\quad {}-(0.2632+0.1087i)\ket{1000}+0.8220\ket{1111}\\[2pt]
+\ket{c_2}&\approx (0.0388-0.1792i)\ket{0000}+(0.0873+0.4837i)\ket{0111}+0.4915\ket{1011}\\
+&\quad {}+(0.3487+0.3464i)\ket{1101}-(0.2451-0.4260i)\ket{1110}
+\end{aligned}\)}\par
+
+\newleaf{GAD: 4 uses, N = 0.2}{book42}\hypertarget{case42}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{4 uses \quad $N=0.2$ \quad $\gamma=0.41488$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0023758602$}{Width 2, seed 60.\quad $(p_1,p_2)=(0.51760,\ 0.48240)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0251+0.0004i)\ket{D_{0}}-(0.2593-0.0002i)\ket{D_{1}}-(0.1897-0.0001i)\ket{D_{2}}\\
+&\quad {}+(0.7022+0.0047i)\ket{D_{3}}+0.6349\ket{D_{4}}\\[2pt]
+\ket{c_2}&\approx (0.1175+0.0005i)\ket{D_{0}}-0.2547\ket{D_{1}}-(0.1222-0.0003i)\ket{D_{2}}\\
+&\quad {}-(0.7031+0.0048i)\ket{D_{3}}+0.6418\ket{D_{4}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0024633371$}{Width 6, seed 60.\quad $(p_1,p_2)=(0.50652,\ 0.49348)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.1392+0.0105i)\ket{D_{0}}+0.9902\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx -(0.4541+0.0341i)\ket{D_{1}}+0.8903\ket{D_{4}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky, normalized printed ket}{$R_n=0.0014131556$}{Table 4 rate $0.00141320$.\quad $(p_1,p_2)=(0.50476,\ 0.49524)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx \ket{D_{4}}\\[2pt]
+\ket{c_2}&\approx (0.5364-0.1500i)\ket{0110}+(0.5793+0.0133i)\ket{1011}+0.5951\ket{1101}
+\end{aligned}\)}\par
+
+\sourcehead{Zhu et al., released circuit ($|R|=2$)}{$R_n=0.0024633285$}{Reported $|R|=2$ rate $0.00246330$.\quad $(p_1,p_2)=(0.50652,\ 0.49348)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.1387-0.0156i)\ket{0000}+(0.3534+0.3467i)\ket{0111}+(0.0303-0.4941i)\ket{1011}\\
+&\quad {}+0.4951\ket{1101}-(0.1125-0.4822i)\ket{1110}\\[2pt]
+\ket{c_2}&\approx -(0.0762+0.2143i)\ket{0001}+(0.2260-0.0254i)\ket{0010}+(0.0394+0.2248i)\ket{0100}\\
+&\quad {}+(0.1437-0.1767i)\ket{1000}+0.8903\ket{1111}
+\end{aligned}\)}\par
+
+\newleaf{GAD: 4 uses, N = 0.3}{book43}\hypertarget{case43}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{4 uses \quad $N=0.3$ \quad $\gamma=0.40102$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0025515937$}{Width 2, seed 5.\quad $(p_1,p_2)=(0.55480,\ 0.44520)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0748-0.0059i)\ket{D_{0}}-(0.1261+0.0576i)\ket{D_{1}}-(0.0581+0.1113i)\ket{D_{2}}\\
+&\quad {}+0.9297\ket{D_{3}}+(0.2233+0.2127i)\ket{D_{4}}\\[2pt]
+\ket{c_2}&\approx (0.0162-0.0028i)\ket{D_{0}}-(0.1264+0.0269i)\ket{D_{1}}-(0.3053+0.1346i)\ket{D_{2}}\\
+&\quad {}-(0.2608-0.2304i)\ket{D_{3}}+0.8664\ket{D_{4}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0027973003$}{Width 6, seed 38.\quad $(p_1,p_2)=(0.50928,\ 0.49072)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0642+0.0870i)\ket{D_{1}}+0.9941\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx (0.0046-0.0149i)\ket{D_{0}}-(0.2894+0.3922i)\ket{D_{2}}+0.8730\ket{D_{4}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky, normalized printed ket}{$R_n=-0.0005394675$}{Table 5 rate $0.00073635$.\quad $(p_1,p_2)=(0.50742,\ 0.49258)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx \ket{D_{4}}\\[2pt]
+\ket{c_2}&\approx (0.5395+0.1727i)\ket{0101}+0.8241\ket{1010}
+\end{aligned}\)}\par
+
+{\small The printed amplitudes give $-0.00053947$ bits/use after normalization.}\par
+
+\sourcehead{Zhu et al., released circuit ($|R|=2$)}{$R_n=0.0027973003$}{Reported $|R|=2$ rate $0.00279730$.\quad $(p_1,p_2)=(0.50928,\ 0.49072)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.0215-0.0496i)\ket{0001}+(0.0213+0.0497i)\ket{0010}-(0.0276+0.0465i)\ket{0100}\\
+&\quad {}+0.4971\ket{0111}+(0.0535+0.0077i)\ket{1000}-(0.3120-0.3870i)\ket{1011}\\
+&\quad {}+(0.2586-0.4245i)\ket{1101}+(0.1310+0.4795i)\ket{1110}\\[2pt]
+\ket{c_2}&\approx (0.0097+0.0122i)\ket{0000}+(0.1971-0.0273i)\ket{0011}-(0.1918-0.0528i)\ket{0101}\\
+&\quad {}+(0.0933-0.1758i)\ket{0110}+(0.0793-0.1825i)\ket{1001}+(0.0783+0.1830i)\ket{1010}\\
+&\quad {}-(0.1015+0.1711i)\ket{1100}+0.8730\ket{1111}
+\end{aligned}\)}\par
+
+\newleaf{GAD: 4 uses, N = 0.4}{book44}\hypertarget{case44}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{4 uses \quad $N=0.4$ \quad $\gamma=0.39392$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0025409835$}{Width 2, seed 74.\quad $(p_1,p_2)=(0.56423,\ 0.43577)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0278-0.0016i)\ket{D_{0}}+0.9939\ket{D_{1}}-(0.1062+0.0001i)\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx 0.9361\ket{D_{0}}+(0.0286+0.0018i)\ket{D_{1}}-(0.3504+0.0003i)\ket{D_{2}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0028376630$}{Width 6, seed 38.\quad $(p_1,p_2)=(0.52285,\ 0.47715)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0143+0.1234i)\ket{D_{1}}+0.9923\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx -(0.0545+0.4719i)\ket{D_{2}}+0.8800\ket{D_{4}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky, normalized printed ket}{$R_n=0.0017592483$}{Table 6 rate $0.00175920$.\quad $(p_1,p_2)=(0.57710,\ 0.42290)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx 0.5776\ket{0101}+(0.5772-0.0004i)\ket{0110}+(0.5772-0.0004i)\ket{1100}\\[2pt]
+\ket{c_2}&\approx \ket{0100}
+\end{aligned}\)}\par
+
+\sourcehead{Zhu et al., released circuit ($|R|=2$)}{$R_n=0.0028376629$}{Reported $|R|=2$ rate $0.00283770$.\quad $(p_1,p_2)=(0.52285,\ 0.47715)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0132+0.0607i)\ket{0001}-(0.0579-0.0226i)\ket{0010}+(0.0604-0.0143i)\ket{0100}\\
+&\quad {}-(0.4857+0.1012i)\ket{0111}+(0.0253+0.0567i)\ket{1000}+(0.0084-0.4961i)\ket{1011}\\
+&\quad {}-(0.0777-0.4900i)\ket{1101}+0.4961\ket{1110}\\[2pt]
+\ket{c_2}&\approx -(0.1806-0.0705i)\ket{0011}+(0.1887-0.0445i)\ket{0101}-(0.0736+0.1794i)\ket{0110}\\
+&\quad {}+(0.0791+0.1770i)\ket{1001}+(0.1625-0.1059i)\ket{1010}-(0.1757-0.0821i)\ket{1100}\\
+&\quad {}+0.8800\ket{1111}
+\end{aligned}\)}\par
+
+\newleaf{GAD: 4 uses, N = 0.5}{book45}\hypertarget{case45}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{4 uses \quad $N=0.5$ \quad $\gamma=0.39169$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0027381964$}{Width 2, seed 49.\quad $(p_1,p_2)=(0.53771,\ 0.46229)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -0.1255\ket{D_{0}}+0.9807\ket{D_{1}}+0.0618\ket{D_{2}}-0.1365\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx 0.8798\ket{D_{0}}+0.1380\ket{D_{1}}-0.4540\ket{D_{2}}-0.0231\ket{D_{3}}+0.0153\ket{D_{4}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0027491265$}{Width 6, seed 38.\quad $(p_1,p_2)=(0.53629,\ 0.46371)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0510+0.1252i)\ket{D_{1}}+0.9908\ket{D_{3}}\\[2pt]
+\ket{c_2}&\approx -(0.1720+0.4222i)\ket{D_{2}}+0.8900\ket{D_{4}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky, normalized printed ket}{$R_n=0.0017958965$}{Table 7 rate $0.00179130$.\quad $(p_1,p_2)=(0.56662,\ 0.43338)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx 0.5775\ket{0101}+0.5801\ket{0110}+(0.5744+0.0017i)\ket{1100}\\[2pt]
+\ket{c_2}&\approx \ket{0100}
+\end{aligned}\)}\par
+
+{\small The printed amplitudes give $+0.00179590$ bits/use after normalization.}\par
+
+\sourcehead{Zhu et al., released circuit ($|R|=2$)}{$R_n=0.0027491170$}{Reported $|R|=2$ rate $0.00274910$.\quad $(p_1,p_2)=(0.53630,\ 0.46370)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.0634+0.0235i)\ket{0001}-(0.3452-0.3553i)\ket{0010}+0.4954\ket{0100}\\
+&\quad {}-(0.4281-0.2493i)\ket{0111}+(0.0013-0.0676i)\ket{1000}+(0.0329+0.0590i)\ket{1011}\\
+&\quad {}+(0.0195-0.0648i)\ket{1101}+(0.3765+0.3220i)\ket{1110}\\[2pt]
+\ket{c_2}&\approx -(0.1182+0.1437i)\ket{0000}+(0.1745+0.0646i)\ket{0011}-(0.0751+0.1703i)\ket{0101}\\
+&\quad {}+0.8900\ket{0110}+(0.0036-0.1860i)\ket{1010}-(0.1360-0.1271i)\ket{1100}\\
+&\quad {}+(0.0535-0.1783i)\ket{1111}
+\end{aligned}\)}\par
+
+\newleaf{GAD: 5 uses, N = 0.1}{book51}\hypertarget{case51}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{5 uses \quad $N=0.1$ \quad $\gamma=0.44035$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0016945716$}{Width 2, seed 21.\quad $(p_1,p_2)=(0.53397,\ 0.46603)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0206-0.0004i)\ket{D_{1}}+(0.2156-0.0002i)\ket{D_{2}}-(0.4211-0.0003i)\ket{D_{3}}\\
+&\quad {}-(0.6735-0.0025i)\ket{D_{4}}+0.5676\ket{D_{5}}\\[2pt]
+\ket{c_2}&\approx (0.1746-0.0002i)\ket{D_{0}}+(0.2453-0.0003i)\ket{D_{1}}+(0.1097+0.0003i)\ket{D_{2}}\\
+&\quad {}-(0.3050+0.0004i)\ket{D_{3}}+(0.6956-0.0024i)\ket{D_{4}}+0.5660\ket{D_{5}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0017993290$}{Width 6, seed 44.\quad $(p_1,p_2)=(0.52936,\ 0.47064)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.2043+0.0214i)\ket{D_{0}}+0.9786\ket{D_{4}}-(0.0001-0.0088i)\ket{D_{5}}\\[2pt]
+\ket{c_2}&\approx (0.0002-0.0078i)\ket{D_{0}}-(0.4870+0.0499i)\ket{D_{1}}+(0.0002+0.0102i)\ket{D_{4}}\\
+&\quad {}+0.8718\ket{D_{5}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky, normalized printed ket}{$R_n=0.0009158869$}{Table 1 rate $0.00091537$.\quad $(p_1,p_2)=(0.67380,\ 0.32620)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx \ket{D_{5}}\\[2pt]
+\ket{c_2}&\approx (0.5863+0.1383i)\ket{01010}+0.7982\ket{10101}
+\end{aligned}\)}\par
+
+\sourcehead{Zhu et al., released circuit ($|R|=3$)}{$R_n=0.0019116046$}{Reported $|R|=3$ rate $0.00191160$.\quad $(p_1,p_2)=(0.50863,\ 0.49137)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.3004+0.0972i)\ket{00011}+(0.0641+0.2687i)\ket{00100}+(0.0631+0.2230i)\ket{01000}\\
+&\quad {}+(0.0181+0.0024i)\ket{01111}+(0.1739+0.1503i)\ket{10000}+(0.0031+0.0042i)\ket{10011}\\
+&\quad {}+(0.0168-0.0075i)\ket{10111}+(0.0168-0.0074i)\ket{11011}+(0.0120+0.0071i)\ket{11100}\\
+&\quad {}+0.8463\ket{11111}\\[2pt]
+\ket{c_2}&\approx (0.1397+0.1208i)\ket{00000}-(0.0144+0.0037i)\ket{00011}+0.5058\ket{01111}\\
+&\quad {}-(0.0059+0.0039i)\ket{10000}-(0.0053+0.0034i)\ket{10011}-(0.0011-0.0061i)\ket{10100}\\
+&\quad {}+(0.4219-0.2783i)\ket{10111}+(0.4081-0.2938i)\ket{11011}+(0.4125+0.1742i)\ket{11100}\\
+&\quad {}-(0.0292-0.0047i)\ket{11111}
+\end{aligned}\)}\par
+
+{\small The release has no $|R|=2$ circuit at this point. Its published $|R|=2$ rate is $0.0019124$. The third Schmidt word of the displayed dimension-three circuit has $p_3=2.487\times10^{-10}$. \hyperlink{thirdwords}{Third ket.}}\par
+
+\newleaf{GAD: 5 uses, N = 0.2}{book52}\hypertarget{case52}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{5 uses \quad $N=0.2$ \quad $\gamma=0.41488$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0024831310$}{Width 2, seed 5.\quad $(p_1,p_2)=(0.51348,\ 0.48652)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.0132-0.0001i)\ket{D_{0}}-(0.0472-0.0002i)\ket{D_{1}}-(0.1346-0.0002i)\ket{D_{2}}\\
+&\quad {}-(0.3594+0.0001i)\ket{D_{3}}+(0.6880-0.0029i)\ket{D_{4}}+0.6140\ket{D_{5}}\\[2pt]
+\ket{c_2}&\approx -(0.0175-0.0001i)\ket{D_{0}}+(0.0628-0.0002i)\ket{D_{1}}-(0.0392+0.0002i)\ket{D_{2}}\\
+&\quad {}-(0.3487+0.0001i)\ket{D_{3}}-(0.7182-0.0030i)\ket{D_{4}}+0.5973\ket{D_{5}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0025414180$}{Width 6, seed 53.\quad $(p_1,p_2)=(0.50058,\ 0.49942)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0125+0.0134i)\ket{D_{0}}-(0.0914+0.0398i)\ket{D_{2}}+0.9949\ket{D_{4}}\\[2pt]
+\ket{c_2}&\approx -(0.0348+0.0374i)\ket{D_{1}}-(0.4924+0.2145i)\ket{D_{3}}+0.8420\ket{D_{5}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky, normalized printed ket}{$R_n=0.0009802431$}{Table 4 rate $0.00098025$.\quad $(p_1,p_2)=(0.59411,\ 0.40589)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx \ket{10111}\\[2pt]
+\ket{c_2}&\approx 0.7087\ket{00110}+(0.6512-0.2715i)\ket{10001}
+\end{aligned}\)}\par
+
+\sourcehead{Zhu et al., released circuit ($|R|=2$)}{$R_n=0.0025366374$}{Reported $|R|=2$ rate $0.00253660$.\quad $(p_1,p_2)=(0.50098,\ 0.49902)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.0108+0.0133i)\ket{00001}-(0.0106-0.0134i)\ket{00010}-(0.0138-0.0094i)\ket{00100}\\
+&\quad {}+(0.0948-0.1406i)\ket{00111}+(0.0160+0.0054i)\ket{01000}-(0.1690-0.0120i)\ket{01011}\\
+&\quad {}-(0.1649+0.0392i)\ket{01101}+(0.0025-0.1695i)\ket{01110}-(0.0175+0.0068i)\ket{10000}\\
+&\quad {}+(0.1677+0.0297i)\ket{10011}+(0.1512+0.0786i)\ket{10101}-(0.0439-0.1646i)\ket{10110}\\
+&\quad {}-(0.0330+0.1670i)\ket{11001}+(0.1559-0.0685i)\ket{11010}+(0.1683-0.0183i)\ket{11100}\\
+&\quad {}+0.8425\ket{11111}\\[2pt]
+\ket{c_2}&\approx -(0.0082+0.0181i)\ket{00000}+(0.0301+0.0049i)\ket{00011}+(0.0273+0.0138i)\ket{00101}\\
+&\quad {}-(0.0075-0.0297i)\ket{00110}-(0.0051+0.0304i)\ket{01001}+(0.0286-0.0116i)\ket{01010}\\
+&\quad {}+(0.0309-0.0022i)\ket{01100}+0.4453\ket{01111}-(0.0022-0.0293i)\ket{10001}\\
+&\quad {}-(0.0291-0.0042i)\ket{10010}-(0.0291+0.0049i)\ket{10100}-(0.4311+0.1099i)\ket{10111}\\
+&\quad {}+(0.0152+0.0258i)\ket{11000}+(0.1841+0.4051i)\ket{11011}+(0.0541+0.4418i)\ket{11101}\\
+&\quad {}-(0.4195-0.1486i)\ket{11110}
+\end{aligned}\)}\par
+
+\newleaf{GAD: 5 uses, N = 0.3}{book53}\hypertarget{case53}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{5 uses \quad $N=0.3$ \quad $\gamma=0.40102$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0027918117$}{Width 2, seed 5.\quad $(p_1,p_2)=(0.51710,\ 0.48290)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx 0.0145\ket{D_{0}}-0.0547\ket{D_{1}}-(0.1125+0.0001i)\ket{D_{2}}-(0.1308+0.0006i)\ket{D_{3}}\\
+&\quad {}+0.9562\ket{D_{4}}+(0.2296+0.0010i)\ket{D_{5}}\\[2pt]
+\ket{c_2}&\approx (0.0274-0.0001i)\ket{D_{1}}-(0.0639+0.0001i)\ket{D_{2}}-(0.4720+0.0002i)\ket{D_{3}}\\
+&\quad {}-(0.2713-0.0011i)\ket{D_{4}}+0.8360\ket{D_{5}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0028475022$}{Width 6, seed 53.\quad $(p_1,p_2)=(0.51339,\ 0.48661)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0075+0.0076i)\ket{D_{0}}-(0.1059+0.0443i)\ket{D_{2}}+0.9933\ket{D_{4}}\\[2pt]
+\ket{c_2}&\approx -(0.0152+0.0154i)\ket{D_{1}}-(0.4804+0.2007i)\ket{D_{3}}+0.8535\ket{D_{5}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky}{}{No positive neural-code ket was reported at this setting.}
+
+\sourcehead{Zhu et al., released circuit ($|R|=3$)}{$R_n=0.0027499564$}{Reported $|R|=3$ rate $0.00275000$.\quad $(p_1,p_2)=(0.51928,\ 0.48072)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0201-0.0315i)\ket{00011}-(0.0363-0.0147i)\ket{00101}+(0.0387+0.0052i)\ket{00110}\\
+&\quad {}+(0.0030-0.0079i)\ket{00111}-(0.0438-0.0003i)\ket{01001}+(0.0394+0.0217i)\ket{01010}\\
+&\quad {}+(0.0234+0.0539i)\ket{01100}+(0.0048-0.0017i)\ket{01101}-(0.0049+0.0014i)\ket{01110}\\
+&\quad {}+(0.4460+0.0417i)\ket{01111}-(0.0286-0.0123i)\ket{10001}+(0.0321+0.0032i)\ket{10010}\\
+&\quad {}+(0.0398+0.0417i)\ket{10100}+(0.0030-0.0047i)\ket{10101}-(0.0050-0.0023i)\ket{10110}\\
+&\quad {}+(0.4299-0.1125i)\ket{10111}+(0.0069+0.0137i)\ket{11000}+(0.0066-0.0015i)\ket{11001}\\
+&\quad {}-(0.0070+0.0004i)\ket{11010}+0.4515\ket{11011}+(0.3332+0.2811i)\ket{11101}\\
+&\quad {}-(0.1489+0.4092i)\ket{11110}-(0.0256-0.0078i)\ket{11111}\\[2pt]
+\ket{c_2}&\approx (0.0023-0.0065i)\ket{00001}-(0.0054-0.0047i)\ket{00010}-(0.0190+0.0008i)\ket{00100}\\
+&\quad {}-(0.0782-0.1264i)\ket{00111}-(0.0034+0.0035i)\ket{01001}-(0.1257-0.1137i)\ket{01011}\\
+&\quad {}-(0.1712-0.0118i)\ket{01101}+(0.1541+0.0747i)\ket{01110}+(0.0126+0.0044i)\ket{01111}\\
+&\quad {}-(0.0743-0.1436i)\ket{10011}-(0.1553-0.0691i)\ket{10101}+(0.1688+0.0171i)\ket{10110}\\
+&\quad {}+(0.0162+0.0029i)\ket{10111}-(0.0010-0.0054i)\ket{11000}-(0.1517-0.0228i)\ket{11001}\\
+&\quad {}+(0.1457+0.0558i)\ket{11010}+(0.0132+0.0024i)\ket{11011}+(0.0565+0.1026i)\ket{11100}\\
+&\quad {}+(0.0067+0.0106i)\ket{11101}-(0.0003+0.0135i)\ket{11110}+0.8622\ket{11111}
+\end{aligned}\)}\par
+
+{\small The release has no $|R|=2$ circuit at this point. Its published $|R|=2$ rate is $0.0028460$. The third Schmidt word of the displayed dimension-three circuit has $p_3=5.538\times10^{-8}$. \hyperlink{thirdwords}{Third ket.}}\par
+
+\newleaf{GAD: 5 uses, N = 0.4}{book54}\hypertarget{case54}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{5 uses \quad $N=0.4$ \quad $\gamma=0.39392$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0027837482$}{Width 2, seed 5.\quad $(p_1,p_2)=(0.52944,\ 0.47056)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx 0.0111\ket{D_{0}}-0.0530\ket{D_{1}}-(0.1187+0.0001i)\ket{D_{2}}-(0.0545+0.0004i)\ket{D_{3}}\\
+&\quad {}+0.9852\ket{D_{4}}+(0.0972+0.0005i)\ket{D_{5}}\\[2pt]
+\ket{c_2}&\approx 0.0238\ket{D_{1}}-(0.0686+0.0001i)\ket{D_{2}}-(0.4653+0.0002i)\ket{D_{3}}\\
+&\quad {}-(0.1190-0.0006i)\ket{D_{4}}+0.8741\ket{D_{5}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0028467356$}{Width 6, seed 9.\quad $(p_1,p_2)=(0.52586,\ 0.47414)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0098-0.0039i)\ket{D_{0}}-(0.1290-0.0249i)\ket{D_{2}}+0.9913\ket{D_{4}}\\[2pt]
+\ket{c_2}&\approx -(0.4942-0.0954i)\ket{D_{3}}+0.8640\ket{D_{5}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky}{}{No positive neural-code ket was reported at this setting.}
+
+\sourcehead{Zhu et al., released circuit ($|R|=2$)}{$R_n=0.0028458093$}{Reported $|R|=2$ rate $0.00284580$.\quad $(p_1,p_2)=(0.52593,\ 0.47407)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.0065-0.0075i)\ket{00000}+(0.0228+0.0343i)\ket{00011}-(0.0029+0.0409i)\ket{00101}\\
+&\quad {}-(0.0412-0.0021i)\ket{00110}+(0.0311+0.0274i)\ket{01001}+(0.0281-0.0308i)\ket{01010}\\
+&\quad {}-(0.0398-0.0130i)\ket{01100}+(0.0105+0.4433i)\ket{01111}+(0.0225+0.0345i)\ket{10001}\\
+&\quad {}+(0.0351-0.0220i)\ket{10010}-(0.0416-0.0018i)\ket{10100}-(0.1081-0.4297i)\ket{10111}\\
+&\quad {}+(0.0281-0.0303i)\ket{11000}-(0.2253+0.3818i)\ket{11011}+(0.0071+0.4433i)\ket{11101}\\
+&\quad {}+0.4434\ket{11110}\\[2pt]
+\ket{c_2}&\approx -(0.0024-0.0032i)\ket{00000}-(0.1590-0.0085i)\ket{00111}-(0.0036+0.0019i)\ket{01000}\\
+&\quad {}+(0.1070-0.1176i)\ket{01011}-(0.1509-0.0493i)\ket{01101}+(0.0468+0.1519i)\ket{01110}\\
+&\quad {}-(0.0006+0.0038i)\ket{01111}+(0.1345-0.0848i)\ket{10011}-(0.1587-0.0073i)\ket{10101}\\
+&\quad {}+(0.0046+0.1590i)\ket{10110}+(0.1080-0.1169i)\ket{11001}-(0.1153+0.1101i)\ket{11010}\\
+&\quad {}+(0.0024+0.0031i)\ket{11011}+(0.0457+0.1521i)\ket{11100}-(0.0006+0.0044i)\ket{11101}\\
+&\quad {}+0.8642\ket{11111}
+\end{aligned}\)}\par
+
+\newleaf{GAD: 5 uses, N = 0.5}{book55}\hypertarget{case55}{}
+
+\keyline{GAD \enspace / \enspace System codewords}\section*{5 uses \quad $N=0.5$ \quad $\gamma=0.39169$}
+
+{\small $\ket{D_k}$ sums all weight-$k$ strings with equal, positive amplitudes. Rates are in bits per use. \hfill \hyperlink{conventions}{Notation and index}}\par
+
+\sourcehead{Symmetric FF, 18 parameters}{$R_n=0.0024757353$}{Width 2, seed 74.\quad $(p_1,p_2)=(0.59871,\ 0.40129)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx 0.0671\ket{D_{0}}+0.9967\ket{D_{1}}-0.0393\ket{D_{2}}-0.0176\ket{D_{3}}+0.0114\ket{D_{4}}\\[2pt]
+\ket{c_2}&\approx 0.9964\ket{D_{0}}-0.0682\ket{D_{1}}-0.0429\ket{D_{2}}+0.0257\ket{D_{3}}
+\end{aligned}\)}\par
+
+\sourcehead{Symmetric FF, 74 parameters}{$R_n=0.0027228896$}{Width 6, seed 9.\quad $(p_1,p_2)=(0.53838,\ 0.46162)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx -(0.0075+0.0080i)\ket{D_{0}}-(0.1317+0.0570i)\ket{D_{2}}+0.9896\ket{D_{4}}\\[2pt]
+\ket{c_2}&\approx -(0.4412+0.1910i)\ket{D_{3}}+0.8769\ket{D_{5}}
+\end{aligned}\)}\par
+
+\sourcehead{Bausch--Leditzky, normalized printed ket}{$R_n=0.0013452068$}{Table 7 rate $0.00133930$.\quad $(p_1,p_2)=(0.61064,\ 0.38936)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.5443+0.0452i)\ket{01100}+0.5924\ket{10100}+0.5922\ket{11000}\\[2pt]
+\ket{c_2}&\approx \ket{11100}
+\end{aligned}\)}\par
+
+{\small The printed amplitudes give $+0.00134521$ bits/use after normalization.}\par
+
+\sourcehead{Zhu et al., released circuit ($|R|=2$)}{$R_n=0.0027222010$}{Reported $|R|=2$ rate $0.00272220$.\quad $(p_1,p_2)=(0.53806,\ 0.46194)$}
+
+{\small\(\begin{aligned}[t]
+\ket{c_1}&\approx (0.0298+0.0341i)\ket{00000}+(0.0449-0.0060i)\ket{00011}+(0.0452+0.0025i)\ket{00101}\\
+&\quad {}+0.4428\ket{01001}+(0.0388-0.0243i)\ket{01010}+(0.0427-0.0166i)\ket{01100}\\
+&\quad {}+(0.0097-0.0447i)\ket{01111}+(0.0584+0.4384i)\ket{10001}+(0.0287+0.0347i)\ket{10010}\\
+&\quad {}+(0.0217+0.0395i)\ket{10100}+(0.0449+0.0037i)\ket{10111}+(0.2342+0.3755i)\ket{11000}\\
+&\quad {}+(0.4424+0.0123i)\ket{11011}+(0.4323+0.0948i)\ket{11101}+(0.0429-0.0153i)\ket{11110}\\[2pt]
+\ket{c_2}&\approx (0.1504-0.0245i)\ket{00001}+(0.1271-0.0845i)\ket{01000}-(0.0002+0.1526i)\ket{01011}\\
+&\quad {}+(0.0284-0.1499i)\ket{01101}+(0.0999+0.1141i)\ket{10000}+(0.1503-0.0202i)\ket{10011}\\
+&\quad {}+(0.1514+0.0083i)\ket{10101}+0.8767\ket{11001}+(0.1289-0.0806i)\ket{11010}\\
+&\quad {}+(0.1417-0.0550i)\ket{11100}+(0.0324-0.1485i)\ket{11111}
+\end{aligned}\)}\par
+
+\newleaf{Third Schmidt words of the two dimension-three Zhu circuits}{thirdmark}\hypertarget{thirdwords}{}
+\section*{Third words of the dimension-three Zhu circuits}
+At five uses and $N=0.1$ or $0.3$, the available comparison circuit uses a three-dimensional reference. Its system input is
+\[
+  \rho_A=p_1\ket{c_1}\!\langle c_1|+p_2\ket{c_2}\!\langle c_2|
+        +p_3\ket{c_3}\!\langle c_3|.
+\]
+The setting pages give the first two words. The expressions below complete the decomposition, in the same computational basis and phase convention. Each $\ket{c_3}$ has unit norm before display rounding. Its contribution to the mixture is scaled by $p_3$.
+
+
+\sourcehead{Five uses, $N=0.1$, $\gamma=0.44035$}{$p_3=2.487\times10^{-10}$}{\hyperlink{case51}{First two words and rate}}
+
+{\small\(\begin{aligned}[t]
+\ket{c_3}&\approx (0.1087+0.1103i)\ket{00000}+(0.2026+0.2104i)\ket{00011}-(0.0699-0.2511i)\ket{00100}\\
+&\quad {}+(0.2777+0.0528i)\ket{00111}-(0.0502-0.2114i)\ket{01000}+(0.2811+0.0429i)\ket{01011}\\
+&\quad {}+(0.0953+0.2275i)\ket{01100}+0.5262\ket{01111}-(0.0155+0.0686i)\ket{10000}\\
+&\quad {}-(0.1867-0.0765i)\ket{10011}-(0.1412+0.1089i)\ket{10100}-(0.1766-0.1150i)\ket{10111}\\
+&\quad {}-(0.1212+0.0845i)\ket{11000}-(0.1712-0.1222i)\ket{11011}-(0.1698+0.0739i)\ket{11100}\\
+&\quad {}-(0.2076+0.1089i)\ket{11111}
+\end{aligned}\)}\par
+
+\sourcehead{Five uses, $N=0.3$, $\gamma=0.40102$}{$p_3=5.538\times10^{-8}$}{\hyperlink{case53}{First two words and rate}}
+
+{\small\(\begin{aligned}[t]
+\ket{c_3}&\approx (0.0058-0.0049i)\ket{00001}-(0.0085-0.0028i)\ket{00010}+(0.1677-0.1147i)\ket{00011}\\
+&\quad {}-(0.0167+0.0401i)\ket{00100}+(0.2167+0.0302i)\ket{00101}-(0.1730+0.1332i)\ket{00110}\\
+&\quad {}-(0.3286+0.0509i)\ket{00111}+(0.0143-0.0071i)\ket{01000}+(0.1401+0.0481i)\ket{01001}\\
+&\quad {}-(0.0960+0.1122i)\ket{01010}-(0.3240+0.1290i)\ket{01011}+(0.0253+0.0376i)\ket{01100}\\
+&\quad {}-(0.1372+0.3135i)\ket{01101}-(0.0374-0.3399i)\ket{01110}+0.4156\ket{01111}\\
+&\quad {}+(0.0587-0.0241i)\ket{10001}-(0.0645+0.0079i)\ket{10010}-(0.0102-0.0081i)\ket{10011}\\
+&\quad {}-(0.0300+0.0273i)\ket{10100}-(0.0068-0.0162i)\ket{10101}+(0.0136-0.0104i)\ket{10110}\\
+&\quad {}-(0.2664-0.1029i)\ket{10111}-(0.0326+0.0102i)\ket{11000}-(0.0411-0.0583i)\ket{11001}\\
+&\quad {}+(0.0643-0.0270i)\ket{11010}-(0.0714-0.0614i)\ket{11011}+(0.0114-0.0269i)\ket{11100}\\
+&\quad {}+(0.0171+0.0027i)\ket{11101}-(0.0144+0.0086i)\ket{11110}-(0.1193+0.2194i)\ket{11111}
+\end{aligned}\)}\par
+
+\end{document}

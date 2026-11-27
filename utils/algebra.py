@@ -154,3 +154,101 @@ def inputLabels(m   : int,
 
     return torch.tensor(dRdA_labels, dtype = torch.float64)
 
+
+def schmidt_codewords(psi_RA: torch.Tensor, atol: float | None = None
+                      ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Extract the system codewords and their probabilities from a trained state.
+
+    Args:
+        psi_RA: torch.Tensor [2**m, 2**n] for m reference qubits
+            and n system qubits. psi_RA[r, a] is the amplitude of |r⟩_R |a⟩_A.
+        atol: Optional cutoff for keeping a Schmidt amplitude. By default,
+            amplitudes at numerical precision are treated as zero.
+
+    Returns:
+        k is the number of codewords kept.
+        probabilities: torch.Tensor [k], largest first. probabilities[j] is the weight
+            of codeword j in the system input state before the channel acts.
+        ref_basis: torch.Tensor [2**m, k]. ref_basis[:, i] is the reference
+            state paired with codeword i.
+        words_A: torch.Tensor [k, 2**n]. words_A[i] is codeword i in the
+            computational basis.
+    """
+    if psi_RA.ndim != 2 or not psi_RA.is_complex():
+        raise ValueError("Expected a complex amplitude matrix [2**m, 2**n].")
+    norm = torch.linalg.vector_norm(psi_RA)
+    if not torch.isclose(norm, torch.ones_like(norm), rtol=1e-6, atol=1e-12):
+        raise ValueError("Expected a normalized input state.")
+    ref_basis, singular_values, words_A = torch.linalg.svd(psi_RA.detach(), full_matrices=False)
+    if atol is None:
+        atol = singular_values[0] * max(psi_RA.shape) * torch.finfo(singular_values.dtype).eps
+    elif atol < 0:
+        raise ValueError("atol must be nonnegative.")
+    keep = singular_values > atol
+    # PyTorch returns Vh. Its rows already contain the system ket coefficients.
+    return singular_values[keep].square(), ref_basis[:, keep], words_A[keep]
+
+
+def show_codewords(
+    psi_RA: torch.Tensor,
+    min_probability: float = 1e-6,
+    min_amplitude: float = 0.01,
+
+    perc=6
+) -> list[str]:
+
+    """Display the codewords of a trained state.
+
+    Args:
+        psi_RA: Normalized complex state [2**m, 2**n].
+        min_probability: Show codewords with at least this Schmidt probability.
+        min_amplitude: Show basis strings with amplitude magnitude at least this large.
+    Returns:
+        One LaTeX string per displayed codeword.
+    """
+
+    from IPython.display import Math, display
+
+    probabilities, _, words_A = schmidt_codewords(psi_RA)
+    n = words_A.shape[1].bit_length() - 1
+    latex_words = []
+
+    for j, p in enumerate(probabilities.tolist()):
+        if p < min_probability:
+            continue
+
+        # Choose a global phase that makes the largest amplitude real and positive.
+        word = words_A[j]
+        largest = word[word.abs().argmax()]
+        word = word * (largest.conj() / largest.abs())
+
+        terms = []
+        for index, amplitude in enumerate(word.tolist()):
+            if abs(amplitude) < min_amplitude or amplitude == 0:
+                continue
+
+            bits = format(index, f"0{n}b")  # For three qubits, index 3 gives "011".
+            real, imag = round(amplitude.real, 3), round(amplitude.imag, 3)
+
+            if imag != 0:
+                coefficient = rf"\left({real:g}{imag:+g}i\right)"
+            elif real == 1:
+                coefficient = ""
+            elif real == -1:
+                coefficient = "-"
+            else:
+                coefficient = f"{real:g}"
+
+            terms.append(rf"{coefficient}\lvert {bits}\rangle")
+
+        expression = " + ".join(terms).replace("+ -", "- ")
+        if not expression:
+            expression = r"\text{all amplitudes below display cutoff}"
+
+        latex = rf"\lvert c_{{{j}}}\rangle \approx {expression}"
+        print(f"Codeword {j} has Schmidt probability {p:.6f} ({p:.2%}).")
+        display(Math(latex))
+        latex_words.append(latex)
+
+
+    return latex_words
