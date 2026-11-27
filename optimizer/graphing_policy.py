@@ -1,4 +1,4 @@
-"""Graphing interface; AdamPlotter and PSOPlotter supply backend-specific monitoring."""
+"""Graphing interface; AdamPlotter, BeePlotter, and PSOPlotter supply monitoring."""
 from abc import ABC, abstractmethod
 
 
@@ -28,7 +28,7 @@ class GraphingPolicy(ABC):
         If continuation changed p, the live scores now belong to the new p,
         while that step's record describes the preceding update at the old p.
         Keep those p/CI pairs separate. AdamPlotter captures observed refreshes;
-        PSOPlotter reads both update history and the separate refreshHistory.
+        BeePlotter and PSOPlotter read update history and separate refreshHistory.
 
         Return None; the return value is ignored. Avoid mutating models, cached
         scores, epoch, or history. Exceptions propagate to the training caller.

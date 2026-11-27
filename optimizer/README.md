@@ -4,9 +4,9 @@
 Continuation and graphing are separate policies passed to the optimizer.
 
 **Status:** Adam, Bee, and PSO training/objective refresh, raw-basis RBM
-construction, the shared lifecycle, AdamPlotter, and PSOPlotter are implemented.
+construction, the shared lifecycle, AdamPlotter, BeePlotter, and PSOPlotter are implemented.
 Bee records retained sites and every evaluated candidate; PSO records the full
-swarm each epoch. BeePlotter and continuation policies are pending.
+swarm each epoch. Continuation policies are pending.
 
 ## ProblemConfig
 
@@ -237,7 +237,7 @@ trial_ci = torch.stack([row["evaluations"]["objectives"] for row in history])
 
 This is a usage example, not a tuned RBM configuration. Use your existing
 `computeCI(model)` unchanged. `train()` provides the shared CI/epoch tqdm display.
-Graphing/continuation policy hooks are available; a Bee-specific plotter is pending.
+Graphing/continuation policy hooks are available; BeePlotter is documented below.
 
 ## PSO usage
 
@@ -307,6 +307,187 @@ history = optimizer.train(100, showProgress=True)
   Plot settings reject invalid intervals, non-bool toggles, and an empty panel
   selection. Missing p or an invalid component fails before training when p
   panels are enabled. Other optimizers use their own GraphingPolicy subclasses.
+
+## Bee plotting
+
+```text
+BeePlotConfig = {
+    update_every = 10 : int,             # Redraw interval; >= 1; first/final states also draw.
+    ci_distribution = True : bool,      # Show all evaluated candidates, not just winning sites.
+    site_trajectories = True : bool,     # Retained-site CI curves, colored by site identity.
+    ci_style = "points" | "density",      # Default "points": each marker uses its own site's color.
+    ci_bins = 60 : int,                  # Histogram bins; >= 2.
+    ci_limits = None : (float, float) | None, # Fixed (low, high) CI limits; otherwise automatic.
+    weight_bands = True : bool,          # Mean-weight color / variance thickness panel.
+    best_weight_background = True : bool, # Row colors from historical best_position.
+    weight_population = "candidates" | "sites", # Default "candidates"; explained below.
+    parameter_tensor = None : str | None, # Exact tensor name; None includes all tensors.
+    parameter_range = None : (int, int) | None, # GLOBAL flat [start, stop) range.
+    parameters_per_page = 24 : int | None, # Positive page size; None shows ALL selected coordinates.
+    parameter_page = 0 : int,            # Zero-based; only 0 allowed with None page size.
+    weight_limits = None : (float, float) | None, # Shared mean/best color limits, or auto symmetric.
+    variance_limit = None : float | None, # Full-thickness variance; fixed > 0 or automatic.
+    site_candles = True : bool,          # Third section: persistent site-lineage candle histories.
+    candle_every = 10 : int,             # First/last and epochs divisible by this interval; >= 1.
+    candle_points = True : bool,         # Show every forager score behind each displayed candle.
+    candle_site_ids = None : list[int] | tuple[int, ...] | None, # Lineage anchors; None = initial roots.
+    candle_sites_per_page = None : int | None, # None shows ALL lineages; positive int enables paging.
+    candle_page = 0 : int,               # Zero-based; only 0 when candle_sites_per_page=None.
+    site_distances = False : bool,       # D: current retained-site RMS distance matrix.
+    site_radii = False : bool,           # D: radius versus epoch below the matrix; keeps retired sites.
+    display = True : bool               # False renders/exports without notebook/GUI output.
+}
+```
+
+```python
+from optimizer import BeePlotter
+
+bee_plotter = BeePlotter(
+    update_every=10, parameters_per_page=None, site_candles=True, candle_every=10,
+    site_distances=True, site_radii=True,
+)
+optimizer = generateOptimizer(model, beeConfig, objective=computeCI,
+                              graphingPolicy=bee_plotter)
+history = optimizer.train(100)
+
+# Also works on an existing BeeOptimizer, without training or evaluating CI:
+# optimizer.graphingPolicy = bee_plotter
+# bee_plotter.start(optimizer)
+
+bee_plotter.selectSites([0, 1])  # Show these lineages, including all replacements.
+bee_plotter.selectSites()        # Restore the histories rooted in every initial site.
+bee_plotter.selectParameters(tensor="rbm_am.hidden_bias")
+bee_plotter.selectParameters()   # Restore all selected weights AND biases.
+```
+
+Panel meanings:
+
+- **Whole-swarm CI:** `ci_style="points"` (default) draws EVERY candidate at its
+  own epoch/CI coordinate in its site's color. Foragers inherit the parent site's
+  ID; all candidates in a restart group use the replacement site's new ID; global
+  scouts use their assigned IDs, even if discarded. Colors match site-center
+  curves and candles and do not change when sites change CI rank.
+  `ci_style="density"` restores the blue histogram: intensity is the fraction of
+  that update's candidates in each CI bin, with logarithmic color normalization.
+  Empty bins are white. The density colorbar is shown only in density mode.
+  Histogram statistics (`ciDensity`/`ciBinEdges`/`ciEpochs`) remain available in
+  point mode too. Initial scoring has S candidates; later updates have the recruit/scout budget.
+  Each column uses its OWN count, so changing sample count does not distort fractions.
+  Fixed CI limits hide outside values without renormalizing the visible subset.
+  Colored curves follow retained site IDs through rank changes; missing/dead sites
+  create gaps. The dashed best curve is the historical incumbent. Legend labels
+  identify currently retained sites. Site colors are reused consistently in candles.
+  R markers indicate recorded restarts; S markers indicate scout replacements.
+  These event markers occupy a strip at the top of the axes, not a CI measurement.
+- **Weights:** `weight_population="candidates"` computes mean and population
+  variance across every model evaluated during that update, including scouts and
+  restart trials. `"sites"` uses the retained search centers instead. Each parameter
+  row uses the same mean/variance/best encoding as PSO: diverging color for mean,
+  linear band thickness for variance, optional background from the incumbent at
+  that epoch. Mean and background share ONE color scale. Zero variance is a thin
+  line; explicit variance_limit caps thickness without changing recorded values.
+  Automatic scales cover all filtered coordinates, including hidden pages.
+- **Candles (A):** each panel is a persistent search history rooted in one
+  initial site. It keeps ALL earlier site segments when that site is replaced.
+  A new member gets its own color in the SAME panel; the initial site's foragers
+  remain visible even if a scout replaced it during the first update.
+  Each box still summarizes ONE site's local foragers in ONE update:
+  box=25th-75th percentiles, bar=median, diamond=mean, whiskers=min/max, faint
+  points=individual scores. The dashed center segments include the initial center,
+  local improvements, final local searches before displacement, and scored replacement
+  centers. Segments do not interpolate across different site IDs or p versions.
+  R marks a restart at its actual epoch. S marks a replacement by a global scout.
+  Initial/scout/restart/refresh scores never become local-forager candles; an event
+  can therefore have a center marker without a local candle at that epoch.
+  Candle limits cover the full displayed lineages unless ci_limits is fixed.
+  Panels use up to three columns.
+- **Site geometry (D):** `site_distances=True` shows the latest retained centers'
+  distance matrix. Each entry is `sqrt(mean((weights_i - weights_j)**2))`, using
+  ALL flattened model parameters, including biases. Parameter filters/pages and
+  candle selection do not change this calculation. Rows/columns follow initial
+  lineage order, with current site IDs and matching identity colors, so a CI-rank
+  change does not shuffle them. Zero means identical parameters; the diagonal is
+  zero. The color scale covers all recorded distances in this run, rather than
+  resetting at each redraw. Entries are labeled numerically for up to 12 sites.
+  `site_radii=True` adds a compact radius-versus-epoch plot beneath the matrix.
+  The radius is the optimizer's recorded per-coordinate neighborhood half-width
+  in parameter units, before clipping the search box to the parameter bounds.
+  It is NOT a CI variance or center-distance measurement. Each site has its own
+  colored step curve; retired sites stay visible, and R/S mark restart/scout
+  replacement epochs. The legend names current sites. Positive radii use a log
+  axis; if any recorded radius is zero, the labeled axis uses a linear scale so
+  zeros remain visible. These two panels are independent and disabled by default
+  in BeePlotter; the Playground demo enables both. They share `update_every`.
+
+Timing and selection cases:
+
+```text
+update_every=k       -> redraw on epoch 1, multiples of k, and final state; collect EVERY epoch.
+candle_every=k       -> show EACH member's first/last local update and epochs divisible by k.
+                        Each candle uses only that update: no pooling across time.
+candle_site_ids=None -> stable panels rooted in the initial site IDs; retain all replacements.
+candle_sites_per_page=None -> show ALL selected lineages together on page 0.
+Explicit IDs         -> nonempty distinct nonnegative Python ints; display in supplied order.
+Known member ID      -> show its entire lineage, including ancestors and later replacements.
+Future/unused ID     -> show "No local forager samples yet" until a search history is known.
+selectSites(..., page=j) -> redraw the requested site page; no training or objective evaluation.
+parameters_per_page=None -> show every filtered weight and bias on page 0.
+Bad page/name/range  -> reject without changing the previous view.
+```
+
+The monitor copies plot-only CPU data into `records`; it does not retain an
+additional full candidate-weight history. `candidate_objectives` holds the scored
+population, and `candidate_site_ids` pairs each score with its own identity; `site_ids`/`site_objectives` hold retained centers; `foragers` maps parent
+IDs to local CI samples; parameter_mean/variance follow weight_population.
+`restart_links` retains each restart group's old/new IDs and its winning CI.
+`candleData[id]` exposes every local update's site ID, raw scores, sample count,
+quartiles, mean, extrema, center, epoch, p, and objective version.
+`siteLineages[root]` lists ALL chronological member IDs; `siteToLineage[id]` gives
+that site's root. These derived histories and event lists refresh on redraw;
+records still collect every epoch independently of the redraw interval. `lineageEvents` contains epoch/p/version, lineage_id,
+old_site_id/new_site_id, old_ci/new_ci, kind, relationship, and retained status.
+`candleArtists[anchor]` exposes the last-rendered candle objects plus the site_ids
+and epochs corresponding to its boxes. `axes` contains `ci`, `weight_bands`,
+`site_distances`, `site_radii`, and a `site_candles` mapping from displayed anchor
+ID to axis when those panels are on. With geometry enabled, every `records` entry
+also stores `site_distances` [S,S] and/or `neighborhood_radii` [S], in that row's
+`site_ids` order. No additional full position history is copied. `siteDistances`
+and `distanceSiteIds` expose the last-rendered matrix and its displayed ID order;
+`radiusData[id]` retains each site's epoch/p/objective_version/radius points.
+These derived geometry fields refresh on redraw; raw records collect every epoch.
+By default anchors are the initial root IDs; they never switch to the latest site IDs.
+`ciDensity`, `ciBinEdges`, `ciEpochs`, parameterInfo, visibleParameters, pageCount,
+visibleSites, sitePageCount, weightLimits, varianceLimit, figure, and renderCount
+are available for inspection. Disabled weight/candle panels skip their data copies.
+
+Restart links follow the actual parent IDs stored by the optimizer. A global
+scout is independently sampled and has no search parent. When several scouts
+replace sites at once, incoming scout IDs fill vacant display histories in
+ascending root/new-site ID order. Such events explicitly use
+`kind="scout_replacement", relationship="display_slot"`; they do not claim that
+the scout inherited the old site's weights. Restart events use
+`kind="restart", relationship="restart_parent"`. If a restart's winner is discarded
+by a scout in the same update, BOTH events and the intermediate member remain in
+the lineage. An objective refresh changes CI/rank without creating either event.
+The reconstruction in `bee_lineage.py` reads existing saved history; it performs
+no optimizer update or objective evaluation.
+
+After an objective refresh, only retained sites have fresh candidate CI. The
+latest density/weight column uses those rescored sites, excluding the separate
+incumbent rescore. A cached initialState after pre-training refresh also uses site
+scores. Old update records remain available. CI and candle-center curves break
+between objective versions; the main panel marks the new p. Old-p trial values
+are never displayed as though rescored at the new p. Candles retain their own
+update's recorded p/version and do not treat a refresh as an optimization step.
+
+The figure uses one notebook display ID alongside tqdm. Repeated train() calls,
+parameter/site selections, and attaching existing history reuse the same monitor.
+A different optimizer resets its plotting data. Panel toggles require bool;
+intervals/pages require Python ints excluding bool; IDs and limits are validated.
+Invalid types/ranges raise TypeError/ValueError; model-dependent parameter filters
+and page bounds are checked before the first training update. At least one panel
+must be enabled. Plotting performs no objective call, backward, optimizer update,
+or random sampling.
 
 ## PSO plotting
 
@@ -771,7 +952,7 @@ GraphingPolicy.finish(optimizer) -> None
     Finalize the display; default no-op. Tolerate partial setup.
 ```
 
-Both policies are optional. AdamPlotter and PSOPlotter implement the plot toggles
+Both policies are optional. AdamPlotter, BeePlotter, and PSOPlotter implement the plot toggles
 and refresh intervals above. Continuation rules, tuning targets, FF/Schmidt
 construction, and channel integration remain deferred. The legacy CITrainer stays
 separate from this interface.
