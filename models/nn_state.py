@@ -3,20 +3,25 @@ import torch
 from copy import deepcopy
 
 import qucumber.utils.unitaries as unitaries
-from qucumber.nn_states import ComplexWaveFunction
+from qucumber.nn_states import ComplexWaveFunction, PositiveWaveFunction
 
 from utils.algebra import inputLabels
+from utils import ff_state
 
 class Model():
     """Construct a neural quantum state from a problem configuration.
 
-    The current constructor supports raw-basis QuCumber RBM only. Parameter
-    operations are generic: a future model type supplies its own self.params.
+    The current constructor supports QuCumber RBM and FF models in the raw and
+    Schmidt bases. Parameter operations are generic: a future model type supplies
+    its own self.params.
 
     Attributes:
         problemConfig: Deep copy of the input config; RBM modelSpec contains nh.
         labels: Encoded basis labels of shape [dR**m, dA**n, encoding_width].
-        model: Underlying neural model (currently a QuCumber ComplexWaveFunction).
+            This is the raw basis. Schmidt labels have shape [dA**n, encoding_width],
+            with one label per matching reference and system string.
+        model: Underlying neural model (a QuCumber ComplexWaveFunction for raw RBM,
+            a PositiveWaveFunction for Schmidt RBM, or a feed-forward network for FF).
         nv: RBM visible-node count, equal to encoding_width.
         params: Actual parameter objects, in amplitude-then-phase network order.
             Within each network, order follows that network's parameters().
@@ -41,7 +46,7 @@ class Model():
             modelSpec: Any,                       # FF layers or RBM hidden count.
         }
 
-        Currently supports raw RBM, with modelSpec={"nh": positive_int}.
+        Currently supports raw and Schmidt RBM, with modelSpec={"nh": positive_int}.
         Legacy nh is accepted when modelSpec is absent/None. Equal counts are
         accepted; conflicting counts raise ValueError. A missing, boolean, float,
         or nonpositive selected count raises ValueError; only Python int is accepted.
@@ -49,13 +54,18 @@ class Model():
         """
         self.problemConfig = deepcopy(problemConfig)
         problemConfig = self.problemConfig
-        if problemConfig.get('basisType', 'raw') != 'raw':
-            raise NotImplementedError('Only raw-basis state construction is implemented yet.')
-
-        # TODO allow for Schmidt
-        self.labels =  inputLabels(m = problemConfig['m'],          n = problemConfig['n'],
-                                   dR = problemConfig.get('dR', 2), dA = problemConfig.get('dA', 2),
-                                   encoding = problemConfig['encoding'])
+        basis = problemConfig.get('basisType', 'raw')
+        m, n = problemConfig['m'], problemConfig['n']
+        dR, dA = problemConfig.get('dR', 2), problemConfig.get('dA', 2)
+        if basis == 'raw':
+            self.labels = inputLabels(m, n, dR, dA, problemConfig['encoding'])
+        elif basis == 'schmidt':
+            if m != n or dR != dA:
+                raise ValueError('Schmidt labels require matching reference and system registers.')
+            # Each system string labels one matching pair |a>_R |a>_A.
+            self.labels = inputLabels(0, n, dR, dA, problemConfig['encoding'])[0]
+        else:
+            raise ValueError(f"Unknown basisType {basis!r}. Choose 'raw' or 'schmidt'.")
 
         if problemConfig['modelType'] == 'RBM':
             modelSpec = problemConfig.get('modelSpec')
@@ -71,10 +81,13 @@ class Model():
             unitary_dict = unitaries.create_dict()
 
             self.nv = self.labels.shape[-1]
-            self.model = ComplexWaveFunction(
-                num_visible = self.nv, num_hidden = nh,
-                unitary_dict = unitary_dict, gpu = False # TODO ,maybe this should be config as well
-            )
+            if basis == 'schmidt':
+                self.model = PositiveWaveFunction(num_visible=self.nv, num_hidden=nh, gpu=False)
+            else:
+                self.model = ComplexWaveFunction(
+                    num_visible = self.nv, num_hidden = nh,
+                    unitary_dict = unitary_dict, gpu = False # TODO ,maybe this should be config as well
+                )
             self.parameterModules = [getattr(self.model, name) for name in self.model.networks]
             # References to the actual tensors, ordered amplitude then phase.
             self.params = [
@@ -87,8 +100,19 @@ class Model():
                 for network in self.model.networks
                 for name, _ in getattr(self.model, network).named_parameters()
             ]
+
+        elif problemConfig['modelType'] == 'FF':
+            spec = problemConfig['modelSpec']
+            if isinstance(spec, (list, tuple)):
+                spec = {'hidden_layers': spec}
+            self.nv = self.labels.shape[-1]
+            self.model = ff_state.make_ff(self.nv, state_structure=basis, **spec)
+            self.parameterModules = [self.model]
+            self.params = list(self.model.parameters())
+            self.parameterNames = [name for name, _ in self.model.named_parameters()]
+
         else:
-            raise NotImplementedError('Only the RBM model constructor is implemented yet.')
+            raise ValueError("modelType must be 'RBM' or 'FF'.")
 
         self.num_parameters = sum(parameter.numel() for parameter in self.params)
         return
@@ -98,18 +122,23 @@ class Model():
 
         Evaluate the saved basis labels using current parameters and divide by the
         global amplitude norm. This returns a pure-state amplitude tensor, not a
-        density matrix or a CI value. A non-RBM modelType raises NotImplementedError.
+        density matrix or a CI value. An unknown modelType raises ValueError.
         Numerical overflow/invalid normalization is not checked; nonfinite values
         and underlying model exceptions are not intercepted by this wrapper.
         """
         if self.problemConfig['modelType'] == 'RBM':
             output = self.model.psi(self.labels)
+            if self.problemConfig.get('basisType') == 'schmidt':
+                output = torch.diag_embed(output)
             outputs_as_complex = torch.view_as_complex( output.permute((1, 2, 0) ).contiguous() )
             psi_RA = outputs_as_complex / torch.linalg.norm(outputs_as_complex)
             return psi_RA
-        
+
+        if self.problemConfig['modelType'] == 'FF':
+            return ff_state.getState(self.model, self.labels)
+
         else:
-            raise NotImplementedError('Only the RBM state construction is implemented yet.')
+            raise ValueError("modelType must be 'RBM' or 'FF'.")
 
     def getParams(self):
         """Return self.params itself, containing live parameter references.
