@@ -8,6 +8,9 @@ import torch
 
 from .graphing_policy import GraphingPolicy
 from .bee_lineage import trace_site_lineages
+from .continuation_plots import (draw_ci_vs_p, draw_p_vs_epoch, merge_p_records,
+                                 select_p, summary_records, validate_p_component,
+                                 ci_zero_line, style_ci_zoom, validate_zoom_limits)
 
 
 class BeePlotter(GraphingPolicy):
@@ -27,6 +30,7 @@ class BeePlotter(GraphingPolicy):
     but are not mixed into a site's local-forager candles.
 
     records: independent CPU plotting snapshots of initial/update/refresh events.
+    pRecords: merged best-CI/p observations, including saved continuation summaries.
     ciDensity/ciBinEdges/ciEpochs: fractions per CI bin and their coordinates.
     candleData: all per-site/per-update statistics and raw local CI samples.
     siteLineages/siteToLineage: root -> member IDs / member ID -> root.
@@ -43,6 +47,8 @@ class BeePlotter(GraphingPolicy):
 
     def __init__(self, *, update_every=10, ci_distribution=True, site_trajectories=True,
                  ci_style='points', ci_bins=60, ci_limits=None, weight_bands=True,
+                 ci_vs_p=False, p_vs_epoch=False, p_component=None,
+                 zoomed_in=False, zoom_ci_limits=(-1e-5, 1e-5),
                  best_weight_background=True, weight_population='candidates',
                  parameter_tensor=None, parameter_range=None,
                  parameters_per_page=24, parameter_page=0,
@@ -60,6 +66,15 @@ class BeePlotter(GraphingPolicy):
             ID, restart groups their new site ID, and scouts their assigned ID.
             Marker colors match site-center curves and candle panels.
         site_trajectories: overlay colored retained-site CI curves on the main panel.
+        ci_vs_p: show all recorded candidate CI at their actual p, in site colors,
+            with best-CI training segments, explicit p changes and a latest star.
+        p_vs_epoch: show the recorded p schedule. Both default False, require
+            scalar p or p_component, and share update_every. ci_limits applies
+            to both CI panels. Plotting performs no additional CI evaluations.
+        zoomed_in: add a thin near-zero copy below the main CI-vs-epoch and CI-vs-p
+            panels when enabled. Uses the SAME samples, site colors and markers.
+            zoom_ci_limits defaults to (-1e-5, 1e-5); it must be a finite ordered
+            CI interval containing zero. Defaults to False; no extra CI evaluations.
         ci_bins: integer >=2; ci_limits: fixed (low, high), or None for automatic.
         weight_bands: enable the PSO-style parameter panel.
         best_weight_background: color rows by the historical incumbent at each epoch.
@@ -105,11 +120,12 @@ class BeePlotter(GraphingPolicy):
         elif parameter_page != 0:
             raise ValueError('parameter_page must be 0 when parameters_per_page=None.')
         for value in (ci_distribution, site_trajectories, weight_bands, best_weight_background,
-                      site_candles, candle_points, site_distances, site_radii, display):
+                      site_candles, candle_points, site_distances, site_radii, ci_vs_p, p_vs_epoch,
+                      zoomed_in, display):
             if not isinstance(value, bool):
                 raise TypeError('Panel toggles, candle_points, and display must be bool.')
         if not any((ci_distribution, site_trajectories, weight_bands, site_candles,
-                    site_distances, site_radii)):
+                    site_distances, site_radii, ci_vs_p, p_vs_epoch)):
             raise ValueError('Enable at least one Bee plot panel.')
         if not isinstance(ci_style, str):
             raise TypeError('ci_style must be a string.')
@@ -120,6 +136,11 @@ class BeePlotter(GraphingPolicy):
         if weight_population not in ('candidates', 'sites'):
             raise ValueError("weight_population must be 'candidates' or 'sites'.")
         self._validate_selection(parameter_tensor, parameter_range)
+        validate_p_component(p_component)
+        self.zoomed_in = zoomed_in
+        self.zoom_ci_limits = validate_zoom_limits(zoom_ci_limits)
+        self.ci_vs_p, self.p_vs_epoch, self.p_component = ci_vs_p, p_vs_epoch, p_component
+        self.pRecords, self._summary_records, self._summary_index = [], [], 0
         self._validate_site_ids(candle_site_ids)
         if variance_limit is not None:
             if isinstance(variance_limit, bool) or not isinstance(variance_limit, Real):
@@ -259,6 +280,8 @@ class BeePlotter(GraphingPolicy):
             return
         if optimizer.optimConfig.get('optimizerType') != 'Bee' or not hasattr(optimizer, 'refreshHistory'):
             raise TypeError('BeePlotter requires BeeOptimizer.')
+        if self.ci_vs_p or self.p_vs_epoch:
+            select_p(getattr(optimizer.model, 'problemConfig', {}).get('p'), self.p_component)
         info = deepcopy(optimizer.parameterInfo)
         selected, visible = self._selection(info, self.parameter_tensor,
                                             self.parameter_range, self.parameter_page)
@@ -270,6 +293,7 @@ class BeePlotter(GraphingPolicy):
         self.parameterInfo, self._selected, self.visibleParameters = info, selected, visible
         self._current_site_ids, self._site_selection, self.visibleSites = current, site_selection, visible_sites
         self.records, self.candleData, self.candleArtists, self.siteColors = [], {}, {}, {}
+        self.pRecords, self._summary_records, self._summary_index = [], [], 0
         self._initial_site_ids = sorted(initial_ids)
         self._update_lineages()
         self._history_index, self._refresh_index, self._initial_seen = 0, 0, False
@@ -351,6 +375,12 @@ class BeePlotter(GraphingPolicy):
         self._current_site_ids = optimizer.siteIds.tolist()
         self._site_selection, self.visibleSites = self._site_selection_for(
             self._initial_site_ids, self.candle_site_ids, self.candle_page)
+        if self.ci_vs_p or self.p_vs_epoch:
+            history = getattr(optimizer, 'continuationHistory', ())
+            summaries = summary_records(history[self._summary_index:])
+            self._summary_records.extend(summaries)
+            self._summary_index = len(history)
+            self._dirty = self._dirty or bool(summaries)
 
     def _update_lineages(self):
         """Reconstruct all replacement relationships, including retired histories."""
@@ -415,6 +445,14 @@ class BeePlotter(GraphingPolicy):
     def _ensure_layout(self):
         """Arrange CI, weights, candles, then D's matrix and compact radius timeline."""
         heights = [3.3] if self.ci_distribution or self.site_trajectories else []
+        if heights and self.zoomed_in:
+            heights.append(1.3)
+        if self.ci_vs_p:
+            heights.append(3.3)
+            if self.zoomed_in:
+                heights.append(1.3)
+        if self.p_vs_epoch:
+            heights.append(2.0)
         if self.weight_bands:
             heights.extend([max(2.4, .19*len(self.visibleParameters)), .55])
         if self.site_candles:
@@ -424,7 +462,8 @@ class BeePlotter(GraphingPolicy):
         if self.site_radii:
             heights.append(2.0)
         key = (self.ci_distribution or self.site_trajectories, self.weight_bands,
-               self.site_candles, len(self.visibleSites), self.site_distances, self.site_radii)
+               self.site_candles, len(self.visibleSites), self.site_distances, self.site_radii,
+               self.ci_vs_p, self.p_vs_epoch, self.zoomed_in)
         self.figure.set_size_inches(11.5, sum(heights), forward=True)
         if key != self._layout_key:
             self.figure.clear()
@@ -436,6 +475,16 @@ class BeePlotter(GraphingPolicy):
                 self.axes['ci'] = self.figure.add_subplot(self._grid[row, 0])
                 self._colorbar_axes['ci'] = self.figure.add_subplot(self._grid[row, 1])
                 row += 1
+                if self.zoomed_in:
+                    self.axes['ci_zoom'] = self.figure.add_subplot(self._grid[row, 0], sharex=self.axes['ci'])
+                    row += 1
+            for name, enabled in [('ci_vs_p', self.ci_vs_p), ('p_vs_epoch', self.p_vs_epoch)]:
+                if enabled:
+                    self.axes[name] = self.figure.add_subplot(self._grid[row, 0])
+                    row += 1
+                    if name == 'ci_vs_p' and self.zoomed_in:
+                        self.axes[name+'_zoom'] = self.figure.add_subplot(self._grid[row, 0], sharex=self.axes[name])
+                        row += 1
             if self.weight_bands:
                 self.axes['weight_bands'] = self.figure.add_subplot(self._grid[row, 0])
                 self._colorbar_axes['weight_bands'] = self.figure.add_subplot(self._grid[row, 1])
@@ -471,21 +520,43 @@ class BeePlotter(GraphingPolicy):
         self._update_lineages()
         self._ensure_layout()
         latest = self._latest_rows()
-        for name in ('ci', 'weight_bands'):
+        if self.ci_vs_p or self.p_vs_epoch:
+            self.pRecords = merge_p_records(self.records, self._summary_records)
+        for name in ('ci', 'ci_vs_p', 'p_vs_epoch', 'weight_bands'):
             if name not in self.axes:
                 continue
             axis = self.axes[name]
             axis.clear()
             if name == 'ci':
                 self._draw_ci(axis, latest)
+            elif name == 'ci_vs_p':
+                draw_ci_vs_p(axis, self.pRecords, component=self.p_component, population=self.records,
+                             sample_key='candidate_objectives', sample_ids_key='candidate_site_ids',
+                             site_color=self._site_color, ci_limits=self.ci_limits)
+            elif name == 'p_vs_epoch':
+                draw_p_vs_epoch(axis, self.pRecords, component=self.p_component)
             else:
                 self._draw_weights(axis, latest)
                 axis.set_title(f"{self.weight_population.capitalize()}: mean / variance; best weights in background"
                                if self.best_weight_background else f'{self.weight_population.capitalize()}: mean / variance')
                 axis.set_title(axis.get_title()+f' · page {self.parameter_page+1}/{self.pageCount}')
-            axis.set_xlim(-.5, max(.5, self._epoch+.5))
-            axis.set_xlabel('Epoch')
-            axis.xaxis.set_major_locator(MaxNLocator(integer=True))
+            if name != 'ci_vs_p':
+                axis.set_xlim(-.5, max(.5, self._epoch+.5))
+                axis.set_xlabel('Epoch')
+                axis.xaxis.set_major_locator(MaxNLocator(integer=True))
+        for name in ('ci', 'ci_vs_p'):
+            if name+'_zoom' not in self.axes:
+                continue
+            axis = self.axes[name+'_zoom']
+            axis.clear()
+            if name == 'ci':
+                self._draw_ci(axis, latest, colorbar=False)
+            else:
+                draw_ci_vs_p(axis, self.pRecords, component=self.p_component, population=self.records,
+                             sample_key='candidate_objectives', sample_ids_key='candidate_site_ids',
+                             site_color=self._site_color, ci_limits=self.ci_limits)
+            axis.set_xlim(self.axes[name].get_xlim())
+            style_ci_zoom(axis, self.zoom_ci_limits)
         if self.site_candles:
             self._draw_candles()
         if self.site_distances:
@@ -574,15 +645,17 @@ class BeePlotter(GraphingPolicy):
             self.siteColors[site_id] = hsv_to_rgb(hue, .65, .78)
         return self.siteColors[site_id]
 
-    def _draw_ci(self, axis, latest):
-        """Show candidates by site color or density; retain exact histogram statistics."""
+    def _draw_ci(self, axis, latest, *, colorbar=True):
+        """Show candidates/centers; the zoom uses colorbar=False to retain the main scale."""
         import matplotlib.pyplot as plt
         from matplotlib.colors import LinearSegmentedColormap, LogNorm, Normalize
         axis.set(title='Whole-swarm CI distribution, sites, and best CI', ylabel='CI (bits)')
-        self._colorbar_axes['ci'].set_visible(
-            self.ci_distribution and self.ci_style == 'density' and bool(latest))
+        if colorbar:
+            self._colorbar_axes['ci'].set_visible(
+                self.ci_distribution and self.ci_style == 'density' and bool(latest))
         if not latest:
             axis.text(.5, .5, 'No CI samples yet', ha='center', transform=axis.transAxes)
+            ci_zero_line(axis, include_zero=self.ci_limits is None)
             return
         values = torch.cat([row['candidate_objectives'] for row in self.records] +
                            [row['site_objectives'] for row in self.records] +
@@ -605,7 +678,8 @@ class BeePlotter(GraphingPolicy):
                 colors = self.ciDensity.T.masked_fill(self.ciDensity.T == 0, float('nan'))
                 image = axis.pcolormesh(edges.numpy(), self.ciBinEdges.numpy(), colors.numpy(),
                                         shading='flat', cmap=cmap, norm=norm, rasterized=True)
-                self._colorbar('ci', image, 'Candidate fraction per CI bin')
+                if colorbar:
+                    self._colorbar('ci', image, 'Candidate fraction per CI bin')
             else:
                 self._draw_candidate_points(axis, latest)
         if self.site_trajectories:
@@ -638,6 +712,7 @@ class BeePlotter(GraphingPolicy):
         axis.plot(epochs, best, color='#222222', linestyle='--', linewidth=1.6, label='Best CI', zorder=5)
         self._draw_lineage_events(axis, self.lineageEvents)
         axis.set_ylim(low, high)
+        ci_zero_line(axis, include_zero=self.ci_limits is None)
         axis.legend(loc='best', fontsize=8, ncol=min(3, len(self._current_site_ids)+1))
         axis.grid(alpha=.12)
 
@@ -910,6 +985,7 @@ class BeePlotter(GraphingPolicy):
             self._draw_center_history(axis, members, histories)
             events = [event for event in self.lineageEvents if event['lineage_id'] == root]
             self._draw_lineage_events(axis, events, legend=False)
+            ci_zero_line(axis, include_zero=self.ci_limits is None)
             axis.grid(axis='y', alpha=.15)
 
         if self.visibleSites:

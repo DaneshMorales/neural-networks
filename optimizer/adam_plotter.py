@@ -1,10 +1,12 @@
 """Read-only Adam monitoring: CI curves and per-parameter gradient heatmaps."""
-from math import isfinite
 import weakref
 
 import torch
 
 from .graphing_policy import GraphingPolicy
+from .continuation_plots import (draw_ci_vs_p, draw_p_vs_epoch, merge_p_records,
+                                 select_p, summary_records, validate_p_component,
+                                 ci_zero_line, style_ci_zoom, validate_zoom_limits)
 
 
 class AdamPlotter(GraphingPolicy):
@@ -17,6 +19,7 @@ class AdamPlotter(GraphingPolicy):
     output while retaining the figure for inspection/export.
 
     records: numeric update/observed-refresh points, including their actual p.
+    pRecords: merged best-CI observations, including saved post-p-step summaries.
     gradientHistory: detached CPU vectors; gradientEpochs identifies their updates.
     parameterInfo: tensor names/shapes and flattened [start, stop) ranges.
     figure/axes: Matplotlib objects, created on first use. Gradient colors are
@@ -25,6 +28,7 @@ class AdamPlotter(GraphingPolicy):
 
     def __init__(self, *, update_every=10, gradient_every=1, ci_vs_epoch=True,
                  gradient_heatmap=True, ci_vs_p=False, p_vs_epoch=False,
+                 zoomed_in=False, zoom_ci_limits=(-1e-5, 1e-5),
                  gradient_mode='magnitude', gradient_scale='log', p_component=None,
                  display=True):
         """Configure panels and sampling; reject invalid settings before training.
@@ -34,21 +38,27 @@ class AdamPlotter(GraphingPolicy):
         parameters only). gradient_scale: log or linear; signed/log is symmetric
         log. p panels require scalar model.problemConfig['p'], or p_component
         selecting a tuple/vector entry. display=False is useful for saved plots.
+        CI vs p shows best CI at each recorded p: blue within-p training, orange
+        p-change links/triangles, latest best as a star. pRecords can reconstruct
+        earlier policy-driven p changes when attaching after training.
+        zoomed_in: add a thin copy below each enabled CI plot, sharing its x axis
+            and markers. zoom_ci_limits sets the finite near-zero CI interval;
+            default (-1e-5, 1e-5), must contain zero. No extra CI evaluations.
         """
         for name, value in [('update_every', update_every), ('gradient_every', gradient_every)]:
             if isinstance(value, bool) or not isinstance(value, int) or value < 1:
                 raise ValueError(f'{name} must be a positive integer.')
         panels = dict(ci_vs_epoch=ci_vs_epoch, gradient_heatmap=gradient_heatmap,
                       ci_vs_p=ci_vs_p, p_vs_epoch=p_vs_epoch)
-        if any(not isinstance(value, bool) for value in [*panels.values(), display]):
+        if any(not isinstance(value, bool) for value in [*panels.values(), zoomed_in, display]):
             raise TypeError('Panel settings and display must be bool.')
         if not any(panels.values()):
             raise ValueError('Enable at least one plot panel.')
         if gradient_mode not in ('magnitude', 'signed') or gradient_scale not in ('log', 'linear'):
             raise ValueError('Use gradient_mode=magnitude/signed and gradient_scale=log/linear.')
-        if p_component is not None and (isinstance(p_component, bool)
-                                        or not isinstance(p_component, int) or p_component < 0):
-            raise ValueError('p_component must be a nonnegative integer or None.')
+        validate_p_component(p_component)
+        self.zoomed_in = zoomed_in
+        self.zoom_ci_limits = validate_zoom_limits(zoom_ci_limits)
         self.update_every, self.gradient_every = update_every, gradient_every
         self.panels = {name: enabled for name, enabled in panels.items() if enabled}
         self.gradient_mode, self.gradient_scale = gradient_mode, gradient_scale
@@ -58,6 +68,7 @@ class AdamPlotter(GraphingPolicy):
         self.renderCount = 0
         self._optimizer = None
         self._history_index, self._observed_version = 0, 0
+        self.pRecords, self._summary_records, self._summary_index = [], [], 0
         self._dirty, self._last_render_epoch = False, None
         self._handle, self._colorbar, self._colorbar_axis = None, None, None
         self._inline = False
@@ -118,6 +129,7 @@ class AdamPlotter(GraphingPolicy):
         self._gradient_dtype = torch.complex128 if any(p.is_complex() for p in parameters) else torch.float64
         self.records, self.gradientHistory, self.gradientEpochs = [], [], []
         self._history_index, self._observed_version = 0, 0
+        self.pRecords, self._summary_records, self._summary_index = [], [], 0
         self._last_render_epoch, self._dirty, self.renderCount = None, True, 0
         self._handle = None
         self._ensure_figure()
@@ -153,6 +165,12 @@ class AdamPlotter(GraphingPolicy):
                                      best_objective=optimizer.bestValue, event='refresh'))
             self._observed_version = optimizer.objectiveVersion
             self._dirty = True
+        if 'ci_vs_p' in self.panels or 'p_vs_epoch' in self.panels:
+            history = getattr(optimizer, 'continuationHistory', ())
+            incoming = summary_records(history[self._summary_index:])
+            self._summary_records.extend(incoming)
+            self._summary_index = len(history)
+            self._dirty = self._dirty or bool(incoming)
         if 'gradient_heatmap' not in self.panels or optimizer.epoch % self.gradient_every:
             return
         if optimizer.lastGradients is None or (self.gradientEpochs and self.gradientEpochs[-1] == optimizer.epoch):
@@ -171,22 +189,7 @@ class AdamPlotter(GraphingPolicy):
 
     def _select_p(self, value, allow_missing=False):
         """Select a finite scalar p; vector/tuple p requires an explicit component."""
-        if value is None:
-            if allow_missing:
-                return float('nan')
-            raise ValueError("p panels require model.problemConfig['p'].")
-        if isinstance(value, torch.Tensor):
-            value = value.detach().cpu().tolist()
-        if isinstance(value, (tuple, list)):
-            if self.p_component is None or self.p_component >= len(value):
-                raise ValueError('Choose a valid p_component for tuple/vector p.')
-            value = value[self.p_component]
-        elif self.p_component not in (None, 0):
-            raise ValueError('Scalar p has only component 0.')
-        value = float(value)
-        if not isfinite(value):
-            raise ValueError('p must be finite for plotting.')
-        return value
+        return select_p(value, self.p_component, allow_missing=allow_missing)
 
     def _ensure_figure(self):
         """Create one figure; notebook display updates reuse a single display id."""
@@ -205,11 +208,17 @@ class AdamPlotter(GraphingPolicy):
         self._gui = not self._inline and 'inline' not in backend and backend not in (
             'agg', 'pdf', 'ps', 'svg', 'pgf', 'cairo', 'template')
         columns = 2 if 'gradient_heatmap' in self.panels else 1
-        self.figure = plt.figure(figsize=(11, 3.2 * len(self.panels)), constrained_layout=True)
-        grid = self.figure.add_gridspec(len(self.panels), columns,
+        rows = []
+        for name in self.panels:
+            rows.append((name, 3.2))
+            if self.zoomed_in and name in ('ci_vs_epoch', 'ci_vs_p'):
+                rows.append((name+'_zoom', 1.3))
+        self.figure = plt.figure(figsize=(11, sum(height for _, height in rows)), constrained_layout=True)
+        grid = self.figure.add_gridspec(len(rows), columns, height_ratios=[height for _, height in rows],
                                        width_ratios=[1, 0.035] if columns == 2 else [1])
-        for index, name in enumerate(self.panels):
-            self.axes[name] = self.figure.add_subplot(grid[index, 0])
+        for index, (name, _) in enumerate(rows):
+            parent = self.axes[name[:-5]] if name.endswith('_zoom') else None
+            self.axes[name] = self.figure.add_subplot(grid[index, 0], sharex=parent)
             if name == 'gradient_heatmap':
                 self._colorbar_axis = self.figure.add_subplot(grid[index, 1])
         if self._inline:
@@ -221,7 +230,7 @@ class AdamPlotter(GraphingPolicy):
             first = self.records[0]
             return [dict(epoch=first['epoch'] - 1, p=first.get('p'),
                          objective=first['objective_before'], best_objective=first['objective_before'],
-                         objective_version=first['objective_version'])] + self.records
+                         objective_version=first['objective_version'], event='initial')] + self.records
         return self.records
 
     def _series(self, x_name, y_name, break_versions=False):
@@ -241,31 +250,49 @@ class AdamPlotter(GraphingPolicy):
         if not self._dirty:
             return
         from matplotlib.ticker import MaxNLocator
+        if 'ci_vs_p' in self.panels or 'p_vs_epoch' in self.panels:
+            self.pRecords = merge_p_records(self._points(), self._summary_records)
         for name, axis in self.axes.items():
+            if name.endswith('_zoom'):
+                continue
             axis.clear()
             if name == 'gradient_heatmap':
                 self._draw_gradients(axis)
+            elif name == 'ci_vs_p':
+                draw_ci_vs_p(axis, self.pRecords, component=self.p_component)
             elif name == 'p_vs_epoch':
-                axis.step(*self._series('epoch', 'p'), where='post')
-                axis.set(xlabel='Epoch', ylabel='p', title='Channel parameter')
+                draw_p_vs_epoch(axis, self.pRecords, component=self.p_component)
             else:
-                x_name = 'p' if name == 'ci_vs_p' else 'epoch'
-                axis.plot(*self._series(x_name, 'objective'), label='Current CI')
-                axis.plot(*self._series(x_name, 'best_objective', break_versions=True),
-                          '--', label='Best CI at current p')
-                axis.set(xlabel='p' if x_name == 'p' else 'Epoch', ylabel='CI (bits)',
-                         title='CI vs p (observed trajectory)' if x_name == 'p' else 'CI vs epoch')
-                if self.records:
-                    axis.legend(loc='best')
+                self._draw_ci_epoch(axis)
             if name != 'ci_vs_p':
                 axis.set_xlim(0, max(1, optimizer.epoch + 0.5))
                 axis.xaxis.set_major_locator(MaxNLocator(integer=True))
-            if name != 'gradient_heatmap':
-                axis.grid(alpha=0.25)
+        for name in ('ci_vs_epoch', 'ci_vs_p'):
+            if name+'_zoom' not in self.axes:
+                continue
+            axis = self.axes[name+'_zoom']
+            axis.clear()
+            if name == 'ci_vs_p':
+                draw_ci_vs_p(axis, self.pRecords, component=self.p_component)
+            else:
+                self._draw_ci_epoch(axis)
+            axis.set_xlim(self.axes[name].get_xlim())
+            style_ci_zoom(axis, self.zoom_ci_limits)
         self.figure.canvas.draw()
         self._publish()
         self.renderCount += 1
         self._last_render_epoch, self._dirty = optimizer.epoch, False
+
+    def _draw_ci_epoch(self, axis):
+        """Render the same CI series for the overview and near-zero strip."""
+        axis.plot(*self._series('epoch', 'objective'), label='Current CI')
+        axis.plot(*self._series('epoch', 'best_objective', break_versions=True),
+                  '--', label='Best CI at current p')
+        axis.set(xlabel='Epoch', ylabel='CI (bits)', title='CI vs epoch')
+        if self.records:
+            axis.legend(loc='best')
+        ci_zero_line(axis)
+        axis.grid(alpha=.25)
 
     def _draw_gradients(self, axis):
         """Raster heatmap: one row per scalar parameter, zero vs unused kept distinct."""
