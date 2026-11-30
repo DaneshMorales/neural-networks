@@ -1,0 +1,68 @@
+Threshold study setup
+
+The notebook defaults to RUN_TRAINING = False. The current execution status,
+if a study is running, is shown by runs/thresholds_v1/progress.html.
+Start a study by setting RUN_TRAINING to True and running
+all cells in threshold_run.ipynb, using a Python kernel with the supplied
+requirements-threshold.txt dependencies. Python 3.11 is the intended runtime.
+
+For execution from a terminal using that same Python runtime, from opt_results:
+    python execute_threshold_run.py          # setup/view only
+    python execute_threshold_run.py --run    # start the study after restart
+The launcher executes and saves the notebook, and uses only that Python's own
+kernel. After execution the saved notebook resets RUN_TRAINING to False.
+
+A compatible task-local runtime has been prepared for this setup at:
+    /Users/Jack/Documents/Codex/2026-11-27/chec/work/threshold-py311/bin/python
+It can be used in place of "python" in the commands above after restart.
+
+Default study
+- n = 1, 2, 3, 4, 5.
+- Depol, TwoPauli, IndepXZ.
+- GAD at fixed N = 0, 0.1, ..., 1, continuing gamma in each run.
+- Seeds 7, 17, 29; Bee followed by Adam.
+- Five-hour total budget per invocation, with 10% reserved for overhead.
+- Epoch caps: 400 Bee and 3000 Adam updates per attempt.
+- More time is allocated to larger n. Runs are serial by default.
+- These are starting settings from Playground, not claimed tuned settings.
+
+GAD convention
+getGADKraus(N, gamma) uses N as the equilibrium excited-state population:
+gamma = 1 sends every input to diag(1-N, N). N remains fixed during each
+continuation run. gamma is stored in problemConfig['p'] for compatibility
+with the existing scalar continuation API; GAD plots label it as gamma.
+Reference:
+https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.noise.amplitude_damping_error.html
+
+Outputs, all under opt_results/runs/<STUDY_LABEL>/
+- progress.html: live progress page, refreshing every 15 seconds in a browser.
+- live_convergence.png: current run plot, refreshed about every 30 seconds.
+- training.log: compact CI/status lines, about every 10 seconds and phase changes.
+- progress.json: latest scalar status, overwritten rather than appended.
+- One winning best.pt and its best.json per channel/n combination.
+- Per-seed scalar trace.csv.gz, result.json, and convergence.png.
+- thresholds.csv, one threshold-versus-n PNG per channel family, and a
+  lightweight plots.html gallery referencing the saved convergence PNGs.
+- No swarm checkpoints, particle trajectories, density matrices, full model
+  objects, gradient histories, or autograd graphs are written to disk.
+- In-memory population histories are cleared after every completed update.
+
+A threshold is the largest observed channel parameter with CI > 1e-7 bits.
+It is a positive-CI lower bound. The run reports its actual stopping reason;
+time or epoch limits do not prove global optimality or a threshold upper bound.
+
+Recovery and reproducibility
+Run All skips completed attempts. Incomplete attempts restart from their
+fixed seed, preserving the single winning model already found. They do not
+resume a full swarm. Settings, source hashes, and actual phase update counts
+are saved. For an exact-count replay in a consistent numerical runtime, set
+REPLAY_RESULT to a saved result.json path relative to the study directory.
+Replay is saved separately and does not replace the study's winning model.
+Changing study settings or source requires a new STUDY_LABEL.
+
+Inspection examples are in the final notebook cell. show_run redraws a run
+from saved scalars. restore_best reconstructs and re-evaluates the winning
+model using its parameters and problem configuration.
+
+Setup validation (synthetic checks only, no production training):
+    python test_threshold_setup.py

@@ -27,7 +27,7 @@ def getDepolKraus(p):
 
 def getTwoPKraus(p):
   p = torch.as_tensor(p, dtype=torch.float64)
-  return getPauliKraus(torch.stack(((1 - 2*p), p, 0, p)))
+  return getPauliKraus(torch.stack(((1 - 2*p), p, torch.zeros_like(p), p)))
 
 def getIndepKraus(p):
   p = torch.as_tensor(p, dtype=torch.float64)
@@ -166,3 +166,43 @@ def paper_target(channel, noise: dict, n: int) -> float | None:
         if row is not None:
             return row[n - 3]
     return None
+
+def getGADKraus(N, gamma):
+  """Generalized amplitude damping, with fixed equilibrium excited population N.
+
+  N and gamma are real scalars in [0, 1]. At gamma=0 the channel is the
+  identity; at gamma=1 every input is sent to diag(1-N, N). N=0 is ordinary
+  amplitude damping toward |0>, and N=1 damps toward |1>.
+
+  Return four complex128 Kraus matrices, shape [4, 2, 2], matching the other
+  channels. Torch's graph to gamma is preserved for GradPolicy continuation.
+  Parameter derivatives are intended for the interior, 0 < gamma < 1.
+
+  Convention/reference: Qiskit Aer amplitude_damping_error, with
+  excited_state_population=N and param_amp=gamma:
+  https://qiskit.github.io/qiskit-aer/stubs/qiskit_aer.noise.amplitude_damping_error.html
+  """
+  if isinstance(N, bool) or isinstance(gamma, bool):
+    raise TypeError('N and gamma must be real scalars, not booleans.')
+  for name, value in (('N', N), ('gamma', gamma)):
+    if isinstance(value, torch.Tensor) and (value.is_complex() or value.dtype == torch.bool):
+      raise TypeError(f'{name} must be a real scalar.')
+  gamma = torch.as_tensor(gamma, dtype=torch.float64)
+  N = torch.as_tensor(N, dtype=torch.float64, device=gamma.device)
+  for name, value in (('N', N), ('gamma', gamma)):
+    if value.ndim != 0:
+      raise ValueError(f'{name} must be a scalar.')
+    if not bool(torch.isfinite(value)) or not bool((value >= 0) & (value <= 1)):
+      raise ValueError(f'{name} must lie in [0, 1].')
+
+  zero, one = torch.zeros_like(gamma), torch.ones_like(gamma)
+  retained, damped = torch.sqrt(1-gamma), torch.sqrt(gamma)
+  down, up = torch.sqrt(1-N), torch.sqrt(N)
+  def matrix(a, b, c, d):
+    return torch.stack((a, b, c, d)).reshape(2, 2)
+  return torch.stack((
+    down * matrix(one, zero, zero, retained),
+    down * matrix(zero, damped, zero, zero),
+    up * matrix(retained, zero, zero, one),
+    up * matrix(zero, zero, damped, zero),
+  )).to(dtype=torch.complex128)

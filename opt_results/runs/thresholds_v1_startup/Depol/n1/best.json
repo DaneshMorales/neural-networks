@@ -1,0 +1,52 @@
+{
+  "ci": 0.002581070753277709,
+  "epoch": 0,
+  "fingerprint": "05bde67c1347b4f661efd473183a183cb7e16c2fe47f3473a08571116ca7d086",
+  "p": 0.02,
+  "parameter_names": [
+    "rbm_am.weights",
+    "rbm_am.visible_bias",
+    "rbm_am.hidden_bias",
+    "rbm_ph.weights",
+    "rbm_ph.visible_bias",
+    "rbm_ph.hidden_bias"
+  ],
+  "parameter_shapes": [
+    [
+      12,
+      2
+    ],
+    [
+      2
+    ],
+    [
+      12
+    ],
+    [
+      12,
+      2
+    ],
+    [
+      2
+    ],
+    [
+      12
+    ]
+  ],
+  "phase": "Bee",
+  "problemConfig": {
+    "basisType": "raw",
+    "channelType": "Depol",
+    "dA": 2,
+    "dR": 2,
+    "encoding": "d-ary",
+    "m": 1,
+    "modelSpec": {
+      "nh": 12
+    },
+    "modelType": "RBM",
+    "n": 1,
+    "p": 0.02
+  },
+  "seed": 7
+}

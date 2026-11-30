@@ -1,0 +1,218 @@
+{
+  "case": {
+    "cap": 0.5,
+    "channel": "TwoPauli",
+    "key": "TwoPauli",
+    "start": 0.02,
+    "step": 0.002
+  },
+  "elapsed_seconds": 281.1705857090001,
+  "fingerprint": "e4bff1707fa06aaf548a2ccaf5b9226a727820a73349a58973e1eae02c0dc922",
+  "interpretation": "observed positive-CI lower bound; optimizer failure is not an upper bound",
+  "n": 5,
+  "phases": {
+    "Adam": {
+      "epochs": 2466,
+      "final_ci": 1.0000000028043132e-06,
+      "final_p": 0.11352832758579554,
+      "p_gradient_evaluations": 2466,
+      "p_step_count": 2462,
+      "stop_reason": "time_budget",
+      "window_decays": [
+        {
+          "average_wait": 1.0,
+          "ci": 0.3882947952189957,
+          "ci_growth": 3.552713678800501e-15,
+          "decay_after": 2.0,
+          "decay_mode": "dynamic",
+          "epoch": 10,
+          "new_threshold": 9.000000000000001e-09,
+          "old_threshold": 1e-08,
+          "p": 0.05800000000000003,
+          "waited_epochs": 3
+        }
+      ]
+    },
+    "Bee": {
+      "epochs": 294,
+      "final_ci": 0.5116339448754166,
+      "final_p": 0.04400000000000002,
+      "p_gradient_evaluations": 294,
+      "p_step_count": 12,
+      "stop_reason": "time_budget",
+      "window_decays": [
+        {
+          "average_wait": 1.25,
+          "ci": 0.6141270287740421,
+          "ci_growth": 0.0,
+          "decay_after": 2.5,
+          "decay_mode": "dynamic",
+          "epoch": 8,
+          "new_threshold": 9.000000000000001e-09,
+          "old_threshold": 1e-08,
+          "p": 0.028000000000000004,
+          "waited_epochs": 3
+        },
+        {
+          "average_wait": 1.25,
+          "ci": 0.6141270287740421,
+          "ci_growth": 0.0,
+          "decay_after": 2.5,
+          "decay_mode": "dynamic",
+          "epoch": 11,
+          "new_threshold": 8.100000000000001e-09,
+          "old_threshold": 9.000000000000001e-09,
+          "p": 0.028000000000000004,
+          "waited_epochs": 3
+        },
+        {
+          "average_wait": 1.25,
+          "ci": 0.6141270287740421,
+          "ci_growth": 0.0,
+          "decay_after": 2.5,
+          "decay_mode": "dynamic",
+          "epoch": 14,
+          "new_threshold": 7.290000000000001e-09,
+          "old_threshold": 8.100000000000001e-09,
+          "p": 0.028000000000000004,
+          "waited_epochs": 3
+        },
+        {
+          "average_wait": 3.0,
+          "ci": 0.6018974413037668,
+          "ci_growth": 0.0,
+          "decay_after": 6.0,
+          "decay_mode": "dynamic",
+          "epoch": 22,
+          "new_threshold": 6.561000000000001e-09,
+          "old_threshold": 7.290000000000001e-09,
+          "p": 0.030000000000000006,
+          "waited_epochs": 7
+        },
+        {
+          "average_wait": 4.875,
+          "ci": 0.5663688003793239,
+          "ci_growth": 0.0,
+          "decay_after": 9.75,
+          "decay_mode": "dynamic",
+          "epoch": 49,
+          "new_threshold": 5.904900000000001e-09,
+          "old_threshold": 6.561000000000001e-09,
+          "p": 0.03600000000000001,
+          "waited_epochs": 10
+        },
+        {
+          "average_wait": 6.111111111111111,
+          "ci": 0.5493520151624263,
+          "ci_growth": 0.0,
+          "decay_after": 12.222222222222221,
+          "decay_mode": "dynamic",
+          "epoch": 68,
+          "new_threshold": 5.314410000000001e-09,
+          "old_threshold": 5.904900000000001e-09,
+          "p": 0.03800000000000001,
+          "waited_epochs": 13
+        },
+        {
+          "average_wait": 6.111111111111111,
+          "ci": 0.5493520151624263,
+          "ci_growth": 0.0,
+          "decay_after": 12.222222222222221,
+          "decay_mode": "dynamic",
+          "epoch": 81,
+          "new_threshold": 4.7829690000000014e-09,
+          "old_threshold": 5.314410000000001e-09,
+          "p": 0.03800000000000001,
+          "waited_epochs": 13
+        },
+        {
+          "average_wait": 8.5,
+          "ci": 0.5354947219154149,
+          "ci_growth": 0.0,
+          "decay_after": 17.0,
+          "decay_mode": "dynamic",
+          "epoch": 103,
+          "new_threshold": 4.304672100000002e-09,
+          "old_threshold": 4.7829690000000014e-09,
+          "p": 0.040000000000000015,
+          "waited_epochs": 18
+        },
+        {
+          "average_wait": 8.5,
+          "ci": 0.5354947219154149,
+          "ci_growth": 0.0,
+          "decay_after": 17.0,
+          "decay_mode": "dynamic",
+          "epoch": 121,
+          "new_threshold": 3.8742048900000014e-09,
+          "old_threshold": 4.304672100000002e-09,
+          "p": 0.040000000000000015,
+          "waited_epochs": 18
+        },
+        {
+          "average_wait": 12.636363636363637,
+          "ci": 0.5205650762458436,
+          "ci_growth": 0.0,
+          "decay_after": 25.272727272727273,
+          "decay_mode": "dynamic",
+          "epoch": 165,
+          "new_threshold": 3.4867844010000014e-09,
+          "old_threshold": 3.8742048900000014e-09,
+          "p": 0.042000000000000016,
+          "waited_epochs": 26
+        },
+        {
+          "average_wait": 12.636363636363637,
+          "ci": 0.5205650762458436,
+          "ci_growth": 0.0,
+          "decay_after": 25.272727272727273,
+          "decay_mode": "dynamic",
+          "epoch": 191,
+          "new_threshold": 3.1381059609000013e-09,
+          "old_threshold": 3.4867844010000014e-09,
+          "p": 0.042000000000000016,
+          "waited_epochs": 26
+        },
+        {
+          "average_wait": 12.636363636363637,
+          "ci": 0.5205650762458436,
+          "ci_growth": 0.0,
+          "decay_after": 25.272727272727273,
+          "decay_mode": "dynamic",
+          "epoch": 217,
+          "new_threshold": 2.8242953648100014e-09,
+          "old_threshold": 3.1381059609000013e-09,
+          "p": 0.042000000000000016,
+          "waited_epochs": 26
+        },
+        {
+          "average_wait": 12.636363636363637,
+          "ci": 0.5205650762458436,
+          "ci_growth": 0.0,
+          "decay_after": 25.272727272727273,
+          "decay_mode": "dynamic",
+          "epoch": 243,
+          "new_threshold": 2.541865828329001e-09,
+          "old_threshold": 2.8242953648100014e-09,
+          "p": 0.042000000000000016,
+          "waited_epochs": 26
+        },
+        {
+          "average_wait": 12.636363636363637,
+          "ci": 0.5205650762458436,
+          "ci_growth": 0.0,
+          "decay_after": 25.272727272727273,
+          "decay_mode": "dynamic",
+          "epoch": 269,
+          "new_threshold": 2.287679245496101e-09,
+          "old_threshold": 2.541865828329001e-09,
+          "p": 0.042000000000000016,
+          "waited_epochs": 26
+        }
+      ]
+    }
+  },
+  "seed": 29,
+  "threshold_ci": 1.0000000028043132e-06,
+  "threshold_p": 0.11352832758579554
+}

@@ -1,0 +1,210 @@
+{
+  "checkpoint_semantics": "largest observed parameter with CI > ci_margin; lower bound",
+  "configuration": {
+    "adam": {
+      "amsgrad": true,
+      "backprop_through_updates": false,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "lr": 0.001,
+      "optimizerType": "Adam",
+      "weight_decay": 0.0
+    },
+    "bee": {
+      "init_spread": 2.0,
+      "initial_ngh": 0.2,
+      "max_param_value": 20.0,
+      "min_param_value": -20.0,
+      "n_elite_sites": 1,
+      "n_foragers_elite": 7,
+      "n_foragers_site": 5,
+      "n_scouts": 10,
+      "n_sites": 4,
+      "optimizerType": "Bee",
+      "shrink_factor": 0.01,
+      "stagnation_limit": 10
+    },
+    "bee_time_fraction": 0.3,
+    "cases": [
+      {
+        "cap": 0.25,
+        "channel": "Depol",
+        "key": "Depol",
+        "start": 0.02,
+        "step": 0.001
+      },
+      {
+        "cap": 0.5,
+        "channel": "TwoPauli",
+        "key": "TwoPauli",
+        "start": 0.02,
+        "step": 0.002
+      },
+      {
+        "cap": 0.5,
+        "channel": "IndepXZ",
+        "key": "IndepXZ",
+        "start": 0.02,
+        "step": 0.002
+      },
+      {
+        "N": 0.0,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.0",
+        "start": 0.1,
+        "step": 0.01
+      },
+      {
+        "N": 0.1,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.1",
+        "start": 0.1,
+        "step": 0.01
+      },
+      {
+        "N": 0.2,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.2",
+        "start": 0.1,
+        "step": 0.01
+      },
+      {
+        "N": 0.3,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.3",
+        "start": 0.1,
+        "step": 0.01
+      },
+      {
+        "N": 0.4,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.4",
+        "start": 0.1,
+        "step": 0.01
+      },
+      {
+        "N": 0.5,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.5",
+        "start": 0.1,
+        "step": 0.01
+      },
+      {
+        "N": 0.6,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.6",
+        "start": 0.1,
+        "step": 0.01
+      },
+      {
+        "N": 0.7,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.7",
+        "start": 0.1,
+        "step": 0.01
+      },
+      {
+        "N": 0.8,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.8",
+        "start": 0.1,
+        "step": 0.01
+      },
+      {
+        "N": 0.9,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.9",
+        "start": 0.1,
+        "step": 0.01
+      },
+      {
+        "N": 1.0,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N1.0",
+        "start": 0.1,
+        "step": 0.01
+      }
+    ],
+    "ci_margin": 1e-07,
+    "epoch_caps": {
+      "Adam": 3000,
+      "Bee": 400
+    },
+    "live_plot_seconds": 30,
+    "live_status_seconds": 10,
+    "n_range": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "policy": {
+      "decay_patience": 50,
+      "dynamic_window_decay": true,
+      "growth_threshold": 1e-08,
+      "min_ci": 1e-07,
+      "min_growth_threshold": null,
+      "target_ci": 1e-06,
+      "window_decay": 0.9
+    },
+    "problem": {
+      "basisType": "raw",
+      "dA": 2,
+      "dR": 2,
+      "encoding": "d-ary",
+      "m": 1,
+      "modelSpec": {
+        "nh": 12
+      },
+      "modelType": "RBM"
+    },
+    "runner_revision": 1,
+    "seeds": [
+      7,
+      17,
+      29
+    ],
+    "sources": {
+      "models/nn_state.py": "887dfc7f5c332c608ab19729a771d31777632b96b43e017204ac3f2c775051cf",
+      "opt_results/requirements-threshold.txt": "0759ba096be6a0e108d7c782e56c169e2015724947d2fc9299064e0836ed013c",
+      "optimizer/adam_config.py": "44ebf6f77acd5a996062a8b6459b0b8d6c6db9f4032a25bd17890957f3d1f639",
+      "optimizer/adam_optimizer.py": "40166959b25d09ceff43b3b2b07e471fab7c4bdfbd32261015685303109e0b27",
+      "optimizer/bee_optimizer.py": "e148418a0729d5690b0e711b95df02d198c87ba195bc75faf37555ab6bda2e89",
+      "optimizer/continuation_plots.py": "f0d033aae993ab248583cf3a00700771514dff772ef0288109316f9943fb6ba4",
+      "optimizer/continuation_policy/grad_policy.py": "1bffb6c7ea0ed6b2abcb3c093e59e0564a1c9c03c8316b15ccb5d006c9564b43",
+      "optimizer/continuation_policy/policy.py": "1da32f967e034e45a4319bbc7552f47d1d2de5114d9ebda613209b44cd120637",
+      "optimizer/factory.py": "ddbfda9b7aeefe56321c3f762fdac062cdf7a830f7218c960f0952a4ea79049a",
+      "optimizer/optimizer.py": "f50d993970f9803845b42bcba4d3a4880ce1e18ee2beafd4405783154cb5dbf1",
+      "threshold_run.ipynb code": "d51440c7a7f97e24f396b8b872fcdb4c9c33efdb776d6cbe3ae13478840219a8",
+      "utils/algebra.py": "4b047dfc566128ef9530b9730a0302b8da3e6b3bbd92d526ac0aec2e500ba249",
+      "utils/channels.py": "abb8c18477e3c45056a761cc9bd3e5f97839143238d04791959a3747c84681c8",
+      "utils/entropies.py": "20cf9677e4bce779b4442b9bdbb6a459799c6489eaae58943d0cbe030a0f37a8"
+    },
+    "summary_every": 10,
+    "threads": 1,
+    "time_weights": {
+      "1": 1,
+      "2": 1,
+      "3": 2,
+      "4": 8,
+      "5": 32
+    },
+    "total_hours": 5.0,
+    "training_budget_fraction": 0.9
+  },
+  "fingerprint": "e4bff1707fa06aaf548a2ccaf5b9226a727820a73349a58973e1eae02c0dc922"
+}
