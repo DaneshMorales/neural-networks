@@ -1,0 +1,38 @@
+[
+  {
+    "id": "E07b_updated_m1_n8_transfer",
+    "n": 8,
+    "m": 1,
+    "nh": 9,
+    "epochs": 1,
+    "lr": 0.0,
+    "initial_equals_final": true,
+    "witness_equals_initial": true,
+    "training_seconds": 0.37320816600549733,
+    "total_seconds": 2.9432310000047437
+  },
+  {
+    "id": "E07b_updated_m1_n9_transfer",
+    "n": 9,
+    "m": 1,
+    "nh": 10,
+    "epochs": 1,
+    "lr": 0.0,
+    "initial_equals_final": true,
+    "witness_equals_initial": true,
+    "training_seconds": 2.235626792004041,
+    "total_seconds": 17.80413020900596
+  },
+  {
+    "id": "E07b_updated_m2_n5_transfer",
+    "n": 5,
+    "m": 2,
+    "nh": 12,
+    "epochs": 1,
+    "lr": 0.0,
+    "initial_equals_final": true,
+    "witness_equals_initial": true,
+    "training_seconds": 0.02857262500037905,
+    "total_seconds": 0.10752008300187299
+  }
+]

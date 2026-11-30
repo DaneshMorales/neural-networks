@@ -1,0 +1,13 @@
+{
+  "id": "E15_n5_cap0.01_j0.3_s9103",
+  "candidate_count": 9,
+  "original_witness_fine_p": 0.06345160782337189,
+  "fine_pool_p": 0.06345161855220796,
+  "winner_kind": "recent p=0.0634514801816 stage",
+  "selection_calls": 62,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 0.19019124999613268,
+  "checked_utc": "2026-11-27T13:45:26.576936+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

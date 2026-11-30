@@ -1,0 +1,13 @@
+{
+  "id": "E04_n1_nh12_bounds20_s4101",
+  "candidate_count": 11,
+  "original_witness_fine_p": 0.06309604346752165,
+  "fine_pool_p": 0.06309638142585754,
+  "winner_kind": "recent p=0.0630934776052 stage",
+  "selection_calls": 64,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 1.2158374169957824,
+  "checked_utc": "2026-11-27T13:44:27.175977+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "E01_n5_h6_p0.055_s4101",
+    "label": "Bee continuation, p\u2080=0.055"
+  },
+  {
+    "id": "E03_n5_bounds_20_s4102",
+    "label": "Bee with \u00b120 bounds"
+  },
+  {
+    "id": "E02_n5_fixed_p_0.02_s4101",
+    "label": "Bee at fixed p=0.02"
+  },
+  {
+    "id": "E05a_n5_archive_continuation_lr0.03_parent4102",
+    "label": "Adam from a discarded scout"
+  },
+  {
+    "id": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+    "label": "Cold Adam, p\u2080=.02, lr=.03 (new seed)"
+  },
+  {
+    "id": "E05c_n5_p0.055_lr0.03_s4101",
+    "label": "Cold Adam, p\u2080=.055 (no accepted CI)"
+  },
+  {
+    "id": "E14_n5_adam_j0_cap0.01_s8102",
+    "label": "Adam, cap=.01, no warmup"
+  },
+  {
+    "id": "E14_n5_adam_j0_warmup100_s8102",
+    "label": "Adam, 100-update warmup"
+  }
+]

@@ -1,0 +1,48 @@
+{
+  "source": "trials/E17_n5_default_cap01_s10001",
+  "epochs": 2000,
+  "gradient_coordinates": 96,
+  "tensors": [
+    "rbm_am.weights",
+    "rbm_am.visible_bias",
+    "rbm_am.hidden_bias",
+    "rbm_ph.weights",
+    "rbm_ph.visible_bias",
+    "rbm_ph.hidden_bias"
+  ],
+  "gradient_magnitudes": [
+    {
+      "name": "rbm_am.weights",
+      "maximum_absolute": 0.004776233949481462,
+      "mean_absolute": 3.739944808176497e-05
+    },
+    {
+      "name": "rbm_am.visible_bias",
+      "maximum_absolute": 0.001022650882611911,
+      "mean_absolute": 3.8488273447823936e-05
+    },
+    {
+      "name": "rbm_am.hidden_bias",
+      "maximum_absolute": 0.0006513034876736204,
+      "mean_absolute": 3.5860570748684695e-05
+    },
+    {
+      "name": "rbm_ph.weights",
+      "maximum_absolute": 0.0031143143582756205,
+      "mean_absolute": 1.811897923307004e-05
+    },
+    {
+      "name": "rbm_ph.visible_bias",
+      "maximum_absolute": 5.825960373850858e-16,
+      "mean_absolute": 2.660249714984042e-17
+    },
+    {
+      "name": "rbm_ph.hidden_bias",
+      "maximum_absolute": 0.00120064561814402,
+      "mean_absolute": 7.024280108590608e-06
+    }
+  ],
+  "sampling": false,
+  "gradient_context": "pre-update weights and p; signed dCI/dtheta",
+  "color_scale": "full signed range; symlog linear region \u00b11e-7"
+}

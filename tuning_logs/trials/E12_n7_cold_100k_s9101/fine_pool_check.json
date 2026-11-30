@@ -1,0 +1,13 @@
+{
+  "id": "E12_n7_cold_100k_s9101",
+  "candidate_count": 13,
+  "original_witness_fine_p": 0.0633761787414551,
+  "fine_pool_p": 0.06337658643722538,
+  "winner_kind": "recent p stage",
+  "selection_calls": 93,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 4.517522000001918,
+  "checked_utc": "2026-11-27T12:18:07.702072+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

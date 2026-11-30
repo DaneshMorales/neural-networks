@@ -1,0 +1,24 @@
+{
+  "id": "E14_n5_adam_j0_fixed_p002_s8101",
+  "experiment": "E14",
+  "n": 5,
+  "m": 1,
+  "nh": 6,
+  "seed": 8101,
+  "p_start": 0.02,
+  "max_seconds": 30,
+  "max_epochs": 2000,
+  "max_calls": 1000000,
+  "threads": 1,
+  "training_deadline_utc": "2026-11-27T13:15:18+00:00",
+  "checkpoint_every_seconds": 30,
+  "optimizer": {
+    "optimizerType": "Adam",
+    "lr": 0.03,
+    "backprop_through_updates": false
+  },
+  "policy": null,
+  "variant": "jitter0_fixed_p002",
+  "warmup_epochs": 0,
+  "initial_jitter": 0.0
+}

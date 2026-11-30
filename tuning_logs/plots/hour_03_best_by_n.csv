@@ -1,0 +1,8 @@
+m,n,threshold_p,ci_bits,trial,nh,p_start,origin,configuration,witness,status
+1,1,0.06309585571289061,6.4734127553922605e-06,E01_n1_h2_p0.020_s4101,2,0.02,cold,trials/E01_n1_h2_p0.020_s4101/config.json,trials/E01_n1_h2_p0.020_s4101/witness.pt,best observed; repeats pending
+1,2,0.06309585571289061,6.6912415555009375e-06,E04_n2_nh12_bounds20_s4101,12,0.055,cold,trials/E04_n2_nh12_bounds20_s4101/config.json,trials/E04_n2_nh12_bounds20_s4101/witness.pt,best observed; repeats pending
+1,3,0.06337600708007815,1.7914504724103608e-07,E04_n3_nh4_bounds20_s4102,4,0.063,cold,trials/E04_n3_nh4_bounds20_s4102/config.json,trials/E04_n3_nh4_bounds20_s4102/witness.pt,best observed; repeats pending
+1,4,0.06337463378906252,7.214319770909583e-06,E04_n4_nh5_bounds10_s4102,5,0.06,cold,trials/E04_n4_nh5_bounds10_s4102/config.json,trials/E04_n4_nh5_bounds10_s4102/witness.pt,best observed; repeats pending
+1,5,0.06345153808593751,2.844045966732267e-06,E05b_n5_best_bee_lr0.01,6,0.0634,refinement,trials/E05b_n5_best_bee_lr0.01/config.json,trials/E05b_n5_best_bee_lr0.01/witness.pt,best observed; repeats pending
+1,6,0.06344947814941407,4.000576376839149e-07,E04_n6_nh7_bounds20_s4102,7,0.06,cold,trials/E04_n6_nh7_bounds20_s4102/config.json,trials/E04_n6_nh7_bounds20_s4102/witness.pt,best observed; repeats pending
+1,7,0.06337257385253908,2.329117067212394e-06,E01b_n7_p0.0620_s4101,8,0.062,cold,trials/E01b_n7_p0.0620_s4101/config.json,trials/E01b_n7_p0.0620_s4101/witness.pt,best observed; repeats pending

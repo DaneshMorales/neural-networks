@@ -1,0 +1,79 @@
+[
+  {
+    "epoch": 2283,
+    "p": 0.06337506709095168,
+    "ci": 0.0001366352674199156,
+    "best_lineage": 18440,
+    "dominant_input_distance": 5,
+    "top_two_mass": 0.9821622539620545,
+    "candidate_kinds": [
+      "scout"
+    ]
+  },
+  {
+    "epoch": 2284,
+    "p": 0.06339569992723582,
+    "ci": 4.876236793815991e-05,
+    "best_lineage": 18440,
+    "dominant_input_distance": 5,
+    "top_two_mass": 0.976172465871477,
+    "candidate_kinds": [
+      "forager"
+    ]
+  },
+  {
+    "epoch": 2291,
+    "p": 0.06340290225279262,
+    "ci": 7.842073469976896e-05,
+    "best_lineage": 18440,
+    "dominant_input_distance": 5,
+    "top_two_mass": 0.9829066383644931,
+    "candidate_kinds": [
+      "forager"
+    ]
+  },
+  {
+    "epoch": 2293,
+    "p": 0.06341466166059131,
+    "ci": 7.68014531344896e-05,
+    "best_lineage": 18440,
+    "dominant_input_distance": 5,
+    "top_two_mass": 0.9896271995949174,
+    "candidate_kinds": [
+      "forager"
+    ]
+  },
+  {
+    "epoch": 2295,
+    "p": 0.06342620219116264,
+    "ci": 5.3543571930436684e-05,
+    "best_lineage": 18440,
+    "dominant_input_distance": 5,
+    "top_two_mass": 0.9900694996634012,
+    "candidate_kinds": [
+      "forager"
+    ]
+  },
+  {
+    "epoch": 2297,
+    "p": 0.06343419508231361,
+    "ci": 2.820143060322522e-05,
+    "best_lineage": 18440,
+    "dominant_input_distance": 5,
+    "top_two_mass": 0.9925152454923565,
+    "candidate_kinds": [
+      "forager"
+    ]
+  },
+  {
+    "epoch": 2301,
+    "p": 0.06343833647639373,
+    "ci": 1.5088295412191144e-05,
+    "best_lineage": 18440,
+    "dominant_input_distance": 5,
+    "top_two_mass": 0.9934450023982334,
+    "candidate_kinds": [
+      "forager"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "checked_states": 222,
+  "failed_checks": [],
+  "max_local_ci_difference": 5.329070518200751e-15,
+  "max_joint_ci_difference": 4.085620730620576e-14,
+  "max_p_gradient_error": 3.67675845325266e-09,
+  "max_state_norm_error": 8.881784197001252e-16,
+  "max_trace_error": 4.884981308350689e-15,
+  "max_hermitian_error": 0.0,
+  "min_output_eigenvalue": -2.554656260055865e-17,
+  "retained_pool_record_resolution": 1e-08,
+  "unresolved_record_capable_pools": [],
+  "negative_post_p_step_runs": []
+}

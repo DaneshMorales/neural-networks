@@ -1,0 +1,26 @@
+{
+  "id": "E05h_m2_n3_finish300",
+  "experiment": "E05h",
+  "n": 3,
+  "m": 2,
+  "nh": 5,
+  "seed": 5101,
+  "p_start": 0.06332640404701237,
+  "max_seconds": 60,
+  "max_epochs": 300,
+  "max_calls": 1000000,
+  "threads": 1,
+  "training_deadline_utc": "2026-11-27T13:15:18+00:00",
+  "checkpoint_every_seconds": 30,
+  "optimizer": {
+    "optimizerType": "Adam",
+    "lr": 0.03,
+    "backprop_through_updates": false
+  },
+  "policy": null,
+  "variant": "m2_cold_winner_fixed_p_finish",
+  "warmup_epochs": 0,
+  "initial_checkpoint": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/trials/E08_m2_n3_p0.04_s5101/witness.pt",
+  "use_checkpoint_p": false,
+  "initial_jitter": 0.0
+}

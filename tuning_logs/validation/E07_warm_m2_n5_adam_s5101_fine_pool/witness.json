@@ -1,0 +1,63 @@
+{
+  "threshold_p": 0.06345194578170778,
+  "negative_or_below_margin_p": 0.06345195114612581,
+  "threshold_ci": 1.1835612934163464e-07,
+  "right_censored": false,
+  "problem": {
+    "n": 5,
+    "m": 2,
+    "dR": 2,
+    "dA": 2,
+    "basisType": "raw",
+    "encoding": "d-ary",
+    "modelType": "RBM",
+    "modelSpec": {
+      "nh": 7
+    },
+    "channelType": "Depol",
+    "p": 0.06345194578170778
+  },
+  "source_trial": "E07_warm_m2_n5_adam_s5101_fine_pool",
+  "source_path": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/trials/E07_warm_m2_n5_adam_s5101/fine_pool_witness.pt",
+  "original_threshold_p": 0.06345194578170778,
+  "independent_ci": 1.1835613467070516e-07,
+  "joint_ci": 1.1835608848542734e-07,
+  "state_norm": 0.9999999999999999,
+  "reference_entropy_bits": 0.9999987874642343,
+  "local_qubit_entropies_bits": [
+    0.9999987873156004,
+    6.175997405763543e-06,
+    0.9999991198642181,
+    0.9999994539467292,
+    0.9999925516311545,
+    0.9999997632075802,
+    0.9999952432444765
+  ],
+  "local_qubit_order": "reference bits, then input bits",
+  "top_two_basis_probability_mass": 0.563837913525669,
+  "dominant_input_hamming_distance": null,
+  "reference_eigenvalues": [
+    0.5006482924488727,
+    0.4993517075473452,
+    3.774964332233147e-12,
+    7.363711932494929e-15
+  ],
+  "reference_numerical_rank": 2,
+  "reference_rank_tolerance": 1e-08,
+  "reference_mass_beyond_two": 3.782328044165642e-12,
+  "maximum_parameter_magnitude": 20.465169981841004,
+  "trace_real": 1.0000000000000009,
+  "trace_imag": 0.0,
+  "hermitian_error": 0.0,
+  "min_eigenvalue": -4.358547855728367e-18,
+  "verified": true,
+  "dci_dp": -6.545304366117006,
+  "p_gradient_finite_difference": -6.545304368277272,
+  "p_gradient_error": 2.1602657440666917e-09,
+  "gradient_verified": true,
+  "checked_utc": "2026-11-27T13:45:19.133880+00:00",
+  "validation_seconds": 0.09534170899860328,
+  "bracket_tolerance": 1e-08,
+  "ci_margin_bits": 1e-07,
+  "bracketing_calls": 27
+}

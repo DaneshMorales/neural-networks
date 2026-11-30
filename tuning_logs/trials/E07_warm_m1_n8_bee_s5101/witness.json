@@ -1,0 +1,28 @@
+{
+  "threshold_p": 0.06345153808593751,
+  "negative_or_below_margin_p": 0.06345222473144532,
+  "threshold_ci": 2.7694960627044907e-06,
+  "right_censored": false,
+  "independent_ci": 2.769496060928134e-06,
+  "state_norm": 0.9999999999999998,
+  "trace_real": 0.9999999999999987,
+  "trace_imag": 0.0,
+  "hermitian_error": 0.0,
+  "min_eigenvalue": 3.363116170591197e-08,
+  "verified": true,
+  "problem": {
+    "n": 8,
+    "m": 1,
+    "dR": 2,
+    "dA": 2,
+    "basisType": "raw",
+    "encoding": "d-ary",
+    "modelType": "RBM",
+    "modelSpec": {
+      "nh": 9
+    },
+    "channelType": "Depol",
+    "p": 0.06345153808593751
+  },
+  "source_trial": "E07_warm_m1_n8_bee_s5101"
+}

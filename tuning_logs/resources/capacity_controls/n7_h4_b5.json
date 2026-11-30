@@ -1,0 +1,24 @@
+{
+  "threshold_p": 0.060733795166015625,
+  "negative_or_below_margin_p": 0.06073448181152344,
+  "threshold_ci": 9.472269759669416e-07,
+  "right_censored": false,
+  "problem": {
+    "n": 7,
+    "m": 1,
+    "dR": 2,
+    "dA": 2,
+    "basisType": "raw",
+    "encoding": "d-ary",
+    "modelType": "RBM",
+    "modelSpec": {
+      "nh": 4
+    },
+    "channelType": "Depol",
+    "p": 0.060733795166015625
+  },
+  "verified": true,
+  "independent_ci": 9.472269741905848e-07,
+  "initialization": "constructed repetition RBM",
+  "source_trial": "control_n7_h4_b5"
+}

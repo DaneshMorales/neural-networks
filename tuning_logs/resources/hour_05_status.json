@@ -1,0 +1,69 @@
+{
+  "reviewed_utc": "2026-11-27T11:01:29.706611+00:00",
+  "health": {
+    "utc": "2026-11-27T11:01:28.307900+00:00",
+    "controller_pid": 9491,
+    "state": "training",
+    "max_workers": 2,
+    "active_trials": [
+      {
+        "id": "E10_n5_p0.06338_global_s6103",
+        "pid": 82700,
+        "state": "training",
+        "heartbeat_age_seconds": 0.3884456157684326,
+        "rss_bytes": 634634240,
+        "epoch": 5753,
+        "p": 0.06338,
+        "ci": 6.217248937900877e-15,
+        "checkpoint_age_seconds": 20.487493753433228
+      },
+      {
+        "id": "E10_n5_p0.0634_balanced_s6101",
+        "pid": 83500,
+        "state": "training",
+        "heartbeat_age_seconds": 3.175750494003296,
+        "rss_bytes": 280936448,
+        "epoch": 521,
+        "p": 0.0634,
+        "ci": 5.773159728050814e-15,
+        "checkpoint_age_seconds": null
+      }
+    ],
+    "completed_trials": 507,
+    "failed_trials": 0,
+    "recoveries": 0,
+    "remaining_training_minutes": 133.82820173104605
+  },
+  "completed_by_experiment": {
+    "E06e": 6,
+    "E05a": 8,
+    "E02": 42,
+    "E16": 24,
+    "E04": 60,
+    "E05d": 14,
+    "E03": 44,
+    "E14": 54,
+    "E06b": 8,
+    "E01b": 20,
+    "E13": 36,
+    "E11": 60,
+    "E06a": 6,
+    "E06c": 4,
+    "E17": 30,
+    "E05c": 8,
+    "E01": 24,
+    "E15": 20,
+    "E05b": 4,
+    "E19": 10,
+    "E05g": 1,
+    "E05e": 2,
+    "E03b": 4,
+    "E10": 5,
+    "E02a": 6,
+    "E06d": 6,
+    "E05f": 1
+  },
+  "training_worker_hours": 8.154986506367496,
+  "total_trial_hours": 8.276301172050552,
+  "disk_free_gib": 303.17969131469727
+}

@@ -1,0 +1,137 @@
+{
+  "01_central_observation": {
+    "sources": [
+      "resources/reference_curves.csv"
+    ],
+    "note": "Direct fixed states in the same m=1,n=5 space; not trained discoveries. Curves are recorded evaluations."
+  },
+  "02_initial_p_adam": {
+    "sources": [
+      "trials/E05c_n3_p0.02_lr0.01_s4101/progress.csv",
+      "trials/E05c_n3_p0.02_lr0.01_s4102/progress.csv",
+      "trials/E05c_n3_p0.055_lr0.01_s4101/progress.csv",
+      "trials/E05c_n3_p0.055_lr0.01_s4102/progress.csv",
+      "trials/E05c_n3_p0.062_lr0.01_s4101/progress.csv",
+      "trials/E05c_n3_p0.062_lr0.01_s4102/progress.csv",
+      "trials/E05c_n5_p0.02_lr0.01_s4101/progress.csv",
+      "trials/E05c_n5_p0.02_lr0.01_s4102/progress.csv",
+      "trials/E05c_n5_p0.055_lr0.01_s4101/progress.csv",
+      "trials/E05c_n5_p0.055_lr0.01_s4102/progress.csv",
+      "trials/E05c_n5_p0.062_lr0.01_s4101/progress.csv",
+      "trials/E05c_n5_p0.062_lr0.01_s4102/progress.csv",
+      "trials/E05c_n7_p0.02_lr0.01_s4101/progress.csv",
+      "trials/E05c_n7_p0.02_lr0.01_s4102/progress.csv",
+      "trials/E05c_n7_p0.055_lr0.01_s4101/progress.csv",
+      "trials/E05c_n7_p0.055_lr0.01_s4102/progress.csv",
+      "trials/E05c_n7_p0.062_lr0.01_s4101/progress.csv",
+      "trials/E05c_n7_p0.062_lr0.01_s4102/progress.csv"
+    ],
+    "note": "Two seeds per start; lr=.01, no added initialization noise. Budgets differ across n; n=7 fits only about 214 updates in its 30-second pilot. Compare starts within n, not completion speed across panels. All actual epochs are shown."
+  },
+  "03_initial_p_bee": {
+    "sources": [
+      "matched_initial_p_results.csv",
+      "trials/E20_n5_p0.055_balanced_s6101/progress.csv",
+      "trials/E20_n5_p0.055_balanced_s6102/progress.csv",
+      "trials/E20_n5_p0.055_balanced_s6103/progress.csv",
+      "trials/E20_n5_p0.055_global_s6101/progress.csv",
+      "trials/E20_n5_p0.055_global_s6102/progress.csv",
+      "trials/E20_n5_p0.055_global_s6103/progress.csv",
+      "trials/E10_n5_p0.06338_balanced_s6101/progress.csv",
+      "trials/E10_n5_p0.06338_balanced_s6102/progress.csv",
+      "trials/E10_n5_p0.06338_balanced_s6103/progress.csv",
+      "trials/E10_n5_p0.06338_global_s6101/progress.csv",
+      "trials/E10_n5_p0.06338_global_s6102/progress.csv",
+      "trials/E10_n5_p0.06338_global_s6103/progress.csv",
+      "trials/E10_n5_p0.0634_balanced_s6101/progress.csv",
+      "trials/E10_n5_p0.0634_balanced_s6102/progress.csv",
+      "trials/E10_n5_p0.0634_balanced_s6103/progress.csv",
+      "trials/E10_n5_p0.0634_global_s6101/progress.csv",
+      "trials/E10_n5_p0.0634_global_s6102/progress.csv",
+      "trials/E10_n5_p0.0634_global_s6103/progress.csv"
+    ],
+    "note": "All 18 n=5,nh=6 runs; 180-second ceilings. Balanced and all-global allocations are pooled for the positive-training count. Positive means CI>=1e-7 at a visited training p, not threshold>=.0634; lower starts did not reach .0634."
+  },
+  "04_continuation_caps": {
+    "sources": [
+      "confirmation_recipe_results.csv",
+      "trials/E15*/progress.csv",
+      "trials/E17*/progress.csv"
+    ],
+    "note": "Default initializer,n=5,nh=6,p_start=.02,lr=.03,2000 updates. Left curve spans15 matched seeds. CI-vs-p uses the largest policy CI at each pre-change p; weights change between stages. Thin lines are15 seeds,thick lines the matched seed10001. Bottom p values retain original1e-6 screening brackets. pre_p_ci is policy CI before any p change."
+  },
+  "05_warmup": {
+    "sources": [
+      "trials/E14_n5_adam_j0_reference_s8101/progress.csv",
+      "trials/E14_n5_adam_j0_reference_s8102/progress.csv",
+      "trials/E14_n5_adam_j0_reference_s8103/progress.csv",
+      "trials/E14_n5_adam_j0_warmup25_s8101/progress.csv",
+      "trials/E14_n5_adam_j0_warmup25_s8102/progress.csv",
+      "trials/E14_n5_adam_j0_warmup25_s8103/progress.csv",
+      "trials/E14_n5_adam_j0_warmup100_s8101/progress.csv",
+      "trials/E14_n5_adam_j0_warmup100_s8102/progress.csv",
+      "trials/E14_n5_adam_j0_warmup100_s8103/progress.csv",
+      "trials/E14_n5_adam_j0_warmup500_s8101/progress.csv",
+      "trials/E14_n5_adam_j0_warmup500_s8102/progress.csv",
+      "trials/E14_n5_adam_j0_warmup500_s8103/progress.csv",
+      "trials/E14_n5_adam_j0_fixed_p002_s8101/progress.csv",
+      "trials/E14_n5_adam_j0_fixed_p002_s8102/progress.csv",
+      "trials/E14_n5_adam_j0_fixed_p002_s8103/progress.csv"
+    ],
+    "note": "n=5,nh=6,default initializer,p_start=.02,lr=.03,2000 total updates. Continuation cap=.002. Range bands span the same three seeds. Fixed-p control has no continuation. Warmup25 reaches .0634 but its fine threshold trails no-warmup; warmup100/500 and fixed p miss it."
+  },
+  "06_bee_breadth": {
+    "sources": [
+      "trials/E03_n5_balanced_5sites_s4101/progress.csv",
+      "trials/E03_n5_balanced_5sites_s4102/progress.csv",
+      "trials/E03_n5_concentrated_3sites_s4101/progress.csv",
+      "trials/E03_n5_concentrated_3sites_s4102/progress.csv",
+      "trials/E03_n5_many_8sites_s4101/progress.csv",
+      "trials/E03_n5_many_8sites_s4102/progress.csv",
+      "trials/E03_n5_scout_heavy_s4101/progress.csv",
+      "trials/E03_n5_scout_heavy_s4102/progress.csv",
+      "trials/E03_n5_global_only_s4101/progress.csv",
+      "trials/E03_n5_global_only_s4102/progress.csv",
+      "trials/E03_n5_local_only_s4101/progress.csv",
+      "trials/E03_n5_local_only_s4102/progress.csv"
+    ],
+    "note": "n=5,nh=6,p_start=.055,bounds +/-10,32 candidates/update,90-second ceilings,seeds4101/4102. Spread/radius use 1000-call-bin medians per run, then paired medians/ranges. Restart counts are cumulative. Curves end at the shorter run. No-scout allocation still has abandonment restarts. Retained-site spread is not whole-proposal spread; narrow CI does not establish parameter or physical-state convergence."
+  },
+  "07_widths": {
+    "sources": [
+      "adam_width_results.csv",
+      "long_width_matched_calls.csv"
+    ],
+    "note": "Left: same ten seeds,2000 Adam updates,lr=.03,p_start=.02,cap=.01; all thirty fine-checked observations. Right: actual incumbents after the last completed update at/below60000 calls; six fine checks, before local finishes. Only two n=7 seeds, not a general width ranking."
+  },
+  "08_refinement": {
+    "sources": [
+      "refinement_prefixes.csv",
+      "long_refinement_results.csv"
+    ],
+    "note": "Left: saved lr=.003/.01/.03 prefix checks from the SAME n=5 parent, fixed p=.0634; these are not independent seeds. The .001 trial was tested but has no saved prefix series in this table. Right: fixed p=parent coarse threshold-5e-5,lr=.03,300 updates,all six n=7 parents. Lower basins remain near.0633766; stronger basins approach.063452. Parent search budgets differ across widths."
+  },
+  "09_scaling": {
+    "sources": [
+      "verified_best_by_n.csv",
+      "resources/resource_measurements.csv"
+    ],
+    "note": "Best weights are not hyperparameter success-rate estimates. n=8/9 records are exact transfers. Resource costs use the validated study-local evaluator,CPU float64/complex128,one Torch thread; n=10 has one timing sample per mode. No n=30 run was performed."
+  },
+  "10_proposal_quality": {
+    "sources": [
+      "resources/proposal_diagnostics.json",
+      "trials/E06a_n5_bounds10_s5103/summary.json",
+      "trials/E06a_n5_bounds10_s5102/summary.json",
+      "trials/E06a_n5_bounds20_s5101/summary.json",
+      "trials/E03_n5_bounds_20_s4102/summary.json",
+      "trials/E03_n5_balanced_5sites_s4102/summary.json",
+      "trials/E06a_n5_bounds10_s5101/summary.json",
+      "trials/E06a_n5_bounds20_s5103/summary.json",
+      "trials/E06a_n5_bounds20_s5102/summary.json",
+      "trials/E03_n5_bounds_20_s4101/summary.json",
+      "trials/E03_n5_balanced_5sites_s4101/summary.json"
+    ],
+    "note": "Left:1000 actual uniform +/-20 scouts from one E10 run,paired with those same vectors scaled to +/-10; CI tested at.0634,neither set positive. Right:five matched seeds at n=5,nh=6,p_start=.055,radius1,90-second ceilings. Range changes proposal distribution,not just numerical step size. These are separate comparisons,not a causal link between a given scout and a given final threshold."
+  }
+}

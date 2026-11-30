@@ -1,0 +1,13 @@
+id,p_start,seed,variant,max_seconds
+E10_n5_p0.06338_balanced_s6101,0.06338,6101,direct_high_p_balanced,180
+E10_n5_p0.06338_balanced_s6102,0.06338,6102,direct_high_p_balanced,180
+E10_n5_p0.06338_balanced_s6103,0.06338,6103,direct_high_p_balanced,180
+E10_n5_p0.06338_global_s6101,0.06338,6101,direct_high_p_global,180
+E10_n5_p0.06338_global_s6102,0.06338,6102,direct_high_p_global,180
+E10_n5_p0.06338_global_s6103,0.06338,6103,direct_high_p_global,180
+E10_n5_p0.0634_balanced_s6101,0.0634,6101,direct_high_p_balanced,180
+E10_n5_p0.0634_balanced_s6102,0.0634,6102,direct_high_p_balanced,180
+E10_n5_p0.0634_balanced_s6103,0.0634,6103,direct_high_p_balanced,180
+E10_n5_p0.0634_global_s6101,0.0634,6101,direct_high_p_global,180
+E10_n5_p0.0634_global_s6102,0.0634,6102,direct_high_p_global,180
+E10_n5_p0.0634_global_s6103,0.0634,6103,direct_high_p_global,180

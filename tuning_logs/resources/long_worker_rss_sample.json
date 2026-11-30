@@ -1,0 +1,23 @@
+{
+  "observed_utc": "2026-11-27T12:14:47.311740+00:00",
+  "source": "controller heartbeat observed during this session",
+  "measurement": "one near-end RSS sample; not a peak",
+  "workers": [
+    {
+      "id": "E12_n7_cold_100k_s9101",
+      "n": 7,
+      "m": 1,
+      "nh": 16,
+      "epoch": 2974,
+      "rss_bytes": 696090624
+    },
+    {
+      "id": "E12_n7_cold_100k_s9102",
+      "n": 7,
+      "m": 1,
+      "nh": 16,
+      "epoch": 2946,
+      "rss_bytes": 720158720
+    }
+  ]
+}

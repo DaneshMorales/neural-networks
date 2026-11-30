@@ -1,0 +1,13 @@
+{
+  "id": "E08_m2_n3_p0.04_s5102",
+  "candidate_count": 13,
+  "original_witness_fine_p": 0.06337609827518464,
+  "fine_pool_p": 0.06337610900402071,
+  "winner_kind": "recent p=0.0633760221856 stage",
+  "selection_calls": 66,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 1.6613819999984116,
+  "checked_utc": "2026-11-27T13:45:37.007077+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

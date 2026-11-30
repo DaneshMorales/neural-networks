@@ -1,0 +1,13 @@
+{
+  "id": "E11_n5_jitter0.3_p0.02_lr0.03_s4101",
+  "candidate_count": 9,
+  "original_witness_fine_p": 0.06345158100128175,
+  "fine_pool_p": 0.0634515917301178,
+  "winner_kind": "recent p=0.0634514533237 stage",
+  "selection_calls": 62,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 0.19204041700140806,
+  "checked_utc": "2026-11-27T13:45:19.722883+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

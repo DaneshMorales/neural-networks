@@ -1,0 +1,61 @@
+{
+  "reviewed_utc": "2026-11-27T10:00:54.252084+00:00",
+  "health": {
+    "utc": "2026-11-27T10:00:49.803443+00:00",
+    "controller_pid": 9491,
+    "state": "training",
+    "max_workers": 2,
+    "active_trials": [
+      {
+        "id": "E11_n5_jitter4_p0.055_lr0.03_s4101",
+        "pid": 65133,
+        "state": "training",
+        "heartbeat_age_seconds": 4.093125104904175,
+        "rss_bytes": 266895360,
+        "epoch": 790,
+        "p": 0.055,
+        "ci": -5.444762818385129e-08,
+        "checkpoint_age_seconds": null
+      },
+      {
+        "id": "E11_n5_jitter4_p0.055_lr0.03_s4102",
+        "pid": 65156,
+        "state": "training",
+        "heartbeat_age_seconds": 3.994040012359619,
+        "rss_bytes": 259670016,
+        "epoch": 1,
+        "p": 0.055,
+        "ci": -0.006426172867554758,
+        "checkpoint_age_seconds": null
+      }
+    ],
+    "completed_trials": 326,
+    "failed_trials": 0,
+    "recoveries": 0,
+    "remaining_training_minutes": 194.46994269688923
+  },
+  "completed_by_experiment": {
+    "E05a": 8,
+    "E02": 42,
+    "E04": 60,
+    "E05d": 14,
+    "E03": 44,
+    "E06b": 8,
+    "E01b": 20,
+    "E13": 36,
+    "E11": 43,
+    "E06a": 6,
+    "E05c": 8,
+    "E01": 24,
+    "E05b": 4,
+    "E03b": 4,
+    "E02a": 6
+  },
+  "training_worker_hours": 6.362775298958881,
+  "total_trial_hours": 6.458115317281385,
+  "active_worker_ids": [
+    "E11_n5_jitter4_p0.055_lr0.03_s4101",
+    "E11_n5_jitter4_p0.055_lr0.03_s4102"
+  ],
+  "enabled_pending": 140
+}

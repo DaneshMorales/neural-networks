@@ -1,0 +1,81 @@
+{
+  "id": "E02_n5_fixed_p_0.02_s4101",
+  "n": 5,
+  "m": 1,
+  "nh": 6,
+  "seed": 4101,
+  "baseline_p": 0.06283424377441407,
+  "improvement_resolution": 1e-06,
+  "stride": 1,
+  "all_candidates_scanned": true,
+  "scan_completed": true,
+  "nominal_candidates": 117061,
+  "visited_candidates": 117061,
+  "filtered_below_margin_at_lower_p": 7653,
+  "screening_ci_calls": 109408,
+  "bracketing_ci_calls": 40,
+  "improvements": [
+    {
+      "threshold_p": 0.06306358337402343,
+      "negative_or_below_margin_p": 0.06306427001953124,
+      "threshold_ci": 3.849469266459238e-06,
+      "right_censored": false,
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06306358337402343
+      },
+      "source_trial": "E02_n5_fixed_p_0.02_s4101_archive",
+      "parent_trial": "E02_n5_fixed_p_0.02_s4101",
+      "source_epoch": 558,
+      "source_candidate_index": 28,
+      "source_p": 0.02,
+      "source_ci": 0.5749512494393958,
+      "source_kind": "scout",
+      "source_site_id": 4465
+    },
+    {
+      "threshold_p": 0.06312538146972657,
+      "negative_or_below_margin_p": 0.06312606811523438,
+      "threshold_ci": 8.990065301084371e-07,
+      "right_censored": false,
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06312538146972657
+      },
+      "source_trial": "E02_n5_fixed_p_0.02_s4101_archive",
+      "parent_trial": "E02_n5_fixed_p_0.02_s4101",
+      "source_epoch": 1655,
+      "source_candidate_index": 27,
+      "source_p": 0.02,
+      "source_ci": 0.4695487805658962,
+      "source_kind": "scout",
+      "source_site_id": 13240
+    }
+  ],
+  "archive_threshold_p": 0.0631254780292511,
+  "found_improvement": true,
+  "improving_witness_verified": true,
+  "seconds": 95.38402283299729,
+  "completed_utc": "2026-11-27T07:49:41.200998+00:00",
+  "comparison_label": "own_endpoint"
+}

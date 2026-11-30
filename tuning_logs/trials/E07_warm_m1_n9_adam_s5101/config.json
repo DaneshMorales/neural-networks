@@ -1,0 +1,26 @@
+{
+  "id": "E07_warm_m1_n9_adam_s5101",
+  "experiment": "E07",
+  "n": 9,
+  "m": 1,
+  "nh": 10,
+  "seed": 5101,
+  "p_start": 0.0634,
+  "max_seconds": 300,
+  "max_epochs": 300,
+  "max_calls": 1000000,
+  "threads": 1,
+  "training_deadline_utc": "2026-11-27T13:15:18+00:00",
+  "checkpoint_every_seconds": 30,
+  "optimizer": {
+    "optimizerType": "Adam",
+    "lr": 0.01,
+    "backprop_through_updates": false
+  },
+  "policy": null,
+  "variant": "embedded_n5_adam_jitter0.001",
+  "warmup_epochs": 0,
+  "initial_jitter": 0.001,
+  "embed_checkpoint": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/validation/E05b_n5_best_bee_lr0.03_epoch300/witness.pt",
+  "use_checkpoint_p": false
+}

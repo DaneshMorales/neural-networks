@@ -1,0 +1,149 @@
+{
+  "captured_utc": "2026-11-27T06:17:32.523905+00:00",
+  "files": [
+    {
+      "path": "models/nn_state.py",
+      "sha256": "887dfc7f5c332c608ab19729a771d31777632b96b43e017204ac3f2c775051cf"
+    },
+    {
+      "path": "utils/ci_training.py",
+      "sha256": "5bc2b69046dfc7096681eeb82fd19edd77182dc51554e04bbb64c3f655df2b69"
+    },
+    {
+      "path": "utils/rbm_state.py",
+      "sha256": "5f7d651f4c002c5a0a64dc0cf67bf8db19f97547f2649792d93a9d4605ee43a6"
+    },
+    {
+      "path": "utils/entropies.py",
+      "sha256": "38449c7fcf221df21679ad79720f2dbc2e5b08a827f8c6518da22160e7f5f801"
+    },
+    {
+      "path": "utils/algebra.py",
+      "sha256": "4b047dfc566128ef9530b9730a0302b8da3e6b3bbd92d526ac0aec2e500ba249"
+    },
+    {
+      "path": "utils/channels.py",
+      "sha256": "dc4cc417d866ed644fef13bf071e5c2cfd4de3fcfc336ad0fe8956e2e7ff5369"
+    },
+    {
+      "path": "utils/ci_continuation.py",
+      "sha256": "d37434e085cbb0a541bc89484230aed300e40cd9bc9c1eb435ef64638bac3cc9"
+    },
+    {
+      "path": "optimizer/pso_optimizer.py",
+      "sha256": "cab2810412f7bb3528b3c6dc091603a1243b4e1b992dc7b774e9b6904fe5bead"
+    },
+    {
+      "path": "optimizer/adam_optimizer.py",
+      "sha256": "40166959b25d09ceff43b3b2b07e471fab7c4bdfbd32261015685303109e0b27"
+    },
+    {
+      "path": "optimizer/__init__.py",
+      "sha256": "d16da740551f15c9b6edbb90d24054d7725b8f94c70336845dc14bd099610554"
+    },
+    {
+      "path": "optimizer/adam_plotter.py",
+      "sha256": "094e368338c3cb23fa0395f1ebd4506e4e1a75075c8692bab577a690fa279587"
+    },
+    {
+      "path": "optimizer/factory.py",
+      "sha256": "ddbfda9b7aeefe56321c3f762fdac062cdf7a830f7218c960f0952a4ea79049a"
+    },
+    {
+      "path": "optimizer/bee_plotter.py",
+      "sha256": "28c80a787c8c9d060a026a22d4dcb392e8d446fcf2257870d85d0ee8889273bd"
+    },
+    {
+      "path": "optimizer/pso_plotter.py",
+      "sha256": "861c056acc0b4491bb0e1ba18dffeffb8c7fcf8b5338bab91b26a34c3e4df70f"
+    },
+    {
+      "path": "optimizer/adam_config.py",
+      "sha256": "44ebf6f77acd5a996062a8b6459b0b8d6c6db9f4032a25bd17890957f3d1f639"
+    },
+    {
+      "path": "optimizer/graphing_policy.py",
+      "sha256": "3f57e879e3624077f17e993e45dbfaab9d53bb584bca67772788cd40a16e688b"
+    },
+    {
+      "path": "optimizer/bee_optimizer.py",
+      "sha256": "e148418a0729d5690b0e711b95df02d198c87ba195bc75faf37555ab6bda2e89"
+    },
+    {
+      "path": "optimizer/optimizer.py",
+      "sha256": "f50d993970f9803845b42bcba4d3a4880ce1e18ee2beafd4405783154cb5dbf1"
+    },
+    {
+      "path": "optimizer/bee_lineage.py",
+      "sha256": "26d11b42c851b6f990b22abda0d54e0090b78061d1b7c4aaee9405cda1424f7d"
+    },
+    {
+      "path": "optimizer/continuation_plots.py",
+      "sha256": "f0d033aae993ab248583cf3a00700771514dff772ef0288109316f9943fb6ba4"
+    },
+    {
+      "path": "optimizer/tests/test_ci_zoom.py",
+      "sha256": "b7a9b08a6df5f4c2fc39eff10d981bd690596768b386dcf0fee1a529de04493f"
+    },
+    {
+      "path": "optimizer/tests/test_pso_optimizer.py",
+      "sha256": "ab9a016d84287caf3b67f45c448e52902eb533cb7f32bd5c47826ad2100c52dc"
+    },
+    {
+      "path": "optimizer/tests/test_continuation_policy.py",
+      "sha256": "d482ace4f3b691030047ffc4cbae7acdd10187602e5793195b21a0d3575a9b53"
+    },
+    {
+      "path": "optimizer/tests/test_grad_window_decay.py",
+      "sha256": "7355bb6efcb42e963d8fbd70856e3d1502c701ed14d6d2b416418a92f0fc6233"
+    },
+    {
+      "path": "optimizer/tests/test_continuation_plots.py",
+      "sha256": "c361956ffe00c2e25f9a0518a12542f00040b30251fcf0507ff3dd77ee39e347"
+    },
+    {
+      "path": "optimizer/tests/test_bee_lineage.py",
+      "sha256": "e309c9deb575ca1baf059639fd6343ecd17b6730eef95d9b9c231615c68a4927"
+    },
+    {
+      "path": "optimizer/tests/test_bee_optimizer.py",
+      "sha256": "cadabbd26e52b489ddb33b6c55e5ab1eae6045a7e13608d08463df4e54065ff5"
+    },
+    {
+      "path": "optimizer/tests/test_training_progress.py",
+      "sha256": "16870e670391ecdb47ad2f41d16c133cbd1e900c3eeab98b5b64f5d7b4c1bccc"
+    },
+    {
+      "path": "optimizer/tests/test_adam_plotter.py",
+      "sha256": "55af102a588124b80ded38e07bf888bb574fcd86caa6ad237026f9f99bf5a430"
+    },
+    {
+      "path": "optimizer/tests/test_bee_plotter.py",
+      "sha256": "463bb2b181d10e19b363959d81cf6d4100f58db3732123a316d8fe6df7844bb1"
+    },
+    {
+      "path": "optimizer/tests/test_pso_plotter.py",
+      "sha256": "70634fea0d5b79f7c48aa02c2985721a1c1151f820106dd7aaad5b28df556031"
+    },
+    {
+      "path": "optimizer/tests/test_adam_optimizer.py",
+      "sha256": "17aad67ed70c5bdfc772843bf7dfd852477852478801ca162d6558e0a0287198"
+    },
+    {
+      "path": "optimizer/continuation_policy/grad_policy.py",
+      "sha256": "1bffb6c7ea0ed6b2abcb3c093e59e0564a1c9c03c8316b15ccb5d006c9564b43"
+    },
+    {
+      "path": "optimizer/continuation_policy/policy.py",
+      "sha256": "1da32f967e034e45a4319bbc7552f47d1d2de5114d9ebda613209b44cd120637"
+    },
+    {
+      "path": "optimizer/continuation_policy/__init__.py",
+      "sha256": "97605b5b4b4789bbc22c24ea499759a4c7edb224201a48eaf2d882f34580cdc0"
+    },
+    {
+      "path": "optimizer/continuation_policy/naive_policy.py",
+      "sha256": "f022af5814c438e0a1950666a19b11b13a4ca3f57751a58b83550864aa8f5715"
+    }
+  ]
+}

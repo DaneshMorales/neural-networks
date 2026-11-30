@@ -1,0 +1,26 @@
+{
+  "id": "E05b_n5_best_bee_lr0.03",
+  "experiment": "E05b",
+  "n": 5,
+  "m": 1,
+  "nh": 6,
+  "seed": 4102,
+  "p_start": 0.0634,
+  "max_seconds": 30,
+  "max_epochs": 1000,
+  "max_calls": 1000000,
+  "threads": 1,
+  "training_deadline_utc": "2026-11-27T13:15:18+00:00",
+  "checkpoint_every_seconds": 30,
+  "optimizer": {
+    "optimizerType": "Adam",
+    "lr": 0.03,
+    "backprop_through_updates": false
+  },
+  "policy": null,
+  "variant": "best_bee_fixed_refine_lr0.03",
+  "warmup_epochs": 0,
+  "initial_checkpoint": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/validation/E03_n5_bounds_20_s4102/witness.pt",
+  "use_checkpoint_p": false,
+  "initialization": "best cold Bee state, seed 4102; same starting state for all lrs"
+}

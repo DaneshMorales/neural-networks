@@ -1,0 +1,13 @@
+{
+  "id": "E07_warm_m1_n9_adam_s5101",
+  "candidate_count": 1,
+  "original_witness_fine_p": 0.06345194578170778,
+  "fine_pool_p": 0.06345194578170778,
+  "winner_kind": "original witness",
+  "selection_calls": 27,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 34.6385588330013,
+  "checked_utc": "2026-11-27T13:44:56.801736+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

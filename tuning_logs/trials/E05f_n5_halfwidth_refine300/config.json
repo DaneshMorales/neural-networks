@@ -1,0 +1,25 @@
+{
+  "id": "E05f_n5_halfwidth_refine300",
+  "experiment": "E05f",
+  "n": 5,
+  "m": 1,
+  "nh": 3,
+  "seed": 5101,
+  "p_start": 0.0634,
+  "max_seconds": 30,
+  "max_epochs": 300,
+  "max_calls": 1000000,
+  "threads": 1,
+  "training_deadline_utc": "2026-11-27T13:15:18+00:00",
+  "checkpoint_every_seconds": 30,
+  "optimizer": {
+    "optimizerType": "Adam",
+    "lr": 0.03,
+    "backprop_through_updates": false
+  },
+  "policy": null,
+  "variant": "halfwidth_fixed_p_finish",
+  "warmup_epochs": 0,
+  "initial_checkpoint": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/trials/E06d_n5_nh3_b20_s5101/witness.pt",
+  "use_checkpoint_p": false
+}

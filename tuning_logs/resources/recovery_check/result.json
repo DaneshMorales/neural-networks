@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "epochs": 40,
+  "p_steps": 21,
+  "description": "20 updates + checkpoint reload + 20 equals uninterrupted 40, including Bee RNG and p schedule"
+}

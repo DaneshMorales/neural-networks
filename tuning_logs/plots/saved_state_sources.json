@@ -1,0 +1,44 @@
+[
+  {
+    "label": "Fixed p=0.02: CI incumbent",
+    "source": "E02_n5_fixed_p_0.02_s4101",
+    "threshold_p": 0.061909219622612005,
+    "kind": "optimizer incumbent"
+  },
+  {
+    "label": "Fixed p=0.02: retained best",
+    "source": "E02_n5_fixed_p_0.02_s4101",
+    "threshold_p": 0.06283439934253693,
+    "kind": "saved state"
+  },
+  {
+    "label": "Continuation from 0.02",
+    "source": "E01_n5_h6_p0.020_s4101",
+    "threshold_p": 0.06329403340816499,
+    "kind": "optimizer incumbent"
+  },
+  {
+    "label": "Continuation from 0.055",
+    "source": "E01_n5_h6_p0.055_s4101",
+    "threshold_p": 0.06336634039878847,
+    "kind": "optimizer incumbent"
+  },
+  {
+    "label": "Discarded scout",
+    "source": "E02_n5_fixed_p_0.02_s4101_archive",
+    "threshold_p": 0.0631254780292511,
+    "kind": "saved state"
+  },
+  {
+    "label": "Same scout + Adam",
+    "source": "E05a_n5_archive_continuation_lr0.03_parent4101",
+    "threshold_p": 0.06329773485660553,
+    "kind": "saved state"
+  },
+  {
+    "label": "Constructed reference",
+    "source": "control_n5_h6_b10",
+    "threshold_p": 0.06345086216926575,
+    "kind": "constructed repetition RBM"
+  }
+]

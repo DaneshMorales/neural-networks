@@ -1,0 +1,60 @@
+{
+  "threshold_p": 0.06345159709453584,
+  "negative_or_below_margin_p": 0.06345160245895387,
+  "threshold_ci": 1.3101233031775905e-07,
+  "right_censored": false,
+  "problem": {
+    "n": 5,
+    "m": 1,
+    "dR": 2,
+    "dA": 2,
+    "basisType": "raw",
+    "encoding": "d-ary",
+    "modelType": "RBM",
+    "modelSpec": {
+      "nh": 6
+    },
+    "channelType": "Depol",
+    "p": 0.06345159709453584
+  },
+  "source_trial": "E14_n5_adam_j0_cap0.05_s8102_fine_pool",
+  "source_path": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/trials/E14_n5_adam_j0_cap0.05_s8102/fine_pool_witness.pt",
+  "original_threshold_p": 0.06345159709453584,
+  "independent_ci": 1.3101233120593747e-07,
+  "joint_ci": 1.3101233120593747e-07,
+  "state_norm": 0.9999999999999999,
+  "reference_entropy_bits": 0.9999982182812625,
+  "local_qubit_entropies_bits": [
+    0.9999982182812625,
+    0.9999978876322524,
+    0.9999982216520761,
+    0.9999980502965216,
+    0.9999990152926206,
+    0.9999976674367774
+  ],
+  "local_qubit_order": "reference bits, then input bits",
+  "top_two_basis_probability_mass": 0.9935815309043294,
+  "dominant_input_hamming_distance": 5,
+  "reference_eigenvalues": [
+    0.5007858093951774,
+    0.49921419060482247
+  ],
+  "reference_numerical_rank": 2,
+  "reference_rank_tolerance": 1e-08,
+  "reference_mass_beyond_two": 0.0,
+  "maximum_parameter_magnitude": 3.6317993056034705,
+  "trace_real": 0.9999999999999998,
+  "trace_imag": 0.0,
+  "hermitian_error": 0.0,
+  "min_eigenvalue": 1.6496380009396566e-05,
+  "verified": true,
+  "dci_dp": -6.545481601570019,
+  "p_gradient_finite_difference": -6.5454816038368335,
+  "p_gradient_error": 2.266814291829178e-09,
+  "gradient_verified": true,
+  "checked_utc": "2026-11-27T13:45:23.682410+00:00",
+  "validation_seconds": 0.04053099999873666,
+  "bracket_tolerance": 1e-08,
+  "ci_margin_bits": 1e-07,
+  "bracketing_calls": 27
+}

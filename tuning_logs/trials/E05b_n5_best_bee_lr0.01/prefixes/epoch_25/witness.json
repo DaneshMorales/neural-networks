@@ -1,0 +1,24 @@
+{
+  "threshold_p": 0.06344920456409456,
+  "negative_or_below_margin_p": 0.06344920992851258,
+  "threshold_ci": 1.0455379095830608e-07,
+  "right_censored": false,
+  "problem": {
+    "n": 5,
+    "m": 1,
+    "dR": 2,
+    "dA": 2,
+    "basisType": "raw",
+    "encoding": "d-ary",
+    "modelType": "RBM",
+    "modelSpec": {
+      "nh": 6
+    },
+    "channelType": "Depol",
+    "p": 0.06344920456409456
+  },
+  "source_trial": "E05b_n5_best_bee_lr0.01_epoch25",
+  "parent_trial": "E05b_n5_best_bee_lr0.01",
+  "source_epoch": 25,
+  "independent_ci": 1.0455379229057371e-07
+}

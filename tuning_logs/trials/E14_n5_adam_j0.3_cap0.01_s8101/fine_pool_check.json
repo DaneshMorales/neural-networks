@@ -1,0 +1,13 @@
+{
+  "id": "E14_n5_adam_j0.3_cap0.01_s8101",
+  "candidate_count": 8,
+  "original_witness_fine_p": 0.06345160245895387,
+  "fine_pool_p": 0.06345160782337189,
+  "winner_kind": "recent p=0.0634514735522 stage",
+  "selection_calls": 61,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 0.18832900000415975,
+  "checked_utc": "2026-11-27T13:45:22.289661+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

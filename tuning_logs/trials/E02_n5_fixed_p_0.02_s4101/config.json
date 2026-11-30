@@ -1,0 +1,33 @@
+{
+  "id": "E02_n5_fixed_p_0.02_s4101",
+  "experiment": "E02",
+  "n": 5,
+  "m": 1,
+  "nh": 6,
+  "seed": 4101,
+  "p_start": 0.02,
+  "max_seconds": 90,
+  "max_epochs": 30000,
+  "max_calls": 1000000,
+  "threads": 1,
+  "training_deadline_utc": "2026-11-27T13:15:18+00:00",
+  "checkpoint_every_seconds": 30,
+  "optimizer": {
+    "optimizerType": "Bee",
+    "n_sites": 5,
+    "n_elite_sites": 1,
+    "n_foragers_site": 4,
+    "n_foragers_elite": 8,
+    "n_scouts": 8,
+    "stagnation_limit": 20,
+    "shrink_factor": 0.1,
+    "initial_ngh": 0.1,
+    "min_param_value": -10.0,
+    "max_param_value": 10.0,
+    "init_spread": 1.5,
+    "seed": 4101
+  },
+  "policy": null,
+  "variant": "fixed_p_0.02",
+  "warmup_epochs": 0
+}

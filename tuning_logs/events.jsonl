@@ -1,0 +1,1229 @@
+{"utc": "2026-11-27T06:16:04.161979+00:00", "event": "controller_started", "pid": 7604, "completed": 0}
+{"utc": "2026-11-27T06:16:04.168593+00:00", "event": "trial_started", "id": "E01_n1_h2_p0.020_s4101", "pid": 7608, "attempt": 1}
+{"utc": "2026-11-27T06:16:39.231381+00:00", "event": "trial_completed", "id": "E01_n1_h2_p0.020_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:16:39.236202+00:00", "event": "trial_started", "id": "E01_n1_h2_p0.040_s4101", "pid": 7651, "attempt": 1}
+{"utc": "2026-11-27T06:17:14.288663+00:00", "event": "trial_completed", "id": "E01_n1_h2_p0.040_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:17:14.300164+00:00", "event": "trial_started", "id": "E01_n1_h2_p0.055_s4101", "pid": 7659, "attempt": 1}
+{"utc": "2026-11-27T06:17:49.366412+00:00", "event": "trial_completed", "id": "E01_n1_h2_p0.055_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:17:49.379340+00:00", "event": "trial_started", "id": "E01_n3_h4_p0.020_s4101", "pid": 7678, "attempt": 1}
+{"utc": "2026-11-27T06:19:29.567165+00:00", "event": "trial_completed", "id": "E01_n3_h4_p0.020_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:19:29.579865+00:00", "event": "trial_started", "id": "E01_n3_h4_p0.040_s4101", "pid": 7717, "attempt": 1}
+{"utc": "2026-11-27T06:21:09.781653+00:00", "event": "trial_completed", "id": "E01_n3_h4_p0.040_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:21:09.795834+00:00", "event": "trial_started", "id": "E01_n3_h4_p0.055_s4101", "pid": 7744, "attempt": 1}
+{"utc": "2026-11-27T06:22:49.971935+00:00", "event": "trial_completed", "id": "E01_n3_h4_p0.055_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:22:49.986198+00:00", "event": "trial_started", "id": "E01_n5_h6_p0.020_s4101", "pid": 7766, "attempt": 1}
+{"utc": "2026-11-27T06:24:25.170321+00:00", "event": "trial_completed", "id": "E01_n5_h6_p0.020_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:24:25.184578+00:00", "event": "trial_started", "id": "E01_n5_h6_p0.040_s4101", "pid": 7791, "attempt": 1}
+{"utc": "2026-11-27T06:26:00.371041+00:00", "event": "trial_completed", "id": "E01_n5_h6_p0.040_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:26:00.385420+00:00", "event": "trial_started", "id": "E01_n5_h6_p0.055_s4101", "pid": 7837, "attempt": 1}
+{"utc": "2026-11-27T06:27:35.552345+00:00", "event": "trial_completed", "id": "E01_n5_h6_p0.055_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:27:35.565541+00:00", "event": "trial_started", "id": "E01_n7_h8_p0.020_s4101", "pid": 7873, "attempt": 1}
+{"utc": "2026-11-27T06:29:10.751243+00:00", "event": "trial_completed", "id": "E01_n7_h8_p0.020_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:29:10.765506+00:00", "event": "trial_started", "id": "E01_n7_h8_p0.040_s4101", "pid": 7916, "attempt": 1}
+{"utc": "2026-11-27T06:30:45.977575+00:00", "event": "trial_completed", "id": "E01_n7_h8_p0.040_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:30:45.983937+00:00", "event": "trial_started", "id": "E01_n7_h8_p0.055_s4101", "pid": 7978, "attempt": 1}
+{"utc": "2026-11-27T06:32:21.196720+00:00", "event": "trial_completed", "id": "E01_n7_h8_p0.055_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:32:21.204367+00:00", "event": "trial_started", "id": "E02a_n1_cap_0.0001_s4101", "pid": 7987, "attempt": 1}
+{"utc": "2026-11-27T06:32:46.265760+00:00", "event": "trial_completed", "id": "E02a_n1_cap_0.0001_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:32:46.273008+00:00", "event": "trial_started", "id": "E02a_n1_cap_0.002_s4101", "pid": 7998, "attempt": 1}
+{"utc": "2026-11-27T06:33:11.334251+00:00", "event": "trial_completed", "id": "E02a_n1_cap_0.002_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:33:11.343082+00:00", "event": "trial_started", "id": "E02a_n1_cap_0.01_s4101", "pid": 8002, "attempt": 1}
+{"utc": "2026-11-27T06:33:36.398418+00:00", "event": "trial_completed", "id": "E02a_n1_cap_0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:33:36.402606+00:00", "event": "trial_started", "id": "E02a_n1_cap_0.05_s4101", "pid": 8036, "attempt": 1}
+{"utc": "2026-11-27T06:34:01.464213+00:00", "event": "trial_completed", "id": "E02a_n1_cap_0.05_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:34:01.472434+00:00", "event": "trial_started", "id": "E02a_n1_reserve_0.002_s4101", "pid": 8039, "attempt": 1}
+{"utc": "2026-11-27T06:34:26.533481+00:00", "event": "trial_completed", "id": "E02a_n1_reserve_0.002_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:34:26.541965+00:00", "event": "trial_started", "id": "E02a_n1_reserve_0.01_s4101", "pid": 8045, "attempt": 1}
+{"utc": "2026-11-27T06:34:51.603274+00:00", "event": "trial_completed", "id": "E02a_n1_reserve_0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:34:51.610704+00:00", "event": "trial_started", "id": "E01_n1_h2_p0.020_s4102", "pid": 8051, "attempt": 1}
+{"utc": "2026-11-27T06:35:26.699471+00:00", "event": "trial_completed", "id": "E01_n1_h2_p0.020_s4102", "attempt": 1}
+{"utc": "2026-11-27T06:35:26.707016+00:00", "event": "trial_started", "id": "E01_n1_h2_p0.040_s4102", "pid": 8068, "attempt": 1}
+{"utc": "2026-11-27T06:36:01.790835+00:00", "event": "trial_completed", "id": "E01_n1_h2_p0.040_s4102", "attempt": 1}
+{"utc": "2026-11-27T06:36:01.800104+00:00", "event": "trial_started", "id": "E01_n1_h2_p0.055_s4102", "pid": 8072, "attempt": 1}
+{"utc": "2026-11-27T06:36:36.873287+00:00", "event": "trial_completed", "id": "E01_n1_h2_p0.055_s4102", "attempt": 1}
+{"utc": "2026-11-27T06:36:36.880842+00:00", "event": "trial_started", "id": "E01_n3_h4_p0.020_s4102", "pid": 8075, "attempt": 1}
+{"utc": "2026-11-27T06:38:12.074538+00:00", "event": "trial_completed", "id": "E01_n3_h4_p0.020_s4102", "attempt": 1}
+{"utc": "2026-11-27T06:38:12.079032+00:00", "event": "trial_started", "id": "E01_n3_h4_p0.040_s4102", "pid": 8123, "attempt": 1}
+{"utc": "2026-11-27T06:39:52.191873+00:00", "event": "trial_completed", "id": "E01_n3_h4_p0.040_s4102", "attempt": 1}
+{"utc": "2026-11-27T06:39:52.200625+00:00", "event": "trial_started", "id": "E01_n3_h4_p0.055_s4102", "pid": 8167, "attempt": 1}
+{"utc": "2026-11-27T06:41:32.336998+00:00", "event": "trial_completed", "id": "E01_n3_h4_p0.055_s4102", "attempt": 1}
+{"utc": "2026-11-27T06:41:32.348609+00:00", "event": "trial_started", "id": "E01_n5_h6_p0.020_s4102", "pid": 8654, "attempt": 1}
+{"utc": "2026-11-27T06:43:07.470112+00:00", "event": "trial_completed", "id": "E01_n5_h6_p0.020_s4102", "attempt": 1}
+{"utc": "2026-11-27T06:43:07.477335+00:00", "event": "trial_started", "id": "E01_n5_h6_p0.040_s4102", "pid": 9105, "attempt": 1}
+{"utc": "2026-11-27T06:46:19.246628+00:00", "event": "controller_started", "pid": 9491, "workers": 2, "completed": 26}
+{"utc": "2026-11-27T06:46:19.253023+00:00", "event": "trial_started", "id": "E01_n5_h6_p0.055_s4102", "pid": 9494, "attempt": 1}
+{"utc": "2026-11-27T06:46:19.256797+00:00", "event": "trial_started", "id": "E01_n7_h8_p0.020_s4102", "pid": 9495, "attempt": 1}
+{"utc": "2026-11-27T06:47:54.395346+00:00", "event": "trial_completed", "id": "E01_n5_h6_p0.055_s4102", "attempt": 1}
+{"utc": "2026-11-27T06:47:54.400090+00:00", "event": "trial_completed", "id": "E01_n7_h8_p0.020_s4102", "attempt": 1}
+{"utc": "2026-11-27T06:47:54.411282+00:00", "event": "trial_started", "id": "E01_n7_h8_p0.040_s4102", "pid": 10073, "attempt": 1}
+{"utc": "2026-11-27T06:47:54.417725+00:00", "event": "trial_started", "id": "E01_n7_h8_p0.055_s4102", "pid": 10074, "attempt": 1}
+{"utc": "2026-11-27T06:49:29.538975+00:00", "event": "trial_completed", "id": "E01_n7_h8_p0.040_s4102", "attempt": 1}
+{"utc": "2026-11-27T06:49:29.542848+00:00", "event": "trial_completed", "id": "E01_n7_h8_p0.055_s4102", "attempt": 1}
+{"utc": "2026-11-27T06:49:29.550523+00:00", "event": "trial_started", "id": "E01b_n3_p0.0630_s4101", "pid": 10522, "attempt": 1}
+{"utc": "2026-11-27T06:49:29.556378+00:00", "event": "trial_started", "id": "E01b_n3_p0.0633_s4101", "pid": 10523, "attempt": 1}
+{"utc": "2026-11-27T06:51:09.690067+00:00", "event": "trial_completed", "id": "E01b_n3_p0.0630_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:51:09.695869+00:00", "event": "trial_completed", "id": "E01b_n3_p0.0633_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:51:09.702669+00:00", "event": "trial_started", "id": "E01b_n5_p0.0600_s4101", "pid": 11042, "attempt": 1}
+{"utc": "2026-11-27T06:51:09.706820+00:00", "event": "trial_started", "id": "E01b_n5_p0.0620_s4101", "pid": 11043, "attempt": 1}
+{"utc": "2026-11-27T06:52:44.917460+00:00", "event": "trial_completed", "id": "E01b_n5_p0.0600_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:52:44.922178+00:00", "event": "trial_completed", "id": "E01b_n5_p0.0620_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:52:44.927568+00:00", "event": "trial_started", "id": "E01b_n5_p0.0630_s4101", "pid": 11611, "attempt": 1}
+{"utc": "2026-11-27T06:52:44.930977+00:00", "event": "trial_started", "id": "E01b_n5_p0.0633_s4101", "pid": 11612, "attempt": 1}
+{"utc": "2026-11-27T06:54:20.132412+00:00", "event": "trial_completed", "id": "E01b_n5_p0.0630_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:54:20.139781+00:00", "event": "trial_completed", "id": "E01b_n5_p0.0633_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:54:20.146437+00:00", "event": "trial_started", "id": "E01b_n7_p0.0600_s4101", "pid": 12058, "attempt": 1}
+{"utc": "2026-11-27T06:54:20.150853+00:00", "event": "trial_started", "id": "E01b_n7_p0.0620_s4101", "pid": 12059, "attempt": 1}
+{"utc": "2026-11-27T06:55:55.330406+00:00", "event": "trial_completed", "id": "E01b_n7_p0.0600_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:55:55.334141+00:00", "event": "trial_started", "id": "E01b_n7_p0.0630_s4101", "pid": 12441, "attempt": 1}
+{"utc": "2026-11-27T06:56:00.348252+00:00", "event": "trial_completed", "id": "E01b_n7_p0.0620_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:56:00.352175+00:00", "event": "trial_started", "id": "E01b_n7_p0.0633_s4101", "pid": 12472, "attempt": 1}
+{"utc": "2026-11-27T06:57:30.528033+00:00", "event": "trial_completed", "id": "E01b_n7_p0.0630_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:57:30.532303+00:00", "event": "trial_started", "id": "E01b_n3_p0.0630_s4102", "pid": 12905, "attempt": 1}
+{"utc": "2026-11-27T06:57:35.545918+00:00", "event": "trial_completed", "id": "E01b_n7_p0.0633_s4101", "attempt": 1}
+{"utc": "2026-11-27T06:57:35.549587+00:00", "event": "trial_started", "id": "E01b_n3_p0.0633_s4102", "pid": 12930, "attempt": 1}
+{"utc": "2026-11-27T06:59:10.757735+00:00", "event": "trial_completed", "id": "E01b_n3_p0.0630_s4102", "attempt": 1}
+{"utc": "2026-11-27T06:59:10.764073+00:00", "event": "trial_completed", "id": "E01b_n3_p0.0633_s4102", "attempt": 1}
+{"utc": "2026-11-27T06:59:10.770299+00:00", "event": "trial_started", "id": "E01b_n5_p0.0600_s4102", "pid": 13409, "attempt": 1}
+{"utc": "2026-11-27T06:59:10.774005+00:00", "event": "trial_started", "id": "E01b_n5_p0.0620_s4102", "pid": 13410, "attempt": 1}
+{"utc": "2026-11-27T07:00:20.921138+00:00", "event": "hourly_health_check", "hour": 1, "completed": 42, "failures": 0, "recoveries": 0}
+{"utc": "2026-11-27T07:00:45.977930+00:00", "event": "trial_completed", "id": "E01b_n5_p0.0600_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:00:45.985095+00:00", "event": "trial_completed", "id": "E01b_n5_p0.0620_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:00:45.992235+00:00", "event": "trial_started", "id": "E01b_n5_p0.0630_s4102", "pid": 13857, "attempt": 1}
+{"utc": "2026-11-27T07:00:45.995978+00:00", "event": "trial_started", "id": "E01b_n5_p0.0633_s4102", "pid": 13858, "attempt": 1}
+{"utc": "2026-11-27T07:02:21.193351+00:00", "event": "trial_completed", "id": "E01b_n5_p0.0630_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:02:21.199638+00:00", "event": "trial_completed", "id": "E01b_n5_p0.0633_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:02:21.206430+00:00", "event": "trial_started", "id": "E01b_n7_p0.0600_s4102", "pid": 14315, "attempt": 1}
+{"utc": "2026-11-27T07:02:21.210475+00:00", "event": "trial_started", "id": "E01b_n7_p0.0620_s4102", "pid": 14316, "attempt": 1}
+{"utc": "2026-11-27T07:04:01.402661+00:00", "event": "trial_completed", "id": "E01b_n7_p0.0600_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:04:01.411043+00:00", "event": "trial_completed", "id": "E01b_n7_p0.0620_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:04:01.418159+00:00", "event": "trial_started", "id": "E01b_n7_p0.0630_s4102", "pid": 14722, "attempt": 1}
+{"utc": "2026-11-27T07:04:01.422164+00:00", "event": "trial_started", "id": "E01b_n7_p0.0633_s4102", "pid": 14723, "attempt": 1}
+{"utc": "2026-11-27T07:05:36.603084+00:00", "event": "trial_completed", "id": "E01b_n7_p0.0630_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:05:36.612414+00:00", "event": "trial_completed", "id": "E01b_n7_p0.0633_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:05:36.619672+00:00", "event": "trial_started", "id": "E02_n5_reference_s4101", "pid": 15185, "attempt": 1}
+{"utc": "2026-11-27T07:05:36.623657+00:00", "event": "trial_started", "id": "E02_n5_reference_s4102", "pid": 15186, "attempt": 1}
+{"utc": "2026-11-27T07:07:11.856836+00:00", "event": "trial_completed", "id": "E02_n5_reference_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:07:11.863492+00:00", "event": "trial_completed", "id": "E02_n5_reference_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:07:11.869892+00:00", "event": "trial_started", "id": "E02_n5_cap_0.0001_s4101", "pid": 15641, "attempt": 1}
+{"utc": "2026-11-27T07:07:11.873431+00:00", "event": "trial_started", "id": "E02_n5_cap_0.0001_s4102", "pid": 15642, "attempt": 1}
+{"utc": "2026-11-27T07:08:47.117306+00:00", "event": "trial_completed", "id": "E02_n5_cap_0.0001_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:08:47.124020+00:00", "event": "trial_completed", "id": "E02_n5_cap_0.0001_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:08:47.129693+00:00", "event": "trial_started", "id": "E02_n5_cap_0.01_s4101", "pid": 16121, "attempt": 1}
+{"utc": "2026-11-27T07:08:47.133074+00:00", "event": "trial_started", "id": "E02_n5_cap_0.01_s4102", "pid": 16122, "attempt": 1}
+{"utc": "2026-11-27T07:10:22.374071+00:00", "event": "trial_completed", "id": "E02_n5_cap_0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:10:22.380935+00:00", "event": "trial_completed", "id": "E02_n5_cap_0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:10:22.387330+00:00", "event": "trial_started", "id": "E02_n5_cap_0.05_s4101", "pid": 16626, "attempt": 1}
+{"utc": "2026-11-27T07:10:22.391062+00:00", "event": "trial_started", "id": "E02_n5_cap_0.05_s4102", "pid": 16627, "attempt": 1}
+{"utc": "2026-11-27T07:11:57.632388+00:00", "event": "trial_completed", "id": "E02_n5_cap_0.05_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:11:57.639649+00:00", "event": "trial_completed", "id": "E02_n5_cap_0.05_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:11:57.646042+00:00", "event": "trial_started", "id": "E02_n5_growth_1e-6_s4101", "pid": 17069, "attempt": 1}
+{"utc": "2026-11-27T07:11:57.649741+00:00", "event": "trial_started", "id": "E02_n5_growth_1e-6_s4102", "pid": 17070, "attempt": 1}
+{"utc": "2026-11-27T07:13:32.886608+00:00", "event": "trial_completed", "id": "E02_n5_growth_1e-6_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:13:32.895104+00:00", "event": "trial_completed", "id": "E02_n5_growth_1e-6_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:13:32.901777+00:00", "event": "trial_started", "id": "E02_n5_growth_1e-4_s4101", "pid": 17526, "attempt": 1}
+{"utc": "2026-11-27T07:13:32.905707+00:00", "event": "trial_started", "id": "E02_n5_growth_1e-4_s4102", "pid": 17527, "attempt": 1}
+{"utc": "2026-11-27T07:15:08.146135+00:00", "event": "trial_completed", "id": "E02_n5_growth_1e-4_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:15:08.152657+00:00", "event": "trial_completed", "id": "E02_n5_growth_1e-4_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:15:08.157794+00:00", "event": "trial_started", "id": "E02_n5_target_1e-7_s4101", "pid": 17971, "attempt": 1}
+{"utc": "2026-11-27T07:15:08.160893+00:00", "event": "trial_started", "id": "E02_n5_target_1e-7_s4102", "pid": 17972, "attempt": 1}
+{"utc": "2026-11-27T07:16:43.401682+00:00", "event": "trial_completed", "id": "E02_n5_target_1e-7_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:16:43.409358+00:00", "event": "trial_completed", "id": "E02_n5_target_1e-7_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:16:43.415248+00:00", "event": "trial_started", "id": "E02_n5_target_1e-5_s4101", "pid": 18443, "attempt": 1}
+{"utc": "2026-11-27T07:16:43.418778+00:00", "event": "trial_started", "id": "E02_n5_target_1e-5_s4102", "pid": 18444, "attempt": 1}
+{"utc": "2026-11-27T07:18:18.660519+00:00", "event": "trial_completed", "id": "E02_n5_target_1e-5_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:18:18.667467+00:00", "event": "trial_completed", "id": "E02_n5_target_1e-5_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:18:18.672037+00:00", "event": "trial_started", "id": "E02_n5_target_1e-4_s4101", "pid": 18926, "attempt": 1}
+{"utc": "2026-11-27T07:18:18.675216+00:00", "event": "trial_started", "id": "E02_n5_target_1e-4_s4102", "pid": 18927, "attempt": 1}
+{"utc": "2026-11-27T07:19:53.915524+00:00", "event": "trial_completed", "id": "E02_n5_target_1e-4_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:19:53.921907+00:00", "event": "trial_completed", "id": "E02_n5_target_1e-4_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:19:53.927559+00:00", "event": "trial_started", "id": "E02_n5_fixed_decay_s4101", "pid": 19373, "attempt": 1}
+{"utc": "2026-11-27T07:19:53.930949+00:00", "event": "trial_started", "id": "E02_n5_fixed_decay_s4102", "pid": 19374, "attempt": 1}
+{"utc": "2026-11-27T07:21:29.161880+00:00", "event": "trial_completed", "id": "E02_n5_fixed_decay_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:21:29.168765+00:00", "event": "trial_completed", "id": "E02_n5_fixed_decay_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:21:29.173165+00:00", "event": "trial_started", "id": "E02_n5_no_decay_s4101", "pid": 19818, "attempt": 1}
+{"utc": "2026-11-27T07:21:29.176262+00:00", "event": "trial_started", "id": "E02_n5_no_decay_s4102", "pid": 19819, "attempt": 1}
+{"utc": "2026-11-27T07:23:04.441235+00:00", "event": "trial_completed", "id": "E02_n5_no_decay_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:23:04.448847+00:00", "event": "trial_completed", "id": "E02_n5_no_decay_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:23:04.453737+00:00", "event": "trial_started", "id": "E02_n5_reserve_0.002_s4101", "pid": 20284, "attempt": 1}
+{"utc": "2026-11-27T07:23:04.456743+00:00", "event": "trial_started", "id": "E02_n5_reserve_0.002_s4102", "pid": 20285, "attempt": 1}
+{"utc": "2026-11-27T07:24:39.708187+00:00", "event": "trial_completed", "id": "E02_n5_reserve_0.002_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:24:39.715627+00:00", "event": "trial_completed", "id": "E02_n5_reserve_0.002_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:24:39.721628+00:00", "event": "trial_started", "id": "E02_n5_reserve_0.01_s4101", "pid": 20754, "attempt": 1}
+{"utc": "2026-11-27T07:24:39.725310+00:00", "event": "trial_started", "id": "E02_n5_reserve_0.01_s4102", "pid": 20755, "attempt": 1}
+{"utc": "2026-11-27T07:26:14.954204+00:00", "event": "trial_completed", "id": "E02_n5_reserve_0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:26:14.962154+00:00", "event": "trial_completed", "id": "E02_n5_reserve_0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:26:14.968205+00:00", "event": "trial_started", "id": "E02_n5_warmup_25_s4101", "pid": 21243, "attempt": 1}
+{"utc": "2026-11-27T07:26:14.971862+00:00", "event": "trial_started", "id": "E02_n5_warmup_25_s4102", "pid": 21244, "attempt": 1}
+{"utc": "2026-11-27T07:27:50.215273+00:00", "event": "trial_completed", "id": "E02_n5_warmup_25_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:27:50.221699+00:00", "event": "trial_completed", "id": "E02_n5_warmup_25_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:27:50.225818+00:00", "event": "trial_started", "id": "E02_n5_warmup_100_s4101", "pid": 21644, "attempt": 1}
+{"utc": "2026-11-27T07:27:50.228656+00:00", "event": "trial_started", "id": "E02_n5_warmup_100_s4102", "pid": 21645, "attempt": 1}
+{"utc": "2026-11-27T07:29:25.474526+00:00", "event": "trial_completed", "id": "E02_n5_warmup_100_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:29:25.482245+00:00", "event": "trial_completed", "id": "E02_n5_warmup_100_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:29:25.486635+00:00", "event": "trial_started", "id": "E02_n5_fixed_p_0.02_s4101", "pid": 22128, "attempt": 1}
+{"utc": "2026-11-27T07:29:25.489576+00:00", "event": "trial_started", "id": "E02_n5_fixed_p_0.02_s4102", "pid": 22129, "attempt": 1}
+{"utc": "2026-11-27T07:31:00.718589+00:00", "event": "trial_completed", "id": "E02_n5_fixed_p_0.02_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:31:00.725526+00:00", "event": "trial_completed", "id": "E02_n5_fixed_p_0.02_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:31:00.730208+00:00", "event": "trial_started", "id": "E02_n5_fixed_p_0.06_s4101", "pid": 22595, "attempt": 1}
+{"utc": "2026-11-27T07:31:00.732966+00:00", "event": "trial_started", "id": "E02_n5_fixed_p_0.06_s4102", "pid": 22596, "attempt": 1}
+{"utc": "2026-11-27T07:32:35.979578+00:00", "event": "trial_completed", "id": "E02_n5_fixed_p_0.06_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:32:35.987165+00:00", "event": "trial_completed", "id": "E02_n5_fixed_p_0.06_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:32:35.991729+00:00", "event": "trial_started", "id": "E02_n5_decay_0.5_s4101", "pid": 23052, "attempt": 1}
+{"utc": "2026-11-27T07:32:35.994742+00:00", "event": "trial_started", "id": "E02_n5_decay_0.5_s4102", "pid": 23053, "attempt": 1}
+{"utc": "2026-11-27T07:34:11.248417+00:00", "event": "trial_completed", "id": "E02_n5_decay_0.5_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:34:11.254967+00:00", "event": "trial_completed", "id": "E02_n5_decay_0.5_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:34:11.259533+00:00", "event": "trial_started", "id": "E02_n5_decay_0.98_s4101", "pid": 23498, "attempt": 1}
+{"utc": "2026-11-27T07:34:11.262165+00:00", "event": "trial_started", "id": "E02_n5_decay_0.98_s4102", "pid": 23499, "attempt": 1}
+{"utc": "2026-11-27T07:35:46.552450+00:00", "event": "trial_completed", "id": "E02_n5_decay_0.98_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:35:46.561857+00:00", "event": "trial_completed", "id": "E02_n5_decay_0.98_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:35:46.570922+00:00", "event": "trial_started", "id": "E02_n5_patience_10_s4101", "pid": 23975, "attempt": 1}
+{"utc": "2026-11-27T07:35:46.576238+00:00", "event": "trial_started", "id": "E02_n5_patience_10_s4102", "pid": 23976, "attempt": 1}
+{"utc": "2026-11-27T07:37:21.822999+00:00", "event": "trial_completed", "id": "E02_n5_patience_10_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:37:21.830738+00:00", "event": "trial_completed", "id": "E02_n5_patience_10_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:37:21.836816+00:00", "event": "trial_started", "id": "E02_n5_patience_200_s4101", "pid": 24435, "attempt": 1}
+{"utc": "2026-11-27T07:37:21.840535+00:00", "event": "trial_started", "id": "E02_n5_patience_200_s4102", "pid": 24436, "attempt": 1}
+{"utc": "2026-11-27T07:38:57.082886+00:00", "event": "trial_completed", "id": "E02_n5_patience_200_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:38:57.087635+00:00", "event": "trial_completed", "id": "E02_n5_patience_200_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:40:12.254070+00:00", "event": "trial_started", "id": "E03_n5_balanced_5sites_s4101", "pid": 25152, "attempt": 1}
+{"utc": "2026-11-27T07:40:12.257019+00:00", "event": "trial_started", "id": "E03_n5_balanced_5sites_s4102", "pid": 25153, "attempt": 1}
+{"utc": "2026-11-27T07:41:47.504863+00:00", "event": "trial_completed", "id": "E03_n5_balanced_5sites_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:41:47.509735+00:00", "event": "trial_completed", "id": "E03_n5_balanced_5sites_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:41:47.514279+00:00", "event": "trial_started", "id": "E03_n5_concentrated_3sites_s4101", "pid": 25689, "attempt": 1}
+{"utc": "2026-11-27T07:41:47.517009+00:00", "event": "trial_started", "id": "E03_n5_concentrated_3sites_s4102", "pid": 25690, "attempt": 1}
+{"utc": "2026-11-27T07:43:22.761782+00:00", "event": "trial_completed", "id": "E03_n5_concentrated_3sites_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:43:22.770550+00:00", "event": "trial_completed", "id": "E03_n5_concentrated_3sites_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:43:22.778798+00:00", "event": "trial_started", "id": "E03_n5_many_8sites_s4101", "pid": 26141, "attempt": 1}
+{"utc": "2026-11-27T07:43:22.783332+00:00", "event": "trial_started", "id": "E03_n5_many_8sites_s4102", "pid": 26142, "attempt": 1}
+{"utc": "2026-11-27T07:44:58.027236+00:00", "event": "trial_completed", "id": "E03_n5_many_8sites_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:44:58.035115+00:00", "event": "trial_completed", "id": "E03_n5_many_8sites_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:44:58.041643+00:00", "event": "trial_started", "id": "E03_n5_scout_heavy_s4101", "pid": 26568, "attempt": 1}
+{"utc": "2026-11-27T07:44:58.045234+00:00", "event": "trial_started", "id": "E03_n5_scout_heavy_s4102", "pid": 26569, "attempt": 1}
+{"utc": "2026-11-27T07:46:33.293499+00:00", "event": "trial_completed", "id": "E03_n5_scout_heavy_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:46:33.300319+00:00", "event": "trial_completed", "id": "E03_n5_scout_heavy_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:46:33.305334+00:00", "event": "trial_started", "id": "E03_n5_local_only_s4101", "pid": 27015, "attempt": 1}
+{"utc": "2026-11-27T07:46:33.308558+00:00", "event": "trial_started", "id": "E03_n5_local_only_s4102", "pid": 27016, "attempt": 1}
+{"utc": "2026-11-27T07:48:08.553496+00:00", "event": "trial_completed", "id": "E03_n5_local_only_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:48:08.558766+00:00", "event": "trial_completed", "id": "E03_n5_local_only_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:48:08.563009+00:00", "event": "trial_started", "id": "E03_n5_six_sites_s4101", "pid": 27495, "attempt": 1}
+{"utc": "2026-11-27T07:48:08.565669+00:00", "event": "trial_started", "id": "E03_n5_six_sites_s4102", "pid": 27496, "attempt": 1}
+{"utc": "2026-11-27T07:49:43.803635+00:00", "event": "trial_completed", "id": "E03_n5_six_sites_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:49:43.808548+00:00", "event": "trial_completed", "id": "E03_n5_six_sites_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:49:43.813025+00:00", "event": "trial_started", "id": "E03_n5_global_only_s4101", "pid": 28149, "attempt": 1}
+{"utc": "2026-11-27T07:49:43.815738+00:00", "event": "trial_started", "id": "E03_n5_global_only_s4102", "pid": 28150, "attempt": 1}
+{"utc": "2026-11-27T07:51:19.066430+00:00", "event": "trial_completed", "id": "E03_n5_global_only_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:51:19.077677+00:00", "event": "trial_completed", "id": "E03_n5_global_only_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:51:19.085771+00:00", "event": "trial_started", "id": "E03_n5_radius_0.1_s4101", "pid": 28804, "attempt": 1}
+{"utc": "2026-11-27T07:51:19.090069+00:00", "event": "trial_started", "id": "E03_n5_radius_0.1_s4102", "pid": 28805, "attempt": 1}
+{"utc": "2026-11-27T07:52:54.333327+00:00", "event": "trial_completed", "id": "E03_n5_radius_0.1_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:52:54.341615+00:00", "event": "trial_completed", "id": "E03_n5_radius_0.1_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:52:54.347235+00:00", "event": "trial_started", "id": "E03_n5_radius_0.25_s4101", "pid": 29276, "attempt": 1}
+{"utc": "2026-11-27T07:52:54.350773+00:00", "event": "trial_started", "id": "E03_n5_radius_0.25_s4102", "pid": 29277, "attempt": 1}
+{"utc": "2026-11-27T07:54:29.612284+00:00", "event": "trial_completed", "id": "E03_n5_radius_0.25_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:54:29.620367+00:00", "event": "trial_completed", "id": "E03_n5_radius_0.25_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:54:29.626173+00:00", "event": "trial_started", "id": "E03_n5_radius_0.5_s4101", "pid": 29699, "attempt": 1}
+{"utc": "2026-11-27T07:54:29.629585+00:00", "event": "trial_started", "id": "E03_n5_radius_0.5_s4102", "pid": 29700, "attempt": 1}
+{"utc": "2026-11-27T07:56:04.887285+00:00", "event": "trial_completed", "id": "E03_n5_radius_0.5_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:56:04.895888+00:00", "event": "trial_completed", "id": "E03_n5_radius_0.5_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:56:04.902036+00:00", "event": "trial_started", "id": "E03_n5_radius_2_s4101", "pid": 30143, "attempt": 1}
+{"utc": "2026-11-27T07:56:04.905856+00:00", "event": "trial_started", "id": "E03_n5_radius_2_s4102", "pid": 30144, "attempt": 1}
+{"utc": "2026-11-27T07:57:40.152644+00:00", "event": "trial_completed", "id": "E03_n5_radius_2_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:57:40.158070+00:00", "event": "trial_completed", "id": "E03_n5_radius_2_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:57:40.162514+00:00", "event": "trial_started", "id": "E05a_n5_archive_fixed_lr0.01_parent4101", "pid": 30626, "attempt": 1}
+{"utc": "2026-11-27T07:57:40.165285+00:00", "event": "trial_started", "id": "E05a_n5_archive_continuation_lr0.01_parent4101", "pid": 30627, "attempt": 1}
+{"utc": "2026-11-27T07:57:50.210249+00:00", "event": "trial_completed", "id": "E05a_n5_archive_fixed_lr0.01_parent4101", "attempt": 1}
+{"utc": "2026-11-27T07:57:50.221924+00:00", "event": "trial_completed", "id": "E05a_n5_archive_continuation_lr0.01_parent4101", "attempt": 1}
+{"utc": "2026-11-27T07:57:50.231027+00:00", "event": "trial_started", "id": "E05a_n5_archive_fixed_lr0.03_parent4101", "pid": 30706, "attempt": 1}
+{"utc": "2026-11-27T07:57:50.235766+00:00", "event": "trial_started", "id": "E05a_n5_archive_continuation_lr0.03_parent4101", "pid": 30707, "attempt": 1}
+{"utc": "2026-11-27T07:57:55.252972+00:00", "event": "trial_completed", "id": "E05a_n5_archive_fixed_lr0.03_parent4101", "attempt": 1}
+{"utc": "2026-11-27T07:57:55.257774+00:00", "event": "trial_started", "id": "E05a_n5_archive_fixed_lr0.01_parent4102", "pid": 30734, "attempt": 1}
+{"utc": "2026-11-27T07:58:00.291591+00:00", "event": "trial_completed", "id": "E05a_n5_archive_continuation_lr0.03_parent4101", "attempt": 1}
+{"utc": "2026-11-27T07:58:00.303956+00:00", "event": "trial_completed", "id": "E05a_n5_archive_fixed_lr0.01_parent4102", "attempt": 1}
+{"utc": "2026-11-27T07:58:00.312960+00:00", "event": "trial_started", "id": "E05a_n5_archive_continuation_lr0.01_parent4102", "pid": 30770, "attempt": 1}
+{"utc": "2026-11-27T07:58:00.317518+00:00", "event": "trial_started", "id": "E05a_n5_archive_fixed_lr0.03_parent4102", "pid": 30771, "attempt": 1}
+{"utc": "2026-11-27T07:58:05.335461+00:00", "event": "trial_completed", "id": "E05a_n5_archive_fixed_lr0.03_parent4102", "attempt": 1}
+{"utc": "2026-11-27T07:58:05.340381+00:00", "event": "trial_started", "id": "E05a_n5_archive_continuation_lr0.03_parent4102", "pid": 30797, "attempt": 1}
+{"utc": "2026-11-27T07:58:10.358052+00:00", "event": "trial_completed", "id": "E05a_n5_archive_continuation_lr0.01_parent4102", "attempt": 1}
+{"utc": "2026-11-27T07:58:10.362896+00:00", "event": "trial_started", "id": "E03_n5_radius_4_s4101", "pid": 30831, "attempt": 1}
+{"utc": "2026-11-27T07:58:15.380007+00:00", "event": "trial_completed", "id": "E05a_n5_archive_continuation_lr0.03_parent4102", "attempt": 1}
+{"utc": "2026-11-27T07:58:15.384720+00:00", "event": "trial_started", "id": "E03_n5_radius_4_s4102", "pid": 30854, "attempt": 1}
+{"utc": "2026-11-27T07:59:45.601528+00:00", "event": "trial_completed", "id": "E03_n5_radius_4_s4101", "attempt": 1}
+{"utc": "2026-11-27T07:59:45.606636+00:00", "event": "trial_started", "id": "E03_n5_bounds_3_s4101", "pid": 31246, "attempt": 1}
+{"utc": "2026-11-27T07:59:50.624588+00:00", "event": "trial_completed", "id": "E03_n5_radius_4_s4102", "attempt": 1}
+{"utc": "2026-11-27T07:59:50.629445+00:00", "event": "trial_started", "id": "E03_n5_bounds_3_s4102", "pid": 31282, "attempt": 1}
+{"utc": "2026-11-27T08:00:20.688709+00:00", "event": "hourly_health_check", "hour": 2, "completed": 124, "failures": 0, "recoveries": 0}
+{"utc": "2026-11-27T08:01:20.830962+00:00", "event": "trial_completed", "id": "E03_n5_bounds_3_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:01:20.835962+00:00", "event": "trial_started", "id": "E03_n5_bounds_5_s4101", "pid": 31653, "attempt": 1}
+{"utc": "2026-11-27T08:01:25.850198+00:00", "event": "trial_completed", "id": "E03_n5_bounds_3_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:01:25.855084+00:00", "event": "trial_started", "id": "E03_n5_bounds_5_s4102", "pid": 31689, "attempt": 1}
+{"utc": "2026-11-27T08:02:56.075240+00:00", "event": "trial_completed", "id": "E03_n5_bounds_5_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:02:56.080175+00:00", "event": "trial_started", "id": "E03_n5_bounds_20_s4101", "pid": 32130, "attempt": 1}
+{"utc": "2026-11-27T08:03:01.097280+00:00", "event": "trial_completed", "id": "E03_n5_bounds_5_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:03:01.101874+00:00", "event": "trial_started", "id": "E03_n5_bounds_20_s4102", "pid": 32166, "attempt": 1}
+{"utc": "2026-11-27T08:04:31.323493+00:00", "event": "trial_completed", "id": "E03_n5_bounds_20_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:04:31.328479+00:00", "event": "trial_started", "id": "E03_n5_initial_spread_0.25_s4101", "pid": 32566, "attempt": 1}
+{"utc": "2026-11-27T08:04:36.339747+00:00", "event": "trial_completed", "id": "E03_n5_bounds_20_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:04:36.344376+00:00", "event": "trial_started", "id": "E03_n5_initial_spread_0.25_s4102", "pid": 32604, "attempt": 1}
+{"utc": "2026-11-27T08:06:06.558524+00:00", "event": "trial_completed", "id": "E03_n5_initial_spread_0.25_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:06:06.563618+00:00", "event": "trial_started", "id": "E03_n5_initial_spread_0.5_s4101", "pid": 32998, "attempt": 1}
+{"utc": "2026-11-27T08:06:11.580933+00:00", "event": "trial_completed", "id": "E03_n5_initial_spread_0.25_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:06:11.585719+00:00", "event": "trial_started", "id": "E03_n5_initial_spread_0.5_s4102", "pid": 33033, "attempt": 1}
+{"utc": "2026-11-27T08:07:41.808586+00:00", "event": "trial_completed", "id": "E03_n5_initial_spread_0.5_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:07:41.813846+00:00", "event": "trial_started", "id": "E03_n5_initial_spread_3_s4101", "pid": 33395, "attempt": 1}
+{"utc": "2026-11-27T08:07:46.831924+00:00", "event": "trial_completed", "id": "E03_n5_initial_spread_0.5_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:07:46.836695+00:00", "event": "trial_started", "id": "E03_n5_initial_spread_3_s4102", "pid": 33443, "attempt": 1}
+{"utc": "2026-11-27T08:09:17.052875+00:00", "event": "trial_completed", "id": "E03_n5_initial_spread_3_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:09:17.058009+00:00", "event": "trial_started", "id": "E03_n5_shrink_0.05_s4101", "pid": 33868, "attempt": 1}
+{"utc": "2026-11-27T08:09:22.075600+00:00", "event": "trial_completed", "id": "E03_n5_initial_spread_3_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:09:22.080594+00:00", "event": "trial_started", "id": "E03_n5_shrink_0.05_s4102", "pid": 33905, "attempt": 1}
+{"utc": "2026-11-27T08:10:52.304611+00:00", "event": "trial_completed", "id": "E03_n5_shrink_0.05_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:10:52.309595+00:00", "event": "trial_started", "id": "E03_n5_shrink_0.2_s4101", "pid": 34254, "attempt": 1}
+{"utc": "2026-11-27T08:10:57.327522+00:00", "event": "trial_completed", "id": "E03_n5_shrink_0.05_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:10:57.332252+00:00", "event": "trial_started", "id": "E03_n5_shrink_0.2_s4102", "pid": 34290, "attempt": 1}
+{"utc": "2026-11-27T08:12:27.553149+00:00", "event": "trial_completed", "id": "E03_n5_shrink_0.2_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:12:27.558552+00:00", "event": "trial_started", "id": "E03_n5_stagnation_10_s4101", "pid": 34702, "attempt": 1}
+{"utc": "2026-11-27T08:12:32.576804+00:00", "event": "trial_completed", "id": "E03_n5_shrink_0.2_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:12:32.581534+00:00", "event": "trial_started", "id": "E03_n5_stagnation_10_s4102", "pid": 34739, "attempt": 1}
+{"utc": "2026-11-27T08:14:02.814345+00:00", "event": "trial_completed", "id": "E03_n5_stagnation_10_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:14:02.819323+00:00", "event": "trial_started", "id": "E03_n5_stagnation_50_s4101", "pid": 35225, "attempt": 1}
+{"utc": "2026-11-27T08:14:07.837651+00:00", "event": "trial_completed", "id": "E03_n5_stagnation_10_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:14:07.842355+00:00", "event": "trial_started", "id": "E03_n5_stagnation_50_s4102", "pid": 35263, "attempt": 1}
+{"utc": "2026-11-27T08:15:38.074887+00:00", "event": "trial_completed", "id": "E03_n5_stagnation_50_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:15:38.079618+00:00", "event": "trial_started", "id": "E05b_n5_best_bee_lr0.001", "pid": 35725, "attempt": 1}
+{"utc": "2026-11-27T08:15:43.115539+00:00", "event": "trial_completed", "id": "E03_n5_stagnation_50_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:15:43.130077+00:00", "event": "trial_completed", "id": "E05b_n5_best_bee_lr0.001", "attempt": 1}
+{"utc": "2026-11-27T08:15:43.138256+00:00", "event": "trial_started", "id": "E05b_n5_best_bee_lr0.003", "pid": 35762, "attempt": 1}
+{"utc": "2026-11-27T08:15:43.142473+00:00", "event": "trial_started", "id": "E05b_n5_best_bee_lr0.01", "pid": 35763, "attempt": 1}
+{"utc": "2026-11-27T08:15:48.161561+00:00", "event": "trial_completed", "id": "E05b_n5_best_bee_lr0.003", "attempt": 1}
+{"utc": "2026-11-27T08:15:48.168648+00:00", "event": "trial_completed", "id": "E05b_n5_best_bee_lr0.01", "attempt": 1}
+{"utc": "2026-11-27T08:15:48.173181+00:00", "event": "trial_started", "id": "E05b_n5_best_bee_lr0.03", "pid": 35791, "attempt": 1}
+{"utc": "2026-11-27T08:15:48.176041+00:00", "event": "trial_started", "id": "E06a_n5_bounds10_s5101", "pid": 35792, "attempt": 1}
+{"utc": "2026-11-27T08:15:53.195654+00:00", "event": "trial_completed", "id": "E05b_n5_best_bee_lr0.03", "attempt": 1}
+{"utc": "2026-11-27T08:15:53.200726+00:00", "event": "trial_started", "id": "E06a_n5_bounds20_s5101", "pid": 35824, "attempt": 1}
+{"utc": "2026-11-27T08:17:23.435258+00:00", "event": "trial_completed", "id": "E06a_n5_bounds10_s5101", "attempt": 1}
+{"utc": "2026-11-27T08:17:23.439980+00:00", "event": "trial_started", "id": "E06a_n5_bounds10_s5102", "pid": 36240, "attempt": 1}
+{"utc": "2026-11-27T08:17:28.458115+00:00", "event": "trial_completed", "id": "E06a_n5_bounds20_s5101", "attempt": 1}
+{"utc": "2026-11-27T08:17:28.463158+00:00", "event": "trial_started", "id": "E06a_n5_bounds20_s5102", "pid": 36283, "attempt": 1}
+{"utc": "2026-11-27T08:18:58.703091+00:00", "event": "trial_completed", "id": "E06a_n5_bounds10_s5102", "attempt": 1}
+{"utc": "2026-11-27T08:18:58.708264+00:00", "event": "trial_started", "id": "E06a_n5_bounds10_s5103", "pid": 36678, "attempt": 1}
+{"utc": "2026-11-27T08:19:03.726330+00:00", "event": "trial_completed", "id": "E06a_n5_bounds20_s5102", "attempt": 1}
+{"utc": "2026-11-27T08:19:03.731284+00:00", "event": "trial_started", "id": "E06a_n5_bounds20_s5103", "pid": 36714, "attempt": 1}
+{"utc": "2026-11-27T08:20:33.937540+00:00", "event": "trial_completed", "id": "E06a_n5_bounds10_s5103", "attempt": 1}
+{"utc": "2026-11-27T08:20:33.942473+00:00", "event": "trial_started", "id": "E03b_n5_bounds15_s4101", "pid": 37133, "attempt": 1}
+{"utc": "2026-11-27T08:20:38.960561+00:00", "event": "trial_completed", "id": "E06a_n5_bounds20_s5103", "attempt": 1}
+{"utc": "2026-11-27T08:20:38.965310+00:00", "event": "trial_started", "id": "E03b_n5_bounds15_s4102", "pid": 37169, "attempt": 1}
+{"utc": "2026-11-27T08:22:09.206377+00:00", "event": "trial_completed", "id": "E03b_n5_bounds15_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:22:09.210773+00:00", "event": "trial_started", "id": "E03b_n5_bounds25_s4101", "pid": 37590, "attempt": 1}
+{"utc": "2026-11-27T08:22:14.230586+00:00", "event": "trial_completed", "id": "E03b_n5_bounds15_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:22:14.234299+00:00", "event": "trial_started", "id": "E03b_n5_bounds25_s4102", "pid": 37627, "attempt": 1}
+{"utc": "2026-11-27T08:23:44.474400+00:00", "event": "trial_completed", "id": "E03b_n5_bounds25_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:23:49.513057+00:00", "event": "trial_completed", "id": "E03b_n5_bounds25_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:28:45.576831+00:00", "event": "trial_started", "id": "E06b_n5_b20_p0.0600_s5101", "pid": 38868, "attempt": 1}
+{"utc": "2026-11-27T08:28:45.581240+00:00", "event": "trial_started", "id": "E06b_n5_b20_p0.0620_s5101", "pid": 38869, "attempt": 1}
+{"utc": "2026-11-27T08:30:20.856231+00:00", "event": "trial_completed", "id": "E06b_n5_b20_p0.0600_s5101", "attempt": 1}
+{"utc": "2026-11-27T08:30:20.865673+00:00", "event": "trial_completed", "id": "E06b_n5_b20_p0.0620_s5101", "attempt": 1}
+{"utc": "2026-11-27T08:30:20.870309+00:00", "event": "trial_started", "id": "E06b_n5_b20_p0.0630_s5101", "pid": 39342, "attempt": 1}
+{"utc": "2026-11-27T08:30:20.872702+00:00", "event": "trial_started", "id": "E06b_n5_b20_p0.0633_s5101", "pid": 39343, "attempt": 1}
+{"utc": "2026-11-27T08:31:56.146943+00:00", "event": "trial_completed", "id": "E06b_n5_b20_p0.0630_s5101", "attempt": 1}
+{"utc": "2026-11-27T08:31:56.157019+00:00", "event": "trial_completed", "id": "E06b_n5_b20_p0.0633_s5101", "attempt": 1}
+{"utc": "2026-11-27T08:31:56.161808+00:00", "event": "trial_started", "id": "E06b_n5_b20_p0.0600_s5102", "pid": 39817, "attempt": 1}
+{"utc": "2026-11-27T08:31:56.164347+00:00", "event": "trial_started", "id": "E06b_n5_b20_p0.0620_s5102", "pid": 39818, "attempt": 1}
+{"utc": "2026-11-27T08:33:31.427962+00:00", "event": "trial_completed", "id": "E06b_n5_b20_p0.0600_s5102", "attempt": 1}
+{"utc": "2026-11-27T08:33:31.438650+00:00", "event": "trial_completed", "id": "E06b_n5_b20_p0.0620_s5102", "attempt": 1}
+{"utc": "2026-11-27T08:33:31.443553+00:00", "event": "trial_started", "id": "E06b_n5_b20_p0.0630_s5102", "pid": 40263, "attempt": 1}
+{"utc": "2026-11-27T08:33:31.446192+00:00", "event": "trial_started", "id": "E06b_n5_b20_p0.0633_s5102", "pid": 40264, "attempt": 1}
+{"utc": "2026-11-27T08:35:06.703588+00:00", "event": "trial_completed", "id": "E06b_n5_b20_p0.0630_s5102", "attempt": 1}
+{"utc": "2026-11-27T08:35:06.714320+00:00", "event": "trial_completed", "id": "E06b_n5_b20_p0.0633_s5102", "attempt": 1}
+{"utc": "2026-11-27T08:35:06.719166+00:00", "event": "trial_started", "id": "E04_n2_nh3_bounds10_s4101", "pid": 40722, "attempt": 1}
+{"utc": "2026-11-27T08:35:06.721916+00:00", "event": "trial_started", "id": "E04_n2_nh3_bounds10_s4102", "pid": 40723, "attempt": 1}
+{"utc": "2026-11-27T08:36:47.003569+00:00", "event": "trial_completed", "id": "E04_n2_nh3_bounds10_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:36:47.013487+00:00", "event": "trial_completed", "id": "E04_n2_nh3_bounds10_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:36:47.018179+00:00", "event": "trial_started", "id": "E04_n2_nh3_bounds20_s4101", "pid": 41176, "attempt": 1}
+{"utc": "2026-11-27T08:36:47.020698+00:00", "event": "trial_started", "id": "E04_n2_nh3_bounds20_s4102", "pid": 41177, "attempt": 1}
+{"utc": "2026-11-27T08:38:27.312620+00:00", "event": "trial_completed", "id": "E04_n2_nh3_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:38:27.322722+00:00", "event": "trial_completed", "id": "E04_n2_nh3_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:38:27.327439+00:00", "event": "trial_started", "id": "E04_n4_nh5_bounds10_s4101", "pid": 41654, "attempt": 1}
+{"utc": "2026-11-27T08:38:27.329889+00:00", "event": "trial_started", "id": "E04_n4_nh5_bounds10_s4102", "pid": 41655, "attempt": 1}
+{"utc": "2026-11-27T08:40:02.608012+00:00", "event": "trial_completed", "id": "E04_n4_nh5_bounds10_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:40:02.619574+00:00", "event": "trial_completed", "id": "E04_n4_nh5_bounds10_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:40:02.624325+00:00", "event": "trial_started", "id": "E04_n4_nh5_bounds20_s4101", "pid": 42112, "attempt": 1}
+{"utc": "2026-11-27T08:40:02.626883+00:00", "event": "trial_started", "id": "E04_n4_nh5_bounds20_s4102", "pid": 42113, "attempt": 1}
+{"utc": "2026-11-27T08:41:37.911999+00:00", "event": "trial_completed", "id": "E04_n4_nh5_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:41:37.923044+00:00", "event": "trial_completed", "id": "E04_n4_nh5_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:41:37.927885+00:00", "event": "trial_started", "id": "E04_n6_nh7_bounds10_s4101", "pid": 42558, "attempt": 1}
+{"utc": "2026-11-27T08:41:37.930501+00:00", "event": "trial_started", "id": "E04_n6_nh7_bounds10_s4102", "pid": 42559, "attempt": 1}
+{"utc": "2026-11-27T08:44:43.428206+00:00", "event": "trial_completed", "id": "E04_n6_nh7_bounds10_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:44:43.438322+00:00", "event": "trial_completed", "id": "E04_n6_nh7_bounds10_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:44:43.442884+00:00", "event": "trial_started", "id": "E04_n6_nh7_bounds20_s4101", "pid": 43471, "attempt": 1}
+{"utc": "2026-11-27T08:44:43.445312+00:00", "event": "trial_started", "id": "E04_n6_nh7_bounds20_s4102", "pid": 43472, "attempt": 1}
+{"utc": "2026-11-27T08:47:48.933937+00:00", "event": "trial_completed", "id": "E04_n6_nh7_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:47:48.944044+00:00", "event": "trial_completed", "id": "E04_n6_nh7_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:47:48.948852+00:00", "event": "trial_started", "id": "E04_n1_nh1_bounds20_s4101", "pid": 44432, "attempt": 1}
+{"utc": "2026-11-27T08:47:48.951171+00:00", "event": "trial_started", "id": "E04_n1_nh1_bounds20_s4102", "pid": 44433, "attempt": 1}
+{"utc": "2026-11-27T08:48:24.068831+00:00", "event": "trial_completed", "id": "E04_n1_nh1_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:48:24.076122+00:00", "event": "trial_completed", "id": "E04_n1_nh1_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:48:24.080464+00:00", "event": "trial_started", "id": "E04_n1_nh2_bounds20_s4101", "pid": 44615, "attempt": 1}
+{"utc": "2026-11-27T08:48:24.082658+00:00", "event": "trial_started", "id": "E04_n1_nh2_bounds20_s4102", "pid": 44616, "attempt": 1}
+{"utc": "2026-11-27T08:48:59.184925+00:00", "event": "trial_completed", "id": "E04_n1_nh2_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:48:59.195254+00:00", "event": "trial_completed", "id": "E04_n1_nh2_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:48:59.199964+00:00", "event": "trial_started", "id": "E04_n1_nh4_bounds20_s4101", "pid": 44810, "attempt": 1}
+{"utc": "2026-11-27T08:48:59.202309+00:00", "event": "trial_started", "id": "E04_n1_nh4_bounds20_s4102", "pid": 44811, "attempt": 1}
+{"utc": "2026-11-27T08:49:34.336450+00:00", "event": "trial_completed", "id": "E04_n1_nh4_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:49:34.360261+00:00", "event": "trial_completed", "id": "E04_n1_nh4_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:49:34.365289+00:00", "event": "trial_started", "id": "E04_n1_nh12_bounds20_s4101", "pid": 44949, "attempt": 1}
+{"utc": "2026-11-27T08:49:34.367753+00:00", "event": "trial_started", "id": "E04_n1_nh12_bounds20_s4102", "pid": 44950, "attempt": 1}
+{"utc": "2026-11-27T08:50:09.506774+00:00", "event": "trial_completed", "id": "E04_n1_nh12_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:50:09.518395+00:00", "event": "trial_completed", "id": "E04_n1_nh12_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:50:09.523733+00:00", "event": "trial_started", "id": "E04_n2_nh2_bounds20_s4101", "pid": 45082, "attempt": 1}
+{"utc": "2026-11-27T08:50:09.526228+00:00", "event": "trial_started", "id": "E04_n2_nh2_bounds20_s4102", "pid": 45083, "attempt": 1}
+{"utc": "2026-11-27T08:51:49.828078+00:00", "event": "trial_completed", "id": "E04_n2_nh2_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:51:49.839495+00:00", "event": "trial_completed", "id": "E04_n2_nh2_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:51:49.844882+00:00", "event": "trial_started", "id": "E04_n2_nh6_bounds20_s4101", "pid": 45577, "attempt": 1}
+{"utc": "2026-11-27T08:51:49.847311+00:00", "event": "trial_started", "id": "E04_n2_nh6_bounds20_s4102", "pid": 45578, "attempt": 1}
+{"utc": "2026-11-27T08:53:30.145548+00:00", "event": "trial_completed", "id": "E04_n2_nh6_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:53:30.156094+00:00", "event": "trial_completed", "id": "E04_n2_nh6_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:53:30.161396+00:00", "event": "trial_started", "id": "E04_n2_nh12_bounds20_s4101", "pid": 46112, "attempt": 1}
+{"utc": "2026-11-27T08:53:30.163828+00:00", "event": "trial_started", "id": "E04_n2_nh12_bounds20_s4102", "pid": 46113, "attempt": 1}
+{"utc": "2026-11-27T08:55:10.467202+00:00", "event": "trial_completed", "id": "E04_n2_nh12_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:55:10.478107+00:00", "event": "trial_completed", "id": "E04_n2_nh12_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:55:10.483593+00:00", "event": "trial_started", "id": "E04_n3_nh2_bounds20_s4101", "pid": 46611, "attempt": 1}
+{"utc": "2026-11-27T08:55:10.485936+00:00", "event": "trial_started", "id": "E04_n3_nh2_bounds20_s4102", "pid": 46612, "attempt": 1}
+{"utc": "2026-11-27T08:56:50.775623+00:00", "event": "trial_completed", "id": "E04_n3_nh2_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:56:50.790706+00:00", "event": "trial_completed", "id": "E04_n3_nh2_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:56:50.796499+00:00", "event": "trial_started", "id": "E04_n3_nh4_bounds20_s4101", "pid": 47080, "attempt": 1}
+{"utc": "2026-11-27T08:56:50.799236+00:00", "event": "trial_started", "id": "E04_n3_nh4_bounds20_s4102", "pid": 47081, "attempt": 1}
+{"utc": "2026-11-27T08:58:31.102099+00:00", "event": "trial_completed", "id": "E04_n3_nh4_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T08:58:31.112748+00:00", "event": "trial_completed", "id": "E04_n3_nh4_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T08:58:31.118000+00:00", "event": "trial_started", "id": "E04_n3_nh8_bounds20_s4101", "pid": 47486, "attempt": 1}
+{"utc": "2026-11-27T08:58:31.120413+00:00", "event": "trial_started", "id": "E04_n3_nh8_bounds20_s4102", "pid": 47487, "attempt": 1}
+{"utc": "2026-11-27T09:00:11.386515+00:00", "event": "trial_completed", "id": "E04_n3_nh8_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:00:11.397463+00:00", "event": "trial_completed", "id": "E04_n3_nh8_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:00:11.402491+00:00", "event": "trial_started", "id": "E04_n3_nh12_bounds20_s4101", "pid": 48006, "attempt": 1}
+{"utc": "2026-11-27T09:00:11.404763+00:00", "event": "trial_started", "id": "E04_n3_nh12_bounds20_s4102", "pid": 48007, "attempt": 1}
+{"utc": "2026-11-27T09:00:21.432141+00:00", "event": "hourly_health_check", "hour": 3, "completed": 198, "failures": 0, "recoveries": 0}
+{"utc": "2026-11-27T09:01:51.718070+00:00", "event": "trial_completed", "id": "E04_n3_nh12_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:01:51.729746+00:00", "event": "trial_completed", "id": "E04_n3_nh12_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:01:51.735244+00:00", "event": "trial_started", "id": "E04_n4_nh3_bounds20_s4101", "pid": 48470, "attempt": 1}
+{"utc": "2026-11-27T09:01:51.737516+00:00", "event": "trial_started", "id": "E04_n4_nh3_bounds20_s4102", "pid": 48471, "attempt": 1}
+{"utc": "2026-11-27T09:03:26.996768+00:00", "event": "trial_completed", "id": "E04_n4_nh3_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:03:27.008666+00:00", "event": "trial_completed", "id": "E04_n4_nh3_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:03:27.013841+00:00", "event": "trial_started", "id": "E05c_n5_p0.055_lr0.01_s4101", "pid": 48931, "attempt": 1}
+{"utc": "2026-11-27T09:03:27.016573+00:00", "event": "trial_started", "id": "E05c_n5_p0.055_lr0.01_s4102", "pid": 48932, "attempt": 1}
+{"utc": "2026-11-27T09:05:02.297300+00:00", "event": "trial_completed", "id": "E05c_n5_p0.055_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:05:02.312150+00:00", "event": "trial_completed", "id": "E05c_n5_p0.055_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:05:02.317864+00:00", "event": "trial_started", "id": "E05c_n5_p0.055_lr0.03_s4101", "pid": 49335, "attempt": 1}
+{"utc": "2026-11-27T09:05:02.320661+00:00", "event": "trial_started", "id": "E05c_n5_p0.055_lr0.03_s4102", "pid": 49336, "attempt": 1}
+{"utc": "2026-11-27T09:06:37.595981+00:00", "event": "trial_completed", "id": "E05c_n5_p0.055_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:06:37.610414+00:00", "event": "trial_completed", "id": "E05c_n5_p0.055_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:06:37.615958+00:00", "event": "trial_started", "id": "E04_n4_nh10_bounds20_s4101", "pid": 49731, "attempt": 1}
+{"utc": "2026-11-27T09:06:37.618512+00:00", "event": "trial_started", "id": "E04_n4_nh10_bounds20_s4102", "pid": 49732, "attempt": 1}
+{"utc": "2026-11-27T09:08:12.926650+00:00", "event": "trial_completed", "id": "E04_n4_nh10_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:08:12.937883+00:00", "event": "trial_completed", "id": "E04_n4_nh10_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:08:12.943247+00:00", "event": "trial_started", "id": "E04_n4_nh12_bounds20_s4101", "pid": 50145, "attempt": 1}
+{"utc": "2026-11-27T09:08:12.945641+00:00", "event": "trial_started", "id": "E04_n4_nh12_bounds20_s4102", "pid": 50146, "attempt": 1}
+{"utc": "2026-11-27T09:09:48.244429+00:00", "event": "trial_completed", "id": "E04_n4_nh12_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:09:48.256081+00:00", "event": "trial_completed", "id": "E04_n4_nh12_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:09:48.261457+00:00", "event": "trial_started", "id": "E04_n5_nh3_bounds20_s4101", "pid": 50601, "attempt": 1}
+{"utc": "2026-11-27T09:09:48.263804+00:00", "event": "trial_started", "id": "E04_n5_nh3_bounds20_s4102", "pid": 50602, "attempt": 1}
+{"utc": "2026-11-27T09:11:23.550619+00:00", "event": "trial_completed", "id": "E04_n5_nh3_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:11:23.566127+00:00", "event": "trial_completed", "id": "E04_n5_nh3_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:11:23.572118+00:00", "event": "trial_started", "id": "E04_n5_nh12_bounds20_s4101", "pid": 51068, "attempt": 1}
+{"utc": "2026-11-27T09:11:23.574797+00:00", "event": "trial_started", "id": "E04_n5_nh12_bounds20_s4102", "pid": 51069, "attempt": 1}
+{"utc": "2026-11-27T09:12:58.858450+00:00", "event": "trial_completed", "id": "E04_n5_nh12_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:12:58.873518+00:00", "event": "trial_completed", "id": "E04_n5_nh12_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:12:58.879602+00:00", "event": "trial_started", "id": "E04_n6_nh4_bounds20_s4101", "pid": 51489, "attempt": 1}
+{"utc": "2026-11-27T09:12:58.882268+00:00", "event": "trial_started", "id": "E04_n6_nh4_bounds20_s4102", "pid": 51490, "attempt": 1}
+{"utc": "2026-11-27T09:16:04.408909+00:00", "event": "trial_completed", "id": "E04_n6_nh4_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:16:04.422359+00:00", "event": "trial_completed", "id": "E04_n6_nh4_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:16:04.428209+00:00", "event": "trial_started", "id": "E04_n6_nh12_bounds20_s4101", "pid": 52377, "attempt": 1}
+{"utc": "2026-11-27T09:16:04.430687+00:00", "event": "trial_started", "id": "E04_n6_nh12_bounds20_s4102", "pid": 52378, "attempt": 1}
+{"utc": "2026-11-27T09:19:09.995207+00:00", "event": "trial_completed", "id": "E04_n6_nh12_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:19:10.007010+00:00", "event": "trial_completed", "id": "E04_n6_nh12_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:19:10.012444+00:00", "event": "trial_started", "id": "E04_n6_nh14_bounds20_s4101", "pid": 53288, "attempt": 1}
+{"utc": "2026-11-27T09:19:10.014805+00:00", "event": "trial_started", "id": "E04_n6_nh14_bounds20_s4102", "pid": 53289, "attempt": 1}
+{"utc": "2026-11-27T09:22:15.577468+00:00", "event": "trial_completed", "id": "E04_n6_nh14_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:22:15.589177+00:00", "event": "trial_completed", "id": "E04_n6_nh14_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:22:15.594548+00:00", "event": "trial_started", "id": "E04_n7_nh4_bounds20_s4101", "pid": 54183, "attempt": 1}
+{"utc": "2026-11-27T09:22:15.596870+00:00", "event": "trial_started", "id": "E04_n7_nh4_bounds20_s4102", "pid": 54184, "attempt": 1}
+{"utc": "2026-11-27T09:25:21.131370+00:00", "event": "trial_completed", "id": "E04_n7_nh4_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:25:21.141981+00:00", "event": "trial_completed", "id": "E04_n7_nh4_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:25:21.146841+00:00", "event": "trial_started", "id": "E04_n7_nh8_bounds10_s4101", "pid": 55018, "attempt": 1}
+{"utc": "2026-11-27T09:25:21.149000+00:00", "event": "trial_started", "id": "E04_n7_nh8_bounds10_s4102", "pid": 55019, "attempt": 1}
+{"utc": "2026-11-27T09:28:26.688245+00:00", "event": "trial_completed", "id": "E04_n7_nh8_bounds10_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:28:26.702681+00:00", "event": "trial_completed", "id": "E04_n7_nh8_bounds10_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:28:26.708587+00:00", "event": "trial_started", "id": "E04_n7_nh8_bounds20_s4101", "pid": 55955, "attempt": 1}
+{"utc": "2026-11-27T09:28:26.711223+00:00", "event": "trial_started", "id": "E04_n7_nh8_bounds20_s4102", "pid": 55956, "attempt": 1}
+{"utc": "2026-11-27T09:31:32.271669+00:00", "event": "trial_completed", "id": "E04_n7_nh8_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:31:32.281455+00:00", "event": "trial_completed", "id": "E04_n7_nh8_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:31:32.286324+00:00", "event": "trial_started", "id": "E04_n7_nh12_bounds20_s4101", "pid": 56822, "attempt": 1}
+{"utc": "2026-11-27T09:31:32.288551+00:00", "event": "trial_started", "id": "E04_n7_nh12_bounds20_s4102", "pid": 56823, "attempt": 1}
+{"utc": "2026-11-27T09:34:37.840679+00:00", "event": "trial_completed", "id": "E04_n7_nh12_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:34:37.851281+00:00", "event": "trial_completed", "id": "E04_n7_nh12_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:34:37.856361+00:00", "event": "trial_started", "id": "E04_n7_nh16_bounds20_s4101", "pid": 57569, "attempt": 1}
+{"utc": "2026-11-27T09:34:37.858629+00:00", "event": "trial_started", "id": "E04_n7_nh16_bounds20_s4102", "pid": 57570, "attempt": 1}
+{"utc": "2026-11-27T09:37:43.418320+00:00", "event": "trial_completed", "id": "E04_n7_nh16_bounds20_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:37:43.428238+00:00", "event": "trial_completed", "id": "E04_n7_nh16_bounds20_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:37:43.433026+00:00", "event": "trial_started", "id": "E11_n5_jitter0.3_p0.02_lr0.01_s4101", "pid": 58312, "attempt": 1}
+{"utc": "2026-11-27T09:37:43.435203+00:00", "event": "trial_started", "id": "E11_n5_jitter0.3_p0.02_lr0.01_s4102", "pid": 58313, "attempt": 1}
+{"utc": "2026-11-27T09:38:03.521186+00:00", "event": "trial_completed", "id": "E11_n5_jitter0.3_p0.02_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:38:03.537044+00:00", "event": "trial_completed", "id": "E11_n5_jitter0.3_p0.02_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:38:03.543367+00:00", "event": "trial_started", "id": "E11_n5_jitter0.3_p0.02_lr0.03_s4101", "pid": 58401, "attempt": 1}
+{"utc": "2026-11-27T09:38:03.546086+00:00", "event": "trial_started", "id": "E11_n5_jitter0.3_p0.02_lr0.03_s4102", "pid": 58402, "attempt": 1}
+{"utc": "2026-11-27T09:38:18.614778+00:00", "event": "trial_completed", "id": "E11_n5_jitter0.3_p0.02_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:38:18.631188+00:00", "event": "trial_completed", "id": "E11_n5_jitter0.3_p0.02_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:38:18.637331+00:00", "event": "trial_started", "id": "E11_n5_jitter0.3_p0.055_lr0.01_s4101", "pid": 58458, "attempt": 1}
+{"utc": "2026-11-27T09:38:18.640055+00:00", "event": "trial_started", "id": "E11_n5_jitter0.3_p0.055_lr0.01_s4102", "pid": 58459, "attempt": 1}
+{"utc": "2026-11-27T09:38:33.701879+00:00", "event": "trial_completed", "id": "E11_n5_jitter0.3_p0.055_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:38:33.717930+00:00", "event": "trial_completed", "id": "E11_n5_jitter0.3_p0.055_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:38:33.724143+00:00", "event": "trial_started", "id": "E11_n5_jitter0.3_p0.055_lr0.03_s4101", "pid": 58518, "attempt": 1}
+{"utc": "2026-11-27T09:38:33.726926+00:00", "event": "trial_started", "id": "E11_n5_jitter0.3_p0.055_lr0.03_s4102", "pid": 58519, "attempt": 1}
+{"utc": "2026-11-27T09:38:48.791011+00:00", "event": "trial_completed", "id": "E11_n5_jitter0.3_p0.055_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:38:48.804354+00:00", "event": "trial_completed", "id": "E11_n5_jitter0.3_p0.055_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:38:48.810141+00:00", "event": "trial_started", "id": "E11_n5_jitter0.3_p0.062_lr0.01_s4101", "pid": 58575, "attempt": 1}
+{"utc": "2026-11-27T09:38:48.812613+00:00", "event": "trial_started", "id": "E11_n5_jitter0.3_p0.062_lr0.01_s4102", "pid": 58576, "attempt": 1}
+{"utc": "2026-11-27T09:39:03.879030+00:00", "event": "trial_completed", "id": "E11_n5_jitter0.3_p0.062_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:39:03.894304+00:00", "event": "trial_completed", "id": "E11_n5_jitter0.3_p0.062_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:39:03.900283+00:00", "event": "trial_started", "id": "E05d_n1_nh2_lr0.01", "pid": 58647, "attempt": 1}
+{"utc": "2026-11-27T09:39:03.902864+00:00", "event": "trial_started", "id": "E05d_n1_nh2_lr0.03", "pid": 58648, "attempt": 1}
+{"utc": "2026-11-27T09:39:08.945132+00:00", "event": "trial_completed", "id": "E05d_n1_nh2_lr0.01", "attempt": 1}
+{"utc": "2026-11-27T09:39:08.961781+00:00", "event": "trial_completed", "id": "E05d_n1_nh2_lr0.03", "attempt": 1}
+{"utc": "2026-11-27T09:39:08.968129+00:00", "event": "trial_started", "id": "E05d_n2_nh6_lr0.01", "pid": 58672, "attempt": 1}
+{"utc": "2026-11-27T09:39:08.970860+00:00", "event": "trial_started", "id": "E05d_n2_nh6_lr0.03", "pid": 58673, "attempt": 1}
+{"utc": "2026-11-27T09:39:14.008852+00:00", "event": "trial_completed", "id": "E05d_n2_nh6_lr0.01", "attempt": 1}
+{"utc": "2026-11-27T09:39:14.024385+00:00", "event": "trial_completed", "id": "E05d_n2_nh6_lr0.03", "attempt": 1}
+{"utc": "2026-11-27T09:39:14.030573+00:00", "event": "trial_started", "id": "E05d_n3_nh12_lr0.01", "pid": 58696, "attempt": 1}
+{"utc": "2026-11-27T09:39:14.033185+00:00", "event": "trial_started", "id": "E05d_n3_nh12_lr0.03", "pid": 58697, "attempt": 1}
+{"utc": "2026-11-27T09:39:19.077328+00:00", "event": "trial_completed", "id": "E05d_n3_nh12_lr0.01", "attempt": 1}
+{"utc": "2026-11-27T09:39:19.094249+00:00", "event": "trial_completed", "id": "E05d_n3_nh12_lr0.03", "attempt": 1}
+{"utc": "2026-11-27T09:39:19.100512+00:00", "event": "trial_started", "id": "E05d_n4_nh3_lr0.01", "pid": 58738, "attempt": 1}
+{"utc": "2026-11-27T09:39:19.103220+00:00", "event": "trial_started", "id": "E05d_n4_nh3_lr0.03", "pid": 58739, "attempt": 1}
+{"utc": "2026-11-27T09:39:24.139781+00:00", "event": "trial_completed", "id": "E05d_n4_nh3_lr0.01", "attempt": 1}
+{"utc": "2026-11-27T09:39:24.152841+00:00", "event": "trial_completed", "id": "E05d_n4_nh3_lr0.03", "attempt": 1}
+{"utc": "2026-11-27T09:39:24.158419+00:00", "event": "trial_started", "id": "E05d_n5_nh12_lr0.01", "pid": 58764, "attempt": 1}
+{"utc": "2026-11-27T09:39:24.160784+00:00", "event": "trial_started", "id": "E05d_n5_nh12_lr0.03", "pid": 58765, "attempt": 1}
+{"utc": "2026-11-27T09:39:29.202975+00:00", "event": "trial_completed", "id": "E05d_n5_nh12_lr0.01", "attempt": 1}
+{"utc": "2026-11-27T09:39:29.219586+00:00", "event": "trial_completed", "id": "E05d_n5_nh12_lr0.03", "attempt": 1}
+{"utc": "2026-11-27T09:39:29.225818+00:00", "event": "trial_started", "id": "E05d_n6_nh7_lr0.01", "pid": 58789, "attempt": 1}
+{"utc": "2026-11-27T09:39:29.228458+00:00", "event": "trial_started", "id": "E05d_n6_nh7_lr0.03", "pid": 58790, "attempt": 1}
+{"utc": "2026-11-27T09:39:34.271837+00:00", "event": "trial_completed", "id": "E05d_n6_nh7_lr0.01", "attempt": 1}
+{"utc": "2026-11-27T09:39:34.288921+00:00", "event": "trial_completed", "id": "E05d_n6_nh7_lr0.03", "attempt": 1}
+{"utc": "2026-11-27T09:39:34.295237+00:00", "event": "trial_started", "id": "E05d_n7_nh16_lr0.01", "pid": 58813, "attempt": 1}
+{"utc": "2026-11-27T09:39:34.297806+00:00", "event": "trial_started", "id": "E05d_n7_nh16_lr0.03", "pid": 58814, "attempt": 1}
+{"utc": "2026-11-27T09:39:54.380515+00:00", "event": "trial_completed", "id": "E05d_n7_nh16_lr0.01", "attempt": 1}
+{"utc": "2026-11-27T09:39:54.398202+00:00", "event": "trial_completed", "id": "E05d_n7_nh16_lr0.03", "attempt": 1}
+{"utc": "2026-11-27T09:39:54.404954+00:00", "event": "trial_started", "id": "E11_n5_jitter0.3_p0.062_lr0.03_s4101", "pid": 58917, "attempt": 1}
+{"utc": "2026-11-27T09:39:54.407808+00:00", "event": "trial_started", "id": "E11_n5_jitter0.3_p0.062_lr0.03_s4102", "pid": 58918, "attempt": 1}
+{"utc": "2026-11-27T09:40:09.473589+00:00", "event": "trial_completed", "id": "E11_n5_jitter0.3_p0.062_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:40:09.486926+00:00", "event": "trial_completed", "id": "E11_n5_jitter0.3_p0.062_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:40:09.492880+00:00", "event": "trial_started", "id": "E05c_n5_p0.02_lr0.01_s4101", "pid": 58978, "attempt": 1}
+{"utc": "2026-11-27T09:40:09.495124+00:00", "event": "trial_started", "id": "E05c_n5_p0.02_lr0.01_s4102", "pid": 58979, "attempt": 1}
+{"utc": "2026-11-27T09:41:44.830099+00:00", "event": "trial_completed", "id": "E05c_n5_p0.02_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:41:44.842923+00:00", "event": "trial_completed", "id": "E05c_n5_p0.02_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:41:44.848815+00:00", "event": "trial_started", "id": "E05c_n5_p0.02_lr0.03_s4101", "pid": 59373, "attempt": 1}
+{"utc": "2026-11-27T09:41:44.851148+00:00", "event": "trial_started", "id": "E05c_n5_p0.02_lr0.03_s4102", "pid": 59374, "attempt": 1}
+{"utc": "2026-11-27T09:43:20.183970+00:00", "event": "trial_completed", "id": "E05c_n5_p0.02_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:43:20.196972+00:00", "event": "trial_completed", "id": "E05c_n5_p0.02_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:43:20.202925+00:00", "event": "trial_started", "id": "E13_n5_adam_jitter0.3_p0.02_lr0.03_s7101", "pid": 59847, "attempt": 1}
+{"utc": "2026-11-27T09:43:20.205279+00:00", "event": "trial_started", "id": "E13_n5_adam_jitter0.3_p0.02_lr0.03_s7102", "pid": 59848, "attempt": 1}
+{"utc": "2026-11-27T09:43:35.259213+00:00", "event": "trial_completed", "id": "E13_n5_adam_jitter0.3_p0.02_lr0.03_s7101", "attempt": 1}
+{"utc": "2026-11-27T09:43:35.271010+00:00", "event": "trial_completed", "id": "E13_n5_adam_jitter0.3_p0.02_lr0.03_s7102", "attempt": 1}
+{"utc": "2026-11-27T09:43:35.276457+00:00", "event": "trial_started", "id": "E13_n5_adam_jitter0.3_p0.02_lr0.03_s7103", "pid": 59928, "attempt": 1}
+{"utc": "2026-11-27T09:43:35.278641+00:00", "event": "trial_started", "id": "E13_n5_adam_jitter0.3_p0.02_lr0.03_s7104", "pid": 59929, "attempt": 1}
+{"utc": "2026-11-27T09:43:50.323516+00:00", "event": "trial_completed", "id": "E13_n5_adam_jitter0.3_p0.02_lr0.03_s7103", "attempt": 1}
+{"utc": "2026-11-27T09:43:50.336662+00:00", "event": "trial_completed", "id": "E13_n5_adam_jitter0.3_p0.02_lr0.03_s7104", "attempt": 1}
+{"utc": "2026-11-27T09:43:50.342636+00:00", "event": "trial_started", "id": "E13_n5_adam_jitter0.3_p0.02_lr0.03_s7105", "pid": 60004, "attempt": 1}
+{"utc": "2026-11-27T09:43:50.345179+00:00", "event": "trial_started", "id": "E13_n5_adam_default_p0.02_lr0.01_s7101", "pid": 60005, "attempt": 1}
+{"utc": "2026-11-27T09:44:05.388067+00:00", "event": "trial_completed", "id": "E13_n5_adam_jitter0.3_p0.02_lr0.03_s7105", "attempt": 1}
+{"utc": "2026-11-27T09:44:05.400411+00:00", "event": "trial_completed", "id": "E13_n5_adam_default_p0.02_lr0.01_s7101", "attempt": 1}
+{"utc": "2026-11-27T09:44:05.406015+00:00", "event": "trial_started", "id": "E13_n5_adam_default_p0.02_lr0.03_s7101", "pid": 60064, "attempt": 1}
+{"utc": "2026-11-27T09:44:05.408283+00:00", "event": "trial_started", "id": "E13_n5_adam_default_p0.02_lr0.01_s7102", "pid": 60065, "attempt": 1}
+{"utc": "2026-11-27T09:44:20.477915+00:00", "event": "trial_completed", "id": "E13_n5_adam_default_p0.02_lr0.03_s7101", "attempt": 1}
+{"utc": "2026-11-27T09:44:20.494426+00:00", "event": "trial_completed", "id": "E13_n5_adam_default_p0.02_lr0.01_s7102", "attempt": 1}
+{"utc": "2026-11-27T09:44:20.501183+00:00", "event": "trial_started", "id": "E13_n5_adam_default_p0.02_lr0.03_s7102", "pid": 60125, "attempt": 1}
+{"utc": "2026-11-27T09:44:20.503847+00:00", "event": "trial_started", "id": "E13_n5_adam_default_p0.02_lr0.01_s7103", "pid": 60126, "attempt": 1}
+{"utc": "2026-11-27T09:44:35.576508+00:00", "event": "trial_completed", "id": "E13_n5_adam_default_p0.02_lr0.03_s7102", "attempt": 1}
+{"utc": "2026-11-27T09:44:35.593630+00:00", "event": "trial_completed", "id": "E13_n5_adam_default_p0.02_lr0.01_s7103", "attempt": 1}
+{"utc": "2026-11-27T09:44:35.600368+00:00", "event": "trial_started", "id": "E13_n5_adam_default_p0.02_lr0.03_s7103", "pid": 60185, "attempt": 1}
+{"utc": "2026-11-27T09:44:35.603006+00:00", "event": "trial_started", "id": "E13_n5_adam_default_p0.02_lr0.01_s7104", "pid": 60186, "attempt": 1}
+{"utc": "2026-11-27T09:44:50.670785+00:00", "event": "trial_completed", "id": "E13_n5_adam_default_p0.02_lr0.03_s7103", "attempt": 1}
+{"utc": "2026-11-27T09:44:50.688275+00:00", "event": "trial_completed", "id": "E13_n5_adam_default_p0.02_lr0.01_s7104", "attempt": 1}
+{"utc": "2026-11-27T09:44:50.694855+00:00", "event": "trial_started", "id": "E13_n5_adam_default_p0.02_lr0.03_s7104", "pid": 60241, "attempt": 1}
+{"utc": "2026-11-27T09:44:50.697449+00:00", "event": "trial_started", "id": "E13_n5_adam_default_p0.02_lr0.01_s7105", "pid": 60242, "attempt": 1}
+{"utc": "2026-11-27T09:45:05.758743+00:00", "event": "trial_completed", "id": "E13_n5_adam_default_p0.02_lr0.03_s7104", "attempt": 1}
+{"utc": "2026-11-27T09:45:05.773714+00:00", "event": "trial_completed", "id": "E13_n5_adam_default_p0.02_lr0.01_s7105", "attempt": 1}
+{"utc": "2026-11-27T09:45:05.780050+00:00", "event": "trial_started", "id": "E13_n5_adam_default_p0.02_lr0.03_s7105", "pid": 60304, "attempt": 1}
+{"utc": "2026-11-27T09:45:05.782555+00:00", "event": "trial_started", "id": "E13_n1_adam_default_p0.02_lr0.03_s7101", "pid": 60305, "attempt": 1}
+{"utc": "2026-11-27T09:45:10.807219+00:00", "event": "trial_completed", "id": "E13_n1_adam_default_p0.02_lr0.03_s7101", "attempt": 1}
+{"utc": "2026-11-27T09:45:10.813641+00:00", "event": "trial_started", "id": "E13_n1_adam_default_p0.02_lr0.03_s7102", "pid": 60328, "attempt": 1}
+{"utc": "2026-11-27T09:45:15.838333+00:00", "event": "trial_completed", "id": "E13_n1_adam_default_p0.02_lr0.03_s7102", "attempt": 1}
+{"utc": "2026-11-27T09:45:15.844996+00:00", "event": "trial_started", "id": "E13_n1_adam_default_p0.02_lr0.03_s7103", "pid": 60351, "attempt": 1}
+{"utc": "2026-11-27T09:45:20.870223+00:00", "event": "trial_completed", "id": "E13_n5_adam_default_p0.02_lr0.03_s7105", "attempt": 1}
+{"utc": "2026-11-27T09:45:20.882996+00:00", "event": "trial_completed", "id": "E13_n1_adam_default_p0.02_lr0.03_s7103", "attempt": 1}
+{"utc": "2026-11-27T09:45:20.888800+00:00", "event": "trial_started", "id": "E13_n2_adam_default_p0.02_lr0.03_s7101", "pid": 60382, "attempt": 1}
+{"utc": "2026-11-27T09:45:20.891077+00:00", "event": "trial_started", "id": "E13_n2_adam_default_p0.02_lr0.03_s7102", "pid": 60383, "attempt": 1}
+{"utc": "2026-11-27T09:45:30.944282+00:00", "event": "trial_completed", "id": "E13_n2_adam_default_p0.02_lr0.03_s7101", "attempt": 1}
+{"utc": "2026-11-27T09:45:30.959741+00:00", "event": "trial_completed", "id": "E13_n2_adam_default_p0.02_lr0.03_s7102", "attempt": 1}
+{"utc": "2026-11-27T09:45:30.965867+00:00", "event": "trial_started", "id": "E13_n2_adam_default_p0.02_lr0.03_s7103", "pid": 60424, "attempt": 1}
+{"utc": "2026-11-27T09:45:30.968251+00:00", "event": "trial_started", "id": "E13_n3_adam_default_p0.02_lr0.03_s7101", "pid": 60425, "attempt": 1}
+{"utc": "2026-11-27T09:45:41.022740+00:00", "event": "trial_completed", "id": "E13_n2_adam_default_p0.02_lr0.03_s7103", "attempt": 1}
+{"utc": "2026-11-27T09:45:41.038432+00:00", "event": "trial_completed", "id": "E13_n3_adam_default_p0.02_lr0.03_s7101", "attempt": 1}
+{"utc": "2026-11-27T09:45:41.045101+00:00", "event": "trial_started", "id": "E13_n3_adam_default_p0.02_lr0.03_s7102", "pid": 60459, "attempt": 1}
+{"utc": "2026-11-27T09:45:41.047649+00:00", "event": "trial_started", "id": "E13_n3_adam_default_p0.02_lr0.03_s7103", "pid": 60460, "attempt": 1}
+{"utc": "2026-11-27T09:45:51.105055+00:00", "event": "trial_completed", "id": "E13_n3_adam_default_p0.02_lr0.03_s7102", "attempt": 1}
+{"utc": "2026-11-27T09:45:51.122537+00:00", "event": "trial_completed", "id": "E13_n3_adam_default_p0.02_lr0.03_s7103", "attempt": 1}
+{"utc": "2026-11-27T09:45:51.129386+00:00", "event": "trial_started", "id": "E13_n4_adam_default_p0.02_lr0.03_s7101", "pid": 60497, "attempt": 1}
+{"utc": "2026-11-27T09:45:51.131974+00:00", "event": "trial_started", "id": "E13_n4_adam_default_p0.02_lr0.03_s7102", "pid": 60498, "attempt": 1}
+{"utc": "2026-11-27T09:46:01.195477+00:00", "event": "trial_completed", "id": "E13_n4_adam_default_p0.02_lr0.03_s7101", "attempt": 1}
+{"utc": "2026-11-27T09:46:01.214384+00:00", "event": "trial_completed", "id": "E13_n4_adam_default_p0.02_lr0.03_s7102", "attempt": 1}
+{"utc": "2026-11-27T09:46:01.221366+00:00", "event": "trial_started", "id": "E13_n4_adam_default_p0.02_lr0.03_s7103", "pid": 60543, "attempt": 1}
+{"utc": "2026-11-27T09:46:01.223934+00:00", "event": "trial_started", "id": "E13_n6_adam_default_p0.02_lr0.03_s7101", "pid": 60544, "attempt": 1}
+{"utc": "2026-11-27T09:46:11.264044+00:00", "event": "trial_completed", "id": "E13_n4_adam_default_p0.02_lr0.03_s7103", "attempt": 1}
+{"utc": "2026-11-27T09:46:11.270650+00:00", "event": "trial_started", "id": "E13_n6_adam_default_p0.02_lr0.03_s7102", "pid": 60590, "attempt": 1}
+{"utc": "2026-11-27T09:46:46.382345+00:00", "event": "trial_completed", "id": "E13_n6_adam_default_p0.02_lr0.03_s7101", "attempt": 1}
+{"utc": "2026-11-27T09:46:46.389034+00:00", "event": "trial_started", "id": "E13_n6_adam_default_p0.02_lr0.03_s7103", "pid": 60682, "attempt": 1}
+{"utc": "2026-11-27T09:46:56.431724+00:00", "event": "trial_completed", "id": "E13_n6_adam_default_p0.02_lr0.03_s7102", "attempt": 1}
+{"utc": "2026-11-27T09:46:56.439086+00:00", "event": "trial_started", "id": "E13_n7_adam_default_p0.02_lr0.03_s7101", "pid": 60734, "attempt": 1}
+{"utc": "2026-11-27T09:47:41.587659+00:00", "event": "trial_completed", "id": "E13_n6_adam_default_p0.02_lr0.03_s7103", "attempt": 1}
+{"utc": "2026-11-27T09:47:41.594982+00:00", "event": "trial_started", "id": "E13_n7_adam_default_p0.02_lr0.03_s7102", "pid": 60968, "attempt": 1}
+{"utc": "2026-11-27T09:49:31.927918+00:00", "event": "trial_completed", "id": "E13_n7_adam_default_p0.02_lr0.03_s7101", "attempt": 1}
+{"utc": "2026-11-27T09:49:31.937450+00:00", "event": "trial_started", "id": "E13_n7_adam_default_p0.02_lr0.03_s7103", "pid": 61554, "attempt": 1}
+{"utc": "2026-11-27T09:50:17.078550+00:00", "event": "trial_completed", "id": "E13_n7_adam_default_p0.02_lr0.03_s7102", "attempt": 1}
+{"utc": "2026-11-27T09:50:17.086950+00:00", "event": "trial_started", "id": "E13_n7_nh16_adam_default_p0.02_lr0.03_s7101", "pid": 61894, "attempt": 1}
+{"utc": "2026-11-27T09:52:07.472958+00:00", "event": "trial_completed", "id": "E13_n7_adam_default_p0.02_lr0.03_s7103", "attempt": 1}
+{"utc": "2026-11-27T09:52:07.482728+00:00", "event": "trial_started", "id": "E13_n7_nh16_adam_default_p0.02_lr0.03_s7102", "pid": 62441, "attempt": 1}
+{"utc": "2026-11-27T09:52:52.633909+00:00", "event": "trial_completed", "id": "E13_n7_nh16_adam_default_p0.02_lr0.03_s7101", "attempt": 1}
+{"utc": "2026-11-27T09:52:52.644678+00:00", "event": "trial_started", "id": "E13_n7_nh16_adam_default_p0.02_lr0.03_s7103", "pid": 62742, "attempt": 1}
+{"utc": "2026-11-27T09:56:23.316017+00:00", "event": "trial_completed", "id": "E13_n7_nh16_adam_default_p0.02_lr0.03_s7102", "attempt": 1}
+{"utc": "2026-11-27T09:56:23.323947+00:00", "event": "trial_started", "id": "E11_n5_jitter1_p0.02_lr0.01_s4101", "pid": 63804, "attempt": 1}
+{"utc": "2026-11-27T09:56:43.430285+00:00", "event": "trial_completed", "id": "E11_n5_jitter1_p0.02_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:56:43.439027+00:00", "event": "trial_started", "id": "E11_n5_jitter1_p0.02_lr0.01_s4102", "pid": 63941, "attempt": 1}
+{"utc": "2026-11-27T09:57:03.512284+00:00", "event": "trial_completed", "id": "E11_n5_jitter1_p0.02_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:57:03.520513+00:00", "event": "trial_started", "id": "E11_n5_jitter1_p0.02_lr0.03_s4101", "pid": 64077, "attempt": 1}
+{"utc": "2026-11-27T09:57:08.545514+00:00", "event": "trial_completed", "id": "E13_n7_nh16_adam_default_p0.02_lr0.03_s7103", "attempt": 1}
+{"utc": "2026-11-27T09:57:08.553505+00:00", "event": "trial_started", "id": "E11_n5_jitter1_p0.02_lr0.03_s4102", "pid": 64105, "attempt": 1}
+{"utc": "2026-11-27T09:57:18.595642+00:00", "event": "trial_completed", "id": "E11_n5_jitter1_p0.02_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:57:18.603505+00:00", "event": "trial_started", "id": "E11_n5_jitter1_p0.055_lr0.01_s4101", "pid": 64139, "attempt": 1}
+{"utc": "2026-11-27T09:57:23.628775+00:00", "event": "trial_completed", "id": "E11_n5_jitter1_p0.02_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:57:23.636575+00:00", "event": "trial_started", "id": "E11_n5_jitter1_p0.055_lr0.01_s4102", "pid": 64151, "attempt": 1}
+{"utc": "2026-11-27T09:57:33.677511+00:00", "event": "trial_completed", "id": "E11_n5_jitter1_p0.055_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:57:33.685385+00:00", "event": "trial_started", "id": "E11_n5_jitter1_p0.055_lr0.03_s4101", "pid": 64197, "attempt": 1}
+{"utc": "2026-11-27T09:57:38.711067+00:00", "event": "trial_completed", "id": "E11_n5_jitter1_p0.055_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:57:38.719474+00:00", "event": "trial_started", "id": "E11_n5_jitter1_p0.055_lr0.03_s4102", "pid": 64230, "attempt": 1}
+{"utc": "2026-11-27T09:57:48.760402+00:00", "event": "trial_completed", "id": "E11_n5_jitter1_p0.055_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:57:48.768304+00:00", "event": "trial_started", "id": "E11_n5_jitter1_p0.062_lr0.01_s4101", "pid": 64278, "attempt": 1}
+{"utc": "2026-11-27T09:57:53.793991+00:00", "event": "trial_completed", "id": "E11_n5_jitter1_p0.055_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:57:53.802129+00:00", "event": "trial_started", "id": "E11_n5_jitter1_p0.062_lr0.01_s4102", "pid": 64312, "attempt": 1}
+{"utc": "2026-11-27T09:58:03.842573+00:00", "event": "trial_completed", "id": "E11_n5_jitter1_p0.062_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:58:03.850462+00:00", "event": "trial_started", "id": "E11_n5_jitter1_p0.062_lr0.03_s4101", "pid": 64371, "attempt": 1}
+{"utc": "2026-11-27T09:58:08.875648+00:00", "event": "trial_completed", "id": "E11_n5_jitter1_p0.062_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:58:08.883656+00:00", "event": "trial_started", "id": "E11_n5_jitter1_p0.062_lr0.03_s4102", "pid": 64394, "attempt": 1}
+{"utc": "2026-11-27T09:58:18.924145+00:00", "event": "trial_completed", "id": "E11_n5_jitter1_p0.062_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:58:18.932341+00:00", "event": "trial_started", "id": "E11_n5_jitter2_p0.02_lr0.01_s4101", "pid": 64430, "attempt": 1}
+{"utc": "2026-11-27T09:58:23.957790+00:00", "event": "trial_completed", "id": "E11_n5_jitter1_p0.062_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:58:23.966062+00:00", "event": "trial_started", "id": "E11_n5_jitter2_p0.02_lr0.01_s4102", "pid": 64453, "attempt": 1}
+{"utc": "2026-11-27T09:58:39.048236+00:00", "event": "trial_completed", "id": "E11_n5_jitter2_p0.02_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:58:39.068441+00:00", "event": "trial_completed", "id": "E11_n5_jitter2_p0.02_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:58:39.077241+00:00", "event": "trial_started", "id": "E11_n5_jitter2_p0.02_lr0.03_s4101", "pid": 64553, "attempt": 1}
+{"utc": "2026-11-27T09:58:39.080445+00:00", "event": "trial_started", "id": "E11_n5_jitter2_p0.02_lr0.03_s4102", "pid": 64554, "attempt": 1}
+{"utc": "2026-11-27T09:58:54.155435+00:00", "event": "trial_completed", "id": "E11_n5_jitter2_p0.02_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:58:54.174391+00:00", "event": "trial_completed", "id": "E11_n5_jitter2_p0.02_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:58:54.183530+00:00", "event": "trial_started", "id": "E11_n5_jitter2_p0.055_lr0.01_s4101", "pid": 64610, "attempt": 1}
+{"utc": "2026-11-27T09:58:54.186803+00:00", "event": "trial_started", "id": "E11_n5_jitter2_p0.055_lr0.01_s4102", "pid": 64611, "attempt": 1}
+{"utc": "2026-11-27T09:59:09.249172+00:00", "event": "trial_completed", "id": "E11_n5_jitter2_p0.055_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:59:09.256881+00:00", "event": "trial_started", "id": "E11_n5_jitter2_p0.055_lr0.03_s4101", "pid": 64691, "attempt": 1}
+{"utc": "2026-11-27T09:59:14.282688+00:00", "event": "trial_completed", "id": "E11_n5_jitter2_p0.055_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:59:14.291004+00:00", "event": "trial_started", "id": "E11_n5_jitter2_p0.055_lr0.03_s4102", "pid": 64716, "attempt": 1}
+{"utc": "2026-11-27T09:59:24.325915+00:00", "event": "trial_completed", "id": "E11_n5_jitter2_p0.055_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:59:24.333699+00:00", "event": "trial_started", "id": "E11_n5_jitter2_p0.062_lr0.01_s4101", "pid": 64750, "attempt": 1}
+{"utc": "2026-11-27T09:59:29.359759+00:00", "event": "trial_completed", "id": "E11_n5_jitter2_p0.055_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:59:29.368321+00:00", "event": "trial_started", "id": "E11_n5_jitter2_p0.062_lr0.01_s4102", "pid": 64784, "attempt": 1}
+{"utc": "2026-11-27T09:59:39.409610+00:00", "event": "trial_completed", "id": "E11_n5_jitter2_p0.062_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:59:39.417690+00:00", "event": "trial_started", "id": "E11_n5_jitter2_p0.062_lr0.03_s4101", "pid": 64818, "attempt": 1}
+{"utc": "2026-11-27T09:59:44.435989+00:00", "event": "trial_completed", "id": "E11_n5_jitter2_p0.062_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:59:44.444778+00:00", "event": "trial_started", "id": "E11_n5_jitter2_p0.062_lr0.03_s4102", "pid": 64871, "attempt": 1}
+{"utc": "2026-11-27T09:59:54.486677+00:00", "event": "trial_completed", "id": "E11_n5_jitter2_p0.062_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T09:59:54.496162+00:00", "event": "trial_started", "id": "E11_n5_jitter4_p0.02_lr0.01_s4101", "pid": 64910, "attempt": 1}
+{"utc": "2026-11-27T09:59:59.519234+00:00", "event": "trial_completed", "id": "E11_n5_jitter2_p0.062_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T09:59:59.527313+00:00", "event": "trial_started", "id": "E11_n5_jitter4_p0.02_lr0.01_s4102", "pid": 64950, "attempt": 1}
+{"utc": "2026-11-27T10:00:09.571278+00:00", "event": "trial_completed", "id": "E11_n5_jitter4_p0.02_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T10:00:09.579544+00:00", "event": "trial_started", "id": "E11_n5_jitter4_p0.02_lr0.03_s4101", "pid": 64984, "attempt": 1}
+{"utc": "2026-11-27T10:00:14.607010+00:00", "event": "trial_completed", "id": "E11_n5_jitter4_p0.02_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T10:00:14.615628+00:00", "event": "trial_started", "id": "E11_n5_jitter4_p0.02_lr0.03_s4102", "pid": 65007, "attempt": 1}
+{"utc": "2026-11-27T10:00:19.632618+00:00", "event": "hourly_health_check", "hour": 4, "completed": 322, "failures": 0, "recoveries": 0}
+{"utc": "2026-11-27T10:00:24.658576+00:00", "event": "trial_completed", "id": "E11_n5_jitter4_p0.02_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T10:00:24.666738+00:00", "event": "trial_started", "id": "E11_n5_jitter4_p0.055_lr0.01_s4101", "pid": 65053, "attempt": 1}
+{"utc": "2026-11-27T10:00:29.693307+00:00", "event": "trial_completed", "id": "E11_n5_jitter4_p0.02_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T10:00:29.702081+00:00", "event": "trial_started", "id": "E11_n5_jitter4_p0.055_lr0.01_s4102", "pid": 65077, "attempt": 1}
+{"utc": "2026-11-27T10:00:39.743842+00:00", "event": "trial_completed", "id": "E11_n5_jitter4_p0.055_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T10:00:39.751983+00:00", "event": "trial_started", "id": "E11_n5_jitter4_p0.055_lr0.03_s4101", "pid": 65133, "attempt": 1}
+{"utc": "2026-11-27T10:00:44.779083+00:00", "event": "trial_completed", "id": "E11_n5_jitter4_p0.055_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T10:00:44.787562+00:00", "event": "trial_started", "id": "E11_n5_jitter4_p0.055_lr0.03_s4102", "pid": 65156, "attempt": 1}
+{"utc": "2026-11-27T10:00:54.829425+00:00", "event": "trial_completed", "id": "E11_n5_jitter4_p0.055_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T10:00:54.837568+00:00", "event": "trial_started", "id": "E11_n5_jitter4_p0.062_lr0.01_s4101", "pid": 65214, "attempt": 1}
+{"utc": "2026-11-27T10:00:59.864487+00:00", "event": "trial_completed", "id": "E11_n5_jitter4_p0.055_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T10:00:59.873353+00:00", "event": "trial_started", "id": "E11_n5_jitter4_p0.062_lr0.01_s4102", "pid": 65244, "attempt": 1}
+{"utc": "2026-11-27T10:01:09.915934+00:00", "event": "trial_completed", "id": "E11_n5_jitter4_p0.062_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T10:01:09.924567+00:00", "event": "trial_started", "id": "E11_n5_jitter4_p0.062_lr0.03_s4101", "pid": 65305, "attempt": 1}
+{"utc": "2026-11-27T10:01:14.951810+00:00", "event": "trial_completed", "id": "E11_n5_jitter4_p0.062_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T10:01:14.961027+00:00", "event": "trial_started", "id": "E11_n5_jitter4_p0.062_lr0.03_s4102", "pid": 65340, "attempt": 1}
+{"utc": "2026-11-27T10:01:25.004153+00:00", "event": "trial_completed", "id": "E11_n5_jitter4_p0.062_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T10:01:25.012502+00:00", "event": "trial_started", "id": "E11_n5_jitter8_p0.02_lr0.01_s4101", "pid": 65396, "attempt": 1}
+{"utc": "2026-11-27T10:01:30.038984+00:00", "event": "trial_completed", "id": "E11_n5_jitter4_p0.062_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T10:01:30.047293+00:00", "event": "trial_started", "id": "E11_n5_jitter8_p0.02_lr0.01_s4102", "pid": 65433, "attempt": 1}
+{"utc": "2026-11-27T10:01:40.090319+00:00", "event": "trial_completed", "id": "E11_n5_jitter8_p0.02_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T10:01:40.098783+00:00", "event": "trial_started", "id": "E11_n5_jitter8_p0.02_lr0.03_s4101", "pid": 65467, "attempt": 1}
+{"utc": "2026-11-27T10:01:45.127202+00:00", "event": "trial_completed", "id": "E11_n5_jitter8_p0.02_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T10:01:45.135920+00:00", "event": "trial_started", "id": "E11_n5_jitter8_p0.02_lr0.03_s4102", "pid": 65491, "attempt": 1}
+{"utc": "2026-11-27T10:01:55.177968+00:00", "event": "trial_completed", "id": "E11_n5_jitter8_p0.02_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T10:01:55.186753+00:00", "event": "trial_started", "id": "E11_n5_jitter8_p0.055_lr0.01_s4101", "pid": 65526, "attempt": 1}
+{"utc": "2026-11-27T10:02:00.215629+00:00", "event": "trial_completed", "id": "E11_n5_jitter8_p0.02_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T10:02:00.224607+00:00", "event": "trial_started", "id": "E11_n5_jitter8_p0.055_lr0.01_s4102", "pid": 65562, "attempt": 1}
+{"utc": "2026-11-27T10:02:10.266555+00:00", "event": "trial_completed", "id": "E11_n5_jitter8_p0.055_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T10:02:10.274676+00:00", "event": "trial_started", "id": "E11_n5_jitter8_p0.055_lr0.03_s4101", "pid": 65607, "attempt": 1}
+{"utc": "2026-11-27T10:02:15.302253+00:00", "event": "trial_completed", "id": "E11_n5_jitter8_p0.055_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T10:02:15.311347+00:00", "event": "trial_started", "id": "E11_n5_jitter8_p0.055_lr0.03_s4102", "pid": 65619, "attempt": 1}
+{"utc": "2026-11-27T10:02:25.345355+00:00", "event": "trial_completed", "id": "E11_n5_jitter8_p0.055_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T10:02:25.353383+00:00", "event": "trial_started", "id": "E11_n5_jitter8_p0.062_lr0.01_s4101", "pid": 65664, "attempt": 1}
+{"utc": "2026-11-27T10:02:30.380550+00:00", "event": "trial_completed", "id": "E11_n5_jitter8_p0.055_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T10:02:30.388952+00:00", "event": "trial_started", "id": "E11_n5_jitter8_p0.062_lr0.01_s4102", "pid": 65688, "attempt": 1}
+{"utc": "2026-11-27T10:02:40.433800+00:00", "event": "trial_completed", "id": "E11_n5_jitter8_p0.062_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T10:02:40.441595+00:00", "event": "trial_started", "id": "E11_n5_jitter8_p0.062_lr0.03_s4101", "pid": 65722, "attempt": 1}
+{"utc": "2026-11-27T10:02:45.468688+00:00", "event": "trial_completed", "id": "E11_n5_jitter8_p0.062_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T10:02:45.477430+00:00", "event": "trial_started", "id": "E11_n5_jitter8_p0.062_lr0.03_s4102", "pid": 65745, "attempt": 1}
+{"utc": "2026-11-27T10:02:55.520299+00:00", "event": "trial_completed", "id": "E11_n5_jitter8_p0.062_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T10:02:55.528131+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_reference_s8101", "pid": 65783, "attempt": 1}
+{"utc": "2026-11-27T10:03:00.554960+00:00", "event": "trial_completed", "id": "E11_n5_jitter8_p0.062_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T10:03:00.563512+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_reference_s8102", "pid": 65821, "attempt": 1}
+{"utc": "2026-11-27T10:03:10.606315+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_reference_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:03:10.614988+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_reference_s8103", "pid": 65858, "attempt": 1}
+{"utc": "2026-11-27T10:03:15.643749+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_reference_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:03:15.652741+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_cap0.0001_s8101", "pid": 65897, "attempt": 1}
+{"utc": "2026-11-27T10:03:30.712925+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_reference_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:03:30.721616+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_cap0.0001_s8102", "pid": 65966, "attempt": 1}
+{"utc": "2026-11-27T10:03:35.749162+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_cap0.0001_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:03:35.757645+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_cap0.0001_s8103", "pid": 66000, "attempt": 1}
+{"utc": "2026-11-27T10:03:45.800982+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_cap0.0001_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:03:45.809739+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_cap0.01_s8101", "pid": 66023, "attempt": 1}
+{"utc": "2026-11-27T10:03:55.852526+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_cap0.0001_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:03:55.860247+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_cap0.01_s8102", "pid": 66094, "attempt": 1}
+{"utc": "2026-11-27T10:04:00.889435+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_cap0.01_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:04:00.898917+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_cap0.01_s8103", "pid": 66128, "attempt": 1}
+{"utc": "2026-11-27T10:04:10.943074+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_cap0.01_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:04:10.951604+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_cap0.05_s8101", "pid": 66160, "attempt": 1}
+{"utc": "2026-11-27T10:04:15.979138+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_cap0.01_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:04:15.987451+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_cap0.05_s8102", "pid": 66187, "attempt": 1}
+{"utc": "2026-11-27T10:04:26.030808+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_cap0.05_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:04:26.039302+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_cap0.05_s8103", "pid": 66236, "attempt": 1}
+{"utc": "2026-11-27T10:04:31.058345+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_cap0.05_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:04:31.067062+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_warmup25_s8101", "pid": 66269, "attempt": 1}
+{"utc": "2026-11-27T10:04:41.110776+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_cap0.05_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:04:41.118598+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_warmup25_s8102", "pid": 66314, "attempt": 1}
+{"utc": "2026-11-27T10:04:51.163106+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_warmup25_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:04:51.171536+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_warmup25_s8103", "pid": 66386, "attempt": 1}
+{"utc": "2026-11-27T10:04:56.199833+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_warmup25_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:04:56.208593+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_warmup100_s8101", "pid": 66400, "attempt": 1}
+{"utc": "2026-11-27T10:05:06.252282+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_warmup25_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:05:06.260681+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_warmup100_s8102", "pid": 66450, "attempt": 1}
+{"utc": "2026-11-27T10:05:11.289744+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_warmup100_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:05:11.298765+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_warmup100_s8103", "pid": 66475, "attempt": 1}
+{"utc": "2026-11-27T10:05:26.368924+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_warmup100_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:05:26.388792+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_warmup100_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:05:26.396885+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_warmup500_s8101", "pid": 66558, "attempt": 1}
+{"utc": "2026-11-27T10:05:26.400005+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_warmup500_s8102", "pid": 66559, "attempt": 1}
+{"utc": "2026-11-27T10:05:41.500192+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_warmup500_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:05:41.508313+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_warmup500_s8103", "pid": 66633, "attempt": 1}
+{"utc": "2026-11-27T10:05:46.536312+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_warmup500_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:05:46.544584+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_target1e-07_s8101", "pid": 66669, "attempt": 1}
+{"utc": "2026-11-27T10:05:56.588354+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_warmup500_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:05:56.596163+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_target1e-07_s8102", "pid": 66703, "attempt": 1}
+{"utc": "2026-11-27T10:06:01.623960+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_target1e-07_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:06:01.632338+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_target1e-07_s8103", "pid": 66726, "attempt": 1}
+{"utc": "2026-11-27T10:06:11.673801+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_target1e-07_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:06:11.683078+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_target1e-05_s8101", "pid": 66757, "attempt": 1}
+{"utc": "2026-11-27T10:06:16.713601+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_target1e-07_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:06:16.722711+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_target1e-05_s8102", "pid": 66789, "attempt": 1}
+{"utc": "2026-11-27T10:06:26.766847+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_target1e-05_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:06:26.775187+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_target1e-05_s8103", "pid": 66830, "attempt": 1}
+{"utc": "2026-11-27T10:06:31.805693+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_target1e-05_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:06:31.814539+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_target0.0001_s8101", "pid": 66858, "attempt": 1}
+{"utc": "2026-11-27T10:06:41.860225+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_target1e-05_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:06:41.868886+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_target0.0001_s8102", "pid": 66901, "attempt": 1}
+{"utc": "2026-11-27T10:06:46.897944+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_target0.0001_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:06:46.906482+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_target0.0001_s8103", "pid": 66924, "attempt": 1}
+{"utc": "2026-11-27T10:06:56.950537+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_target0.0001_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:06:56.958512+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_growth1e-06_s8101", "pid": 66972, "attempt": 1}
+{"utc": "2026-11-27T10:07:01.988088+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_target0.0001_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:07:01.996763+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_growth1e-06_s8102", "pid": 67010, "attempt": 1}
+{"utc": "2026-11-27T10:07:12.031867+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_growth1e-06_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:07:12.040081+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_growth1e-06_s8103", "pid": 67049, "attempt": 1}
+{"utc": "2026-11-27T10:07:17.069643+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_growth1e-06_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:07:17.078321+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_growth0.0001_s8101", "pid": 67072, "attempt": 1}
+{"utc": "2026-11-27T10:07:32.150154+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_growth1e-06_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:07:32.168866+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_growth0.0001_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:07:32.178240+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_growth0.0001_s8102", "pid": 67167, "attempt": 1}
+{"utc": "2026-11-27T10:07:32.181510+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_growth0.0001_s8103", "pid": 67168, "attempt": 1}
+{"utc": "2026-11-27T10:07:47.264751+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_growth0.0001_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:07:47.287419+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_growth0.0001_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:07:47.296150+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_fixed_p002_s8101", "pid": 67230, "attempt": 1}
+{"utc": "2026-11-27T10:07:47.299428+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_fixed_p002_s8102", "pid": 67231, "attempt": 1}
+{"utc": "2026-11-27T10:07:57.365768+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_fixed_p002_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:07:57.385844+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_fixed_p002_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:07:57.393885+00:00", "event": "trial_started", "id": "E14_n5_adam_j0_fixed_p002_s8103", "pid": 67279, "attempt": 1}
+{"utc": "2026-11-27T10:07:57.396782+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_reference_s8101", "pid": 67280, "attempt": 1}
+{"utc": "2026-11-27T10:08:07.441116+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0_fixed_p002_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:08:07.449834+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_reference_s8102", "pid": 67326, "attempt": 1}
+{"utc": "2026-11-27T10:08:12.478142+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_reference_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:08:12.486497+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_reference_s8103", "pid": 67349, "attempt": 1}
+{"utc": "2026-11-27T10:08:22.531075+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_reference_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:08:22.539582+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_cap0.0001_s8101", "pid": 67383, "attempt": 1}
+{"utc": "2026-11-27T10:08:27.569063+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_reference_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:08:27.577563+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_cap0.0001_s8102", "pid": 67417, "attempt": 1}
+{"utc": "2026-11-27T10:08:37.622092+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_cap0.0001_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:08:37.630533+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_cap0.0001_s8103", "pid": 67444, "attempt": 1}
+{"utc": "2026-11-27T10:08:47.674894+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_cap0.0001_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:08:47.683029+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_cap0.01_s8101", "pid": 67507, "attempt": 1}
+{"utc": "2026-11-27T10:08:57.728298+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_cap0.0001_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:08:57.736530+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_cap0.01_s8102", "pid": 67550, "attempt": 1}
+{"utc": "2026-11-27T10:09:02.765408+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_cap0.01_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:09:02.773893+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_cap0.01_s8103", "pid": 67573, "attempt": 1}
+{"utc": "2026-11-27T10:09:12.818254+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_cap0.01_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:09:12.826363+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_warmup100_s8101", "pid": 67607, "attempt": 1}
+{"utc": "2026-11-27T10:09:17.855303+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_cap0.01_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:09:17.863892+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_warmup100_s8102", "pid": 67630, "attempt": 1}
+{"utc": "2026-11-27T10:09:27.908601+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_warmup100_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:09:27.916748+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_warmup100_s8103", "pid": 67678, "attempt": 1}
+{"utc": "2026-11-27T10:09:32.946510+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_warmup100_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:09:32.955072+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_fixed_p002_s8101", "pid": 67690, "attempt": 1}
+{"utc": "2026-11-27T10:09:43.019505+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_warmup100_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:09:43.040006+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_fixed_p002_s8101", "attempt": 1}
+{"utc": "2026-11-27T10:09:43.047939+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_fixed_p002_s8102", "pid": 67737, "attempt": 1}
+{"utc": "2026-11-27T10:09:43.050837+00:00", "event": "trial_started", "id": "E14_n5_adam_j0.3_fixed_p002_s8103", "pid": 67738, "attempt": 1}
+{"utc": "2026-11-27T10:09:53.119457+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_fixed_p002_s8102", "attempt": 1}
+{"utc": "2026-11-27T10:09:53.140749+00:00", "event": "trial_completed", "id": "E14_n5_adam_j0.3_fixed_p002_s8103", "attempt": 1}
+{"utc": "2026-11-27T10:09:53.149102+00:00", "event": "trial_started", "id": "E06c_n5_b20_p0.0633_s4101", "pid": 67787, "attempt": 1}
+{"utc": "2026-11-27T10:09:53.152191+00:00", "event": "trial_started", "id": "E06c_n5_b20_p0.0633_s4102", "pid": 67788, "attempt": 1}
+{"utc": "2026-11-27T10:11:28.519559+00:00", "event": "trial_completed", "id": "E06c_n5_b20_p0.0633_s4101", "attempt": 1}
+{"utc": "2026-11-27T10:11:28.537916+00:00", "event": "trial_completed", "id": "E06c_n5_b20_p0.0633_s4102", "attempt": 1}
+{"utc": "2026-11-27T10:11:28.545593+00:00", "event": "trial_started", "id": "E06c_n5_b10_p0.0633_s5101", "pid": 68227, "attempt": 1}
+{"utc": "2026-11-27T10:11:28.548464+00:00", "event": "trial_started", "id": "E06c_n5_b10_p0.0633_s5102", "pid": 68228, "attempt": 1}
+{"utc": "2026-11-27T10:13:03.924257+00:00", "event": "trial_completed", "id": "E06c_n5_b10_p0.0633_s5101", "attempt": 1}
+{"utc": "2026-11-27T10:13:03.941409+00:00", "event": "trial_completed", "id": "E06c_n5_b10_p0.0633_s5102", "attempt": 1}
+{"utc": "2026-11-27T10:13:03.949299+00:00", "event": "trial_started", "id": "E15_n5_cap0.002_j0_s9101", "pid": 68688, "attempt": 1}
+{"utc": "2026-11-27T10:13:03.952260+00:00", "event": "trial_started", "id": "E15_n5_cap0.002_j0_s9102", "pid": 68689, "attempt": 1}
+{"utc": "2026-11-27T10:13:19.015821+00:00", "event": "trial_completed", "id": "E15_n5_cap0.002_j0_s9101", "attempt": 1}
+{"utc": "2026-11-27T10:13:19.033470+00:00", "event": "trial_completed", "id": "E15_n5_cap0.002_j0_s9102", "attempt": 1}
+{"utc": "2026-11-27T10:13:19.041161+00:00", "event": "trial_started", "id": "E15_n5_cap0.002_j0_s9103", "pid": 68771, "attempt": 1}
+{"utc": "2026-11-27T10:13:19.044136+00:00", "event": "trial_started", "id": "E15_n5_cap0.002_j0_s9104", "pid": 68772, "attempt": 1}
+{"utc": "2026-11-27T10:13:34.107085+00:00", "event": "trial_completed", "id": "E15_n5_cap0.002_j0_s9103", "attempt": 1}
+{"utc": "2026-11-27T10:13:34.125145+00:00", "event": "trial_completed", "id": "E15_n5_cap0.002_j0_s9104", "attempt": 1}
+{"utc": "2026-11-27T10:13:34.132793+00:00", "event": "trial_started", "id": "E15_n5_cap0.002_j0_s9105", "pid": 68837, "attempt": 1}
+{"utc": "2026-11-27T10:13:34.135775+00:00", "event": "trial_started", "id": "E15_n5_cap0.002_j0.3_s9101", "pid": 68838, "attempt": 1}
+{"utc": "2026-11-27T10:13:49.216851+00:00", "event": "trial_completed", "id": "E15_n5_cap0.002_j0_s9105", "attempt": 1}
+{"utc": "2026-11-27T10:13:49.238135+00:00", "event": "trial_completed", "id": "E15_n5_cap0.002_j0.3_s9101", "attempt": 1}
+{"utc": "2026-11-27T10:13:49.246692+00:00", "event": "trial_started", "id": "E15_n5_cap0.002_j0.3_s9102", "pid": 68908, "attempt": 1}
+{"utc": "2026-11-27T10:13:49.249694+00:00", "event": "trial_started", "id": "E15_n5_cap0.002_j0.3_s9103", "pid": 68909, "attempt": 1}
+{"utc": "2026-11-27T10:14:09.352348+00:00", "event": "trial_completed", "id": "E15_n5_cap0.002_j0.3_s9102", "attempt": 1}
+{"utc": "2026-11-27T10:14:09.373607+00:00", "event": "trial_completed", "id": "E15_n5_cap0.002_j0.3_s9103", "attempt": 1}
+{"utc": "2026-11-27T10:14:09.382300+00:00", "event": "trial_started", "id": "E15_n5_cap0.002_j0.3_s9104", "pid": 69026, "attempt": 1}
+{"utc": "2026-11-27T10:14:09.385439+00:00", "event": "trial_started", "id": "E15_n5_cap0.002_j0.3_s9105", "pid": 69027, "attempt": 1}
+{"utc": "2026-11-27T10:14:24.456851+00:00", "event": "trial_completed", "id": "E15_n5_cap0.002_j0.3_s9104", "attempt": 1}
+{"utc": "2026-11-27T10:14:24.478546+00:00", "event": "trial_completed", "id": "E15_n5_cap0.002_j0.3_s9105", "attempt": 1}
+{"utc": "2026-11-27T10:14:24.486970+00:00", "event": "trial_started", "id": "E15_n5_cap0.01_j0_s9101", "pid": 69085, "attempt": 1}
+{"utc": "2026-11-27T10:14:24.490009+00:00", "event": "trial_started", "id": "E15_n5_cap0.01_j0_s9102", "pid": 69086, "attempt": 1}
+{"utc": "2026-11-27T10:14:39.573445+00:00", "event": "trial_completed", "id": "E15_n5_cap0.01_j0_s9101", "attempt": 1}
+{"utc": "2026-11-27T10:14:39.598651+00:00", "event": "trial_completed", "id": "E15_n5_cap0.01_j0_s9102", "attempt": 1}
+{"utc": "2026-11-27T10:14:39.607769+00:00", "event": "trial_started", "id": "E15_n5_cap0.01_j0_s9103", "pid": 69143, "attempt": 1}
+{"utc": "2026-11-27T10:14:39.611226+00:00", "event": "trial_started", "id": "E15_n5_cap0.01_j0_s9104", "pid": 69144, "attempt": 1}
+{"utc": "2026-11-27T10:14:54.699154+00:00", "event": "trial_completed", "id": "E15_n5_cap0.01_j0_s9103", "attempt": 1}
+{"utc": "2026-11-27T10:14:54.723314+00:00", "event": "trial_completed", "id": "E15_n5_cap0.01_j0_s9104", "attempt": 1}
+{"utc": "2026-11-27T10:14:54.732262+00:00", "event": "trial_started", "id": "E15_n5_cap0.01_j0_s9105", "pid": 69201, "attempt": 1}
+{"utc": "2026-11-27T10:14:54.735489+00:00", "event": "trial_started", "id": "E15_n5_cap0.01_j0.3_s9101", "pid": 69202, "attempt": 1}
+{"utc": "2026-11-27T10:15:09.797591+00:00", "event": "trial_completed", "id": "E15_n5_cap0.01_j0_s9105", "attempt": 1}
+{"utc": "2026-11-27T10:15:09.815998+00:00", "event": "trial_completed", "id": "E15_n5_cap0.01_j0.3_s9101", "attempt": 1}
+{"utc": "2026-11-27T10:15:09.824707+00:00", "event": "trial_started", "id": "E15_n5_cap0.01_j0.3_s9102", "pid": 69257, "attempt": 1}
+{"utc": "2026-11-27T10:15:09.827834+00:00", "event": "trial_started", "id": "E15_n5_cap0.01_j0.3_s9103", "pid": 69258, "attempt": 1}
+{"utc": "2026-11-27T10:15:24.889304+00:00", "event": "trial_completed", "id": "E15_n5_cap0.01_j0.3_s9102", "attempt": 1}
+{"utc": "2026-11-27T10:15:24.907908+00:00", "event": "trial_completed", "id": "E15_n5_cap0.01_j0.3_s9103", "attempt": 1}
+{"utc": "2026-11-27T10:15:24.915979+00:00", "event": "trial_started", "id": "E15_n5_cap0.01_j0.3_s9104", "pid": 69314, "attempt": 1}
+{"utc": "2026-11-27T10:15:24.919254+00:00", "event": "trial_started", "id": "E15_n5_cap0.01_j0.3_s9105", "pid": 69316, "attempt": 1}
+{"utc": "2026-11-27T10:15:39.989151+00:00", "event": "trial_completed", "id": "E15_n5_cap0.01_j0.3_s9104", "attempt": 1}
+{"utc": "2026-11-27T10:15:40.008465+00:00", "event": "trial_completed", "id": "E15_n5_cap0.01_j0.3_s9105", "attempt": 1}
+{"utc": "2026-11-27T10:15:40.016497+00:00", "event": "trial_started", "id": "E16_n2_adam_cap0.002_s9201", "pid": 69371, "attempt": 1}
+{"utc": "2026-11-27T10:15:40.019502+00:00", "event": "trial_started", "id": "E16_n2_adam_cap0.002_s9202", "pid": 69372, "attempt": 1}
+{"utc": "2026-11-27T10:15:50.083393+00:00", "event": "trial_completed", "id": "E16_n2_adam_cap0.002_s9201", "attempt": 1}
+{"utc": "2026-11-27T10:15:50.104385+00:00", "event": "trial_completed", "id": "E16_n2_adam_cap0.002_s9202", "attempt": 1}
+{"utc": "2026-11-27T10:15:50.112808+00:00", "event": "trial_started", "id": "E16_n2_adam_cap0.002_s9203", "pid": 69417, "attempt": 1}
+{"utc": "2026-11-27T10:15:50.115974+00:00", "event": "trial_started", "id": "E16_n2_adam_cap0.01_s9201", "pid": 69418, "attempt": 1}
+{"utc": "2026-11-27T10:15:55.147050+00:00", "event": "trial_completed", "id": "E16_n2_adam_cap0.002_s9203", "attempt": 1}
+{"utc": "2026-11-27T10:15:55.155952+00:00", "event": "trial_started", "id": "E16_n2_adam_cap0.01_s9202", "pid": 69441, "attempt": 1}
+{"utc": "2026-11-27T10:16:00.216400+00:00", "event": "trial_completed", "id": "E16_n2_adam_cap0.01_s9201", "attempt": 1}
+{"utc": "2026-11-27T10:16:00.239594+00:00", "event": "trial_completed", "id": "E16_n2_adam_cap0.01_s9202", "attempt": 1}
+{"utc": "2026-11-27T10:16:00.248448+00:00", "event": "trial_started", "id": "E16_n2_adam_cap0.01_s9203", "pid": 69465, "attempt": 1}
+{"utc": "2026-11-27T10:16:00.251518+00:00", "event": "trial_started", "id": "E16_n4_adam_cap0.002_s9201", "pid": 69466, "attempt": 1}
+{"utc": "2026-11-27T10:16:05.286505+00:00", "event": "trial_completed", "id": "E16_n2_adam_cap0.01_s9203", "attempt": 1}
+{"utc": "2026-11-27T10:16:05.295602+00:00", "event": "trial_started", "id": "E16_n4_adam_cap0.002_s9202", "pid": 69495, "attempt": 1}
+{"utc": "2026-11-27T10:16:10.328887+00:00", "event": "trial_completed", "id": "E16_n4_adam_cap0.002_s9201", "attempt": 1}
+{"utc": "2026-11-27T10:16:10.337683+00:00", "event": "trial_started", "id": "E16_n4_adam_cap0.002_s9203", "pid": 69546, "attempt": 1}
+{"utc": "2026-11-27T10:16:15.368193+00:00", "event": "trial_completed", "id": "E16_n4_adam_cap0.002_s9202", "attempt": 1}
+{"utc": "2026-11-27T10:16:15.377089+00:00", "event": "trial_started", "id": "E16_n4_adam_cap0.01_s9201", "pid": 69569, "attempt": 1}
+{"utc": "2026-11-27T10:16:20.407648+00:00", "event": "trial_completed", "id": "E16_n4_adam_cap0.002_s9203", "attempt": 1}
+{"utc": "2026-11-27T10:16:20.416677+00:00", "event": "trial_started", "id": "E16_n4_adam_cap0.01_s9202", "pid": 69592, "attempt": 1}
+{"utc": "2026-11-27T10:16:25.447271+00:00", "event": "trial_completed", "id": "E16_n4_adam_cap0.01_s9201", "attempt": 1}
+{"utc": "2026-11-27T10:16:25.456112+00:00", "event": "trial_started", "id": "E16_n4_adam_cap0.01_s9203", "pid": 69615, "attempt": 1}
+{"utc": "2026-11-27T10:16:30.487512+00:00", "event": "trial_completed", "id": "E16_n4_adam_cap0.01_s9202", "attempt": 1}
+{"utc": "2026-11-27T10:16:30.496444+00:00", "event": "trial_started", "id": "E16_n6_adam_cap0.002_s9201", "pid": 69639, "attempt": 1}
+{"utc": "2026-11-27T10:16:35.528651+00:00", "event": "trial_completed", "id": "E16_n4_adam_cap0.01_s9203", "attempt": 1}
+{"utc": "2026-11-27T10:16:35.538124+00:00", "event": "trial_started", "id": "E16_n6_adam_cap0.002_s9202", "pid": 69662, "attempt": 1}
+{"utc": "2026-11-27T10:17:20.705539+00:00", "event": "trial_completed", "id": "E16_n6_adam_cap0.002_s9201", "attempt": 1}
+{"utc": "2026-11-27T10:17:20.714865+00:00", "event": "trial_started", "id": "E05e_n4_extra1000_lr0.03", "pid": 69799, "attempt": 1}
+{"utc": "2026-11-27T10:17:25.768389+00:00", "event": "trial_completed", "id": "E16_n6_adam_cap0.002_s9202", "attempt": 1}
+{"utc": "2026-11-27T10:17:25.790870+00:00", "event": "trial_completed", "id": "E05e_n4_extra1000_lr0.03", "attempt": 1}
+{"utc": "2026-11-27T10:17:25.799520+00:00", "event": "trial_started", "id": "E05e_n6_extra1000_lr0.03", "pid": 69848, "attempt": 1}
+{"utc": "2026-11-27T10:17:25.802561+00:00", "event": "trial_started", "id": "E16_n6_adam_cap0.002_s9203", "pid": 69849, "attempt": 1}
+{"utc": "2026-11-27T10:17:40.862452+00:00", "event": "trial_completed", "id": "E05e_n6_extra1000_lr0.03", "attempt": 1}
+{"utc": "2026-11-27T10:17:40.871880+00:00", "event": "trial_started", "id": "E16_n6_adam_cap0.01_s9201", "pid": 69913, "attempt": 1}
+{"utc": "2026-11-27T10:18:16.004299+00:00", "event": "trial_completed", "id": "E16_n6_adam_cap0.002_s9203", "attempt": 1}
+{"utc": "2026-11-27T10:18:16.013398+00:00", "event": "trial_started", "id": "E16_n6_adam_cap0.01_s9202", "pid": 70027, "attempt": 1}
+{"utc": "2026-11-27T10:18:31.079374+00:00", "event": "trial_completed", "id": "E16_n6_adam_cap0.01_s9201", "attempt": 1}
+{"utc": "2026-11-27T10:18:31.088858+00:00", "event": "trial_started", "id": "E16_n6_adam_cap0.01_s9203", "pid": 70085, "attempt": 1}
+{"utc": "2026-11-27T10:19:06.225022+00:00", "event": "trial_completed", "id": "E16_n6_adam_cap0.01_s9202", "attempt": 1}
+{"utc": "2026-11-27T10:19:06.234161+00:00", "event": "trial_started", "id": "E16_n7_adam_cap0.002_s9201", "pid": 70208, "attempt": 1}
+{"utc": "2026-11-27T10:19:21.305992+00:00", "event": "trial_completed", "id": "E16_n6_adam_cap0.01_s9203", "attempt": 1}
+{"utc": "2026-11-27T10:19:21.317144+00:00", "event": "trial_started", "id": "E17_n5_default_cap002_s10001", "pid": 70294, "attempt": 1}
+{"utc": "2026-11-27T10:19:41.405065+00:00", "event": "trial_completed", "id": "E17_n5_default_cap002_s10001", "attempt": 1}
+{"utc": "2026-11-27T10:19:41.416094+00:00", "event": "trial_started", "id": "E17_n5_default_cap002_s10002", "pid": 70383, "attempt": 1}
+{"utc": "2026-11-27T10:20:01.507046+00:00", "event": "trial_completed", "id": "E17_n5_default_cap002_s10002", "attempt": 1}
+{"utc": "2026-11-27T10:20:01.516314+00:00", "event": "trial_started", "id": "E17_n5_default_cap002_s10003", "pid": 70472, "attempt": 1}
+{"utc": "2026-11-27T10:20:21.597966+00:00", "event": "trial_completed", "id": "E17_n5_default_cap002_s10003", "attempt": 1}
+{"utc": "2026-11-27T10:20:21.607073+00:00", "event": "trial_started", "id": "E17_n5_default_cap002_s10004", "pid": 70564, "attempt": 1}
+{"utc": "2026-11-27T10:20:41.747096+00:00", "event": "trial_completed", "id": "E17_n5_default_cap002_s10004", "attempt": 1}
+{"utc": "2026-11-27T10:20:41.756699+00:00", "event": "trial_started", "id": "E17_n5_default_cap002_s10005", "pid": 70656, "attempt": 1}
+{"utc": "2026-11-27T10:21:01.885203+00:00", "event": "trial_completed", "id": "E17_n5_default_cap002_s10005", "attempt": 1}
+{"utc": "2026-11-27T10:21:01.895073+00:00", "event": "trial_started", "id": "E17_n5_default_cap002_s10006", "pid": 70746, "attempt": 1}
+{"utc": "2026-11-27T10:21:22.028376+00:00", "event": "trial_completed", "id": "E17_n5_default_cap002_s10006", "attempt": 1}
+{"utc": "2026-11-27T10:21:22.037850+00:00", "event": "trial_started", "id": "E17_n5_default_cap002_s10007", "pid": 70837, "attempt": 1}
+{"utc": "2026-11-27T10:21:42.169047+00:00", "event": "trial_completed", "id": "E17_n5_default_cap002_s10007", "attempt": 1}
+{"utc": "2026-11-27T10:21:42.179348+00:00", "event": "trial_started", "id": "E17_n5_default_cap002_s10008", "pid": 70998, "attempt": 1}
+{"utc": "2026-11-27T10:22:02.310474+00:00", "event": "trial_completed", "id": "E17_n5_default_cap002_s10008", "attempt": 1}
+{"utc": "2026-11-27T10:22:02.319824+00:00", "event": "trial_started", "id": "E17_n5_default_cap002_s10009", "pid": 71118, "attempt": 1}
+{"utc": "2026-11-27T10:22:22.448799+00:00", "event": "trial_completed", "id": "E17_n5_default_cap002_s10009", "attempt": 1}
+{"utc": "2026-11-27T10:22:22.458965+00:00", "event": "trial_started", "id": "E17_n5_default_cap002_s10010", "pid": 71253, "attempt": 1}
+{"utc": "2026-11-27T10:22:42.542358+00:00", "event": "trial_completed", "id": "E17_n5_default_cap002_s10010", "attempt": 1}
+{"utc": "2026-11-27T10:22:42.588011+00:00", "event": "trial_started", "id": "E17_n5_default_cap01_s10001", "pid": 71392, "attempt": 1}
+{"utc": "2026-11-27T10:22:57.654944+00:00", "event": "trial_completed", "id": "E16_n7_adam_cap0.002_s9201", "attempt": 1}
+{"utc": "2026-11-27T10:22:57.664248+00:00", "event": "trial_started", "id": "E17_n5_default_cap01_s10002", "pid": 71495, "attempt": 1}
+{"utc": "2026-11-27T10:23:02.696174+00:00", "event": "trial_completed", "id": "E17_n5_default_cap01_s10001", "attempt": 1}
+{"utc": "2026-11-27T10:23:02.705242+00:00", "event": "trial_started", "id": "E17_n5_default_cap01_s10003", "pid": 71507, "attempt": 1}
+{"utc": "2026-11-27T10:23:12.753975+00:00", "event": "trial_completed", "id": "E17_n5_default_cap01_s10002", "attempt": 1}
+{"utc": "2026-11-27T10:23:12.762933+00:00", "event": "trial_started", "id": "E17_n5_default_cap01_s10004", "pid": 71541, "attempt": 1}
+{"utc": "2026-11-27T10:23:17.797578+00:00", "event": "trial_completed", "id": "E17_n5_default_cap01_s10003", "attempt": 1}
+{"utc": "2026-11-27T10:23:17.807524+00:00", "event": "trial_started", "id": "E17_n5_default_cap01_s10005", "pid": 71565, "attempt": 1}
+{"utc": "2026-11-27T10:23:27.859372+00:00", "event": "trial_completed", "id": "E17_n5_default_cap01_s10004", "attempt": 1}
+{"utc": "2026-11-27T10:23:27.869976+00:00", "event": "trial_started", "id": "E17_n5_default_cap01_s10006", "pid": 71611, "attempt": 1}
+{"utc": "2026-11-27T10:23:32.897148+00:00", "event": "trial_completed", "id": "E17_n5_default_cap01_s10005", "attempt": 1}
+{"utc": "2026-11-27T10:23:32.906840+00:00", "event": "trial_started", "id": "E17_n5_default_cap01_s10007", "pid": 71640, "attempt": 1}
+{"utc": "2026-11-27T10:23:42.955476+00:00", "event": "trial_completed", "id": "E17_n5_default_cap01_s10006", "attempt": 1}
+{"utc": "2026-11-27T10:23:42.964759+00:00", "event": "trial_started", "id": "E17_n5_default_cap01_s10008", "pid": 71676, "attempt": 1}
+{"utc": "2026-11-27T10:23:47.999811+00:00", "event": "trial_completed", "id": "E17_n5_default_cap01_s10007", "attempt": 1}
+{"utc": "2026-11-27T10:23:48.009226+00:00", "event": "trial_started", "id": "E17_n5_default_cap01_s10009", "pid": 71715, "attempt": 1}
+{"utc": "2026-11-27T10:23:58.060731+00:00", "event": "trial_completed", "id": "E17_n5_default_cap01_s10008", "attempt": 1}
+{"utc": "2026-11-27T10:23:58.069672+00:00", "event": "trial_started", "id": "E17_n5_default_cap01_s10010", "pid": 71756, "attempt": 1}
+{"utc": "2026-11-27T10:24:03.102786+00:00", "event": "trial_completed", "id": "E17_n5_default_cap01_s10009", "attempt": 1}
+{"utc": "2026-11-27T10:24:03.112151+00:00", "event": "trial_started", "id": "E17_n5_jitter03_cap002_s10001", "pid": 71788, "attempt": 1}
+{"utc": "2026-11-27T10:24:13.161862+00:00", "event": "trial_completed", "id": "E17_n5_default_cap01_s10010", "attempt": 1}
+{"utc": "2026-11-27T10:24:13.171696+00:00", "event": "trial_started", "id": "E17_n5_jitter03_cap002_s10002", "pid": 71833, "attempt": 1}
+{"utc": "2026-11-27T10:24:18.205868+00:00", "event": "trial_completed", "id": "E17_n5_jitter03_cap002_s10001", "attempt": 1}
+{"utc": "2026-11-27T10:24:18.215741+00:00", "event": "trial_started", "id": "E17_n5_jitter03_cap002_s10003", "pid": 71854, "attempt": 1}
+{"utc": "2026-11-27T10:24:28.264677+00:00", "event": "trial_completed", "id": "E17_n5_jitter03_cap002_s10002", "attempt": 1}
+{"utc": "2026-11-27T10:24:28.273616+00:00", "event": "trial_started", "id": "E17_n5_jitter03_cap002_s10004", "pid": 71901, "attempt": 1}
+{"utc": "2026-11-27T10:24:33.306230+00:00", "event": "trial_completed", "id": "E17_n5_jitter03_cap002_s10003", "attempt": 1}
+{"utc": "2026-11-27T10:24:33.315531+00:00", "event": "trial_started", "id": "E17_n5_jitter03_cap002_s10005", "pid": 71925, "attempt": 1}
+{"utc": "2026-11-27T10:24:43.369576+00:00", "event": "trial_completed", "id": "E17_n5_jitter03_cap002_s10004", "attempt": 1}
+{"utc": "2026-11-27T10:24:43.379235+00:00", "event": "trial_started", "id": "E17_n5_jitter03_cap002_s10006", "pid": 71969, "attempt": 1}
+{"utc": "2026-11-27T10:24:48.413040+00:00", "event": "trial_completed", "id": "E17_n5_jitter03_cap002_s10005", "attempt": 1}
+{"utc": "2026-11-27T10:24:48.422564+00:00", "event": "trial_started", "id": "E17_n5_jitter03_cap002_s10007", "pid": 71997, "attempt": 1}
+{"utc": "2026-11-27T10:24:58.471682+00:00", "event": "trial_completed", "id": "E17_n5_jitter03_cap002_s10006", "attempt": 1}
+{"utc": "2026-11-27T10:24:58.480755+00:00", "event": "trial_started", "id": "E17_n5_jitter03_cap002_s10008", "pid": 72033, "attempt": 1}
+{"utc": "2026-11-27T10:25:03.509117+00:00", "event": "trial_completed", "id": "E17_n5_jitter03_cap002_s10007", "attempt": 1}
+{"utc": "2026-11-27T10:25:03.518831+00:00", "event": "trial_started", "id": "E17_n5_jitter03_cap002_s10009", "pid": 72071, "attempt": 1}
+{"utc": "2026-11-27T10:25:13.569875+00:00", "event": "trial_completed", "id": "E17_n5_jitter03_cap002_s10008", "attempt": 1}
+{"utc": "2026-11-27T10:25:13.579446+00:00", "event": "trial_started", "id": "E17_n5_jitter03_cap002_s10010", "pid": 72126, "attempt": 1}
+{"utc": "2026-11-27T10:25:18.612362+00:00", "event": "trial_completed", "id": "E17_n5_jitter03_cap002_s10009", "attempt": 1}
+{"utc": "2026-11-27T10:25:18.621506+00:00", "event": "trial_started", "id": "E16_n7_adam_cap0.002_s9202", "pid": 72145, "attempt": 1}
+{"utc": "2026-11-27T10:25:33.740427+00:00", "event": "trial_completed", "id": "E17_n5_jitter03_cap002_s10010", "attempt": 1}
+{"utc": "2026-11-27T10:25:33.752043+00:00", "event": "trial_started", "id": "E16_n7_adam_cap0.002_s9203", "pid": 72229, "attempt": 1}
+{"utc": "2026-11-27T10:29:34.637430+00:00", "event": "trial_completed", "id": "E16_n7_adam_cap0.002_s9202", "attempt": 1}
+{"utc": "2026-11-27T10:29:34.648025+00:00", "event": "trial_started", "id": "E16_n7_adam_cap0.01_s9201", "pid": 73411, "attempt": 1}
+{"utc": "2026-11-27T10:29:49.767341+00:00", "event": "trial_completed", "id": "E16_n7_adam_cap0.002_s9203", "attempt": 1}
+{"utc": "2026-11-27T10:29:49.777003+00:00", "event": "trial_started", "id": "E16_n7_adam_cap0.01_s9202", "pid": 73503, "attempt": 1}
+{"utc": "2026-11-27T10:34:40.827419+00:00", "event": "trial_completed", "id": "E16_n7_adam_cap0.01_s9201", "attempt": 1}
+{"utc": "2026-11-27T10:34:40.839141+00:00", "event": "trial_started", "id": "E16_n7_adam_cap0.01_s9203", "pid": 74945, "attempt": 1}
+{"utc": "2026-11-27T10:34:55.907666+00:00", "event": "trial_completed", "id": "E16_n7_adam_cap0.01_s9202", "attempt": 1}
+{"utc": "2026-11-27T10:34:55.917881+00:00", "event": "trial_started", "id": "E06d_n5_nh3_b20_s5101", "pid": 75022, "attempt": 1}
+{"utc": "2026-11-27T10:36:31.251406+00:00", "event": "trial_completed", "id": "E06d_n5_nh3_b20_s5101", "attempt": 1}
+{"utc": "2026-11-27T10:36:31.261766+00:00", "event": "trial_started", "id": "E19_n5_prefix300_refine300_s10001", "pid": 75534, "attempt": 1}
+{"utc": "2026-11-27T10:36:36.310636+00:00", "event": "trial_completed", "id": "E19_n5_prefix300_refine300_s10001", "attempt": 1}
+{"utc": "2026-11-27T10:36:36.321713+00:00", "event": "trial_started", "id": "E19_n5_prefix300_refine300_s10002", "pid": 75580, "attempt": 1}
+{"utc": "2026-11-27T10:36:41.365385+00:00", "event": "trial_completed", "id": "E19_n5_prefix300_refine300_s10002", "attempt": 1}
+{"utc": "2026-11-27T10:36:41.376230+00:00", "event": "trial_started", "id": "E19_n5_prefix300_refine300_s10003", "pid": 75623, "attempt": 1}
+{"utc": "2026-11-27T10:36:46.470429+00:00", "event": "trial_completed", "id": "E19_n5_prefix300_refine300_s10003", "attempt": 1}
+{"utc": "2026-11-27T10:36:46.483722+00:00", "event": "trial_started", "id": "E19_n5_prefix300_refine300_s10004", "pid": 75675, "attempt": 1}
+{"utc": "2026-11-27T10:36:51.525220+00:00", "event": "trial_completed", "id": "E19_n5_prefix300_refine300_s10004", "attempt": 1}
+{"utc": "2026-11-27T10:36:51.536367+00:00", "event": "trial_started", "id": "E19_n5_prefix300_refine300_s10005", "pid": 75713, "attempt": 1}
+{"utc": "2026-11-27T10:36:56.572961+00:00", "event": "trial_completed", "id": "E19_n5_prefix300_refine300_s10005", "attempt": 1}
+{"utc": "2026-11-27T10:36:56.584832+00:00", "event": "trial_started", "id": "E19_n5_prefix300_refine300_s10006", "pid": 75751, "attempt": 1}
+{"utc": "2026-11-27T10:37:01.627200+00:00", "event": "trial_completed", "id": "E19_n5_prefix300_refine300_s10006", "attempt": 1}
+{"utc": "2026-11-27T10:37:01.637835+00:00", "event": "trial_started", "id": "E19_n5_prefix300_refine300_s10007", "pid": 75789, "attempt": 1}
+{"utc": "2026-11-27T10:37:06.677946+00:00", "event": "trial_completed", "id": "E19_n5_prefix300_refine300_s10007", "attempt": 1}
+{"utc": "2026-11-27T10:37:06.689284+00:00", "event": "trial_started", "id": "E19_n5_prefix300_refine300_s10008", "pid": 75828, "attempt": 1}
+{"utc": "2026-11-27T10:37:11.731417+00:00", "event": "trial_completed", "id": "E19_n5_prefix300_refine300_s10008", "attempt": 1}
+{"utc": "2026-11-27T10:37:11.743463+00:00", "event": "trial_started", "id": "E19_n5_prefix300_refine300_s10009", "pid": 75867, "attempt": 1}
+{"utc": "2026-11-27T10:37:16.787036+00:00", "event": "trial_completed", "id": "E19_n5_prefix300_refine300_s10009", "attempt": 1}
+{"utc": "2026-11-27T10:37:16.797585+00:00", "event": "trial_started", "id": "E19_n5_prefix300_refine300_s10010", "pid": 75904, "attempt": 1}
+{"utc": "2026-11-27T10:37:21.841128+00:00", "event": "trial_completed", "id": "E19_n5_prefix300_refine300_s10010", "attempt": 1}
+{"utc": "2026-11-27T10:37:21.851845+00:00", "event": "trial_started", "id": "E06d_n5_nh3_b20_s5102", "pid": 75938, "attempt": 1}
+{"utc": "2026-11-27T10:38:57.294815+00:00", "event": "trial_completed", "id": "E06d_n5_nh3_b20_s5102", "attempt": 1}
+{"utc": "2026-11-27T10:38:57.304706+00:00", "event": "trial_started", "id": "E06d_n5_nh3_b20_s5103", "pid": 76530, "attempt": 1}
+{"utc": "2026-11-27T10:39:42.475444+00:00", "event": "trial_completed", "id": "E16_n7_adam_cap0.01_s9203", "attempt": 1}
+{"utc": "2026-11-27T10:39:42.486183+00:00", "event": "trial_started", "id": "E06d_n5_nh12_b20_s5101", "pid": 76743, "attempt": 1}
+{"utc": "2026-11-27T10:40:32.727760+00:00", "event": "trial_completed", "id": "E06d_n5_nh3_b20_s5103", "attempt": 1}
+{"utc": "2026-11-27T10:40:32.737662+00:00", "event": "trial_started", "id": "E06d_n5_nh12_b20_s5102", "pid": 76987, "attempt": 1}
+{"utc": "2026-11-27T10:41:17.965506+00:00", "event": "trial_completed", "id": "E06d_n5_nh12_b20_s5101", "attempt": 1}
+{"utc": "2026-11-27T10:41:17.976027+00:00", "event": "trial_started", "id": "E06d_n5_nh12_b20_s5103", "pid": 77213, "attempt": 1}
+{"utc": "2026-11-27T10:42:08.220971+00:00", "event": "trial_completed", "id": "E06d_n5_nh12_b20_s5102", "attempt": 1}
+{"utc": "2026-11-27T10:42:08.230429+00:00", "event": "trial_started", "id": "E06e_n7_nh8_b20_s5101", "pid": 77505, "attempt": 1}
+{"utc": "2026-11-27T10:42:53.480750+00:00", "event": "trial_completed", "id": "E06d_n5_nh12_b20_s5103", "attempt": 1}
+{"utc": "2026-11-27T10:42:53.491828+00:00", "event": "trial_started", "id": "E06e_n7_nh8_b20_s5102", "pid": 77779, "attempt": 1}
+{"utc": "2026-11-27T10:45:19.029117+00:00", "event": "trial_completed", "id": "E06e_n7_nh8_b20_s5101", "attempt": 1}
+{"utc": "2026-11-27T10:45:19.039256+00:00", "event": "trial_started", "id": "E06e_n7_nh8_b20_s5103", "pid": 78493, "attempt": 1}
+{"utc": "2026-11-27T10:46:04.272775+00:00", "event": "trial_completed", "id": "E06e_n7_nh8_b20_s5102", "attempt": 1}
+{"utc": "2026-11-27T10:46:04.284295+00:00", "event": "trial_started", "id": "E06e_n7_nh16_b20_s5101", "pid": 78720, "attempt": 1}
+{"utc": "2026-11-27T10:48:29.873339+00:00", "event": "trial_completed", "id": "E06e_n7_nh8_b20_s5103", "attempt": 1}
+{"utc": "2026-11-27T10:48:29.884323+00:00", "event": "trial_started", "id": "E05f_n5_halfwidth_refine300", "pid": 79487, "attempt": 1}
+{"utc": "2026-11-27T10:48:34.925898+00:00", "event": "trial_completed", "id": "E05f_n5_halfwidth_refine300", "attempt": 1}
+{"utc": "2026-11-27T10:48:34.937904+00:00", "event": "trial_started", "id": "E06e_n7_nh16_b20_s5102", "pid": 79522, "attempt": 1}
+{"utc": "2026-11-27T10:49:15.110819+00:00", "event": "trial_completed", "id": "E06e_n7_nh16_b20_s5101", "attempt": 1}
+{"utc": "2026-11-27T10:49:15.121926+00:00", "event": "trial_started", "id": "E06e_n7_nh16_b20_s5103", "pid": 79681, "attempt": 1}
+{"utc": "2026-11-27T10:51:40.755247+00:00", "event": "trial_completed", "id": "E06e_n7_nh16_b20_s5102", "attempt": 1}
+{"utc": "2026-11-27T10:51:40.766997+00:00", "event": "trial_started", "id": "E10_n5_p0.06338_balanced_s6101", "pid": 80426, "attempt": 1}
+{"utc": "2026-11-27T10:52:20.988322+00:00", "event": "trial_completed", "id": "E06e_n7_nh16_b20_s5103", "attempt": 1}
+{"utc": "2026-11-27T10:52:20.998182+00:00", "event": "trial_started", "id": "E10_n5_p0.06338_balanced_s6102", "pid": 80675, "attempt": 1}
+{"utc": "2026-11-27T10:54:46.574611+00:00", "event": "trial_completed", "id": "E10_n5_p0.06338_balanced_s6101", "attempt": 1}
+{"utc": "2026-11-27T10:54:46.585059+00:00", "event": "trial_started", "id": "E05g_n5_halfwidth_extra1000", "pid": 81537, "attempt": 1}
+{"utc": "2026-11-27T10:54:56.638126+00:00", "event": "trial_completed", "id": "E05g_n5_halfwidth_extra1000", "attempt": 1}
+{"utc": "2026-11-27T10:54:56.647496+00:00", "event": "trial_started", "id": "E10_n5_p0.06338_balanced_s6103", "pid": 81600, "attempt": 1}
+{"utc": "2026-11-27T10:55:26.833034+00:00", "event": "trial_completed", "id": "E10_n5_p0.06338_balanced_s6102", "attempt": 1}
+{"utc": "2026-11-27T10:55:26.843355+00:00", "event": "trial_started", "id": "E10_n5_p0.06338_global_s6101", "pid": 81780, "attempt": 1}
+{"utc": "2026-11-27T10:58:02.472784+00:00", "event": "trial_completed", "id": "E10_n5_p0.06338_balanced_s6103", "attempt": 1}
+{"utc": "2026-11-27T10:58:02.483709+00:00", "event": "trial_started", "id": "E10_n5_p0.06338_global_s6102", "pid": 82546, "attempt": 1}
+{"utc": "2026-11-27T10:58:32.604828+00:00", "event": "trial_completed", "id": "E10_n5_p0.06338_global_s6101", "attempt": 1}
+{"utc": "2026-11-27T10:58:32.613436+00:00", "event": "trial_started", "id": "E10_n5_p0.06338_global_s6103", "pid": 82700, "attempt": 1}
+{"utc": "2026-11-27T11:00:22.988570+00:00", "event": "hourly_health_check", "hour": 5, "completed": 506, "failures": 0, "recoveries": 0}
+{"utc": "2026-11-27T11:01:08.230249+00:00", "event": "trial_completed", "id": "E10_n5_p0.06338_global_s6102", "attempt": 1}
+{"utc": "2026-11-27T11:01:08.238977+00:00", "event": "trial_started", "id": "E10_n5_p0.0634_balanced_s6101", "pid": 83500, "attempt": 1}
+{"utc": "2026-11-27T11:01:38.359659+00:00", "event": "trial_completed", "id": "E10_n5_p0.06338_global_s6103", "attempt": 1}
+{"utc": "2026-11-27T11:01:38.368038+00:00", "event": "trial_started", "id": "E10_n5_p0.0634_balanced_s6102", "pid": 83678, "attempt": 1}
+{"utc": "2026-11-27T11:04:13.969161+00:00", "event": "trial_completed", "id": "E10_n5_p0.0634_balanced_s6101", "attempt": 1}
+{"utc": "2026-11-27T11:04:13.978234+00:00", "event": "trial_started", "id": "E10_n5_p0.0634_balanced_s6103", "pid": 84571, "attempt": 1}
+{"utc": "2026-11-27T11:04:44.095359+00:00", "event": "trial_completed", "id": "E10_n5_p0.0634_balanced_s6102", "attempt": 1}
+{"utc": "2026-11-27T11:04:44.103062+00:00", "event": "trial_started", "id": "E10_n5_p0.0634_global_s6101", "pid": 84751, "attempt": 1}
+{"utc": "2026-11-27T11:07:19.696187+00:00", "event": "trial_completed", "id": "E10_n5_p0.0634_balanced_s6103", "attempt": 1}
+{"utc": "2026-11-27T11:07:19.704892+00:00", "event": "trial_started", "id": "E10_n5_p0.0634_global_s6102", "pid": 85614, "attempt": 1}
+{"utc": "2026-11-27T11:07:49.807588+00:00", "event": "trial_completed", "id": "E10_n5_p0.0634_global_s6101", "attempt": 1}
+{"utc": "2026-11-27T11:07:49.815795+00:00", "event": "trial_started", "id": "E10_n5_p0.0634_global_s6103", "pid": 85761, "attempt": 1}
+{"utc": "2026-11-27T11:10:25.441523+00:00", "event": "trial_completed", "id": "E10_n5_p0.0634_global_s6102", "attempt": 1}
+{"utc": "2026-11-27T11:10:25.450302+00:00", "event": "trial_started", "id": "E07_warm_m1_n7_adam_s5101", "pid": 86633, "attempt": 1}
+{"utc": "2026-11-27T11:10:50.608816+00:00", "event": "trial_completed", "id": "E07_warm_m1_n7_adam_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:10:50.617570+00:00", "event": "trial_started", "id": "E07_warm_m1_n7_adam_s5102", "pid": 86767, "attempt": 1}
+{"utc": "2026-11-27T11:10:55.657430+00:00", "event": "trial_completed", "id": "E10_n5_p0.0634_global_s6103", "attempt": 1}
+{"utc": "2026-11-27T11:10:55.668616+00:00", "event": "trial_started", "id": "E07_warm_m1_n7_bee_s5101", "pid": 86801, "attempt": 1}
+{"utc": "2026-11-27T11:11:15.757267+00:00", "event": "trial_completed", "id": "E07_warm_m1_n7_adam_s5102", "attempt": 1}
+{"utc": "2026-11-27T11:11:15.766662+00:00", "event": "trial_started", "id": "E07_warm_m1_n8_adam_s5101", "pid": 86912, "attempt": 1}
+{"utc": "2026-11-27T11:13:16.232313+00:00", "event": "trial_completed", "id": "E07_warm_m1_n8_adam_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:13:16.241202+00:00", "event": "trial_started", "id": "E07_warm_m1_n8_adam_s5102", "pid": 87508, "attempt": 1}
+{"utc": "2026-11-27T11:14:01.421681+00:00", "event": "trial_completed", "id": "E07_warm_m1_n7_bee_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:14:01.483400+00:00", "event": "trial_started", "id": "E07_warm_m1_n8_bee_s5101", "pid": 87742, "attempt": 1}
+{"utc": "2026-11-27T11:15:16.779190+00:00", "event": "trial_completed", "id": "E07_warm_m1_n8_adam_s5102", "attempt": 1}
+{"utc": "2026-11-27T11:15:16.789814+00:00", "event": "trial_started", "id": "E07_warm_m1_n9_adam_s5101", "pid": 88093, "attempt": 1}
+{"utc": "2026-11-27T11:19:12.806996+00:00", "event": "trial_completed", "id": "E07_warm_m1_n8_bee_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:19:12.819797+00:00", "event": "trial_started", "id": "E07_warm_m1_n9_adam_s5102", "pid": 89095, "attempt": 1}
+{"utc": "2026-11-27T11:20:43.254861+00:00", "event": "trial_completed", "id": "E07_warm_m1_n9_adam_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:20:43.267434+00:00", "event": "trial_started", "id": "E07_warm_m2_n5_adam_s5101", "pid": 89470, "attempt": 1}
+{"utc": "2026-11-27T11:20:53.319106+00:00", "event": "trial_completed", "id": "E07_warm_m2_n5_adam_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:20:53.330916+00:00", "event": "trial_started", "id": "E07_warm_m2_n5_adam_s5102", "pid": 89528, "attempt": 1}
+{"utc": "2026-11-27T11:21:03.393198+00:00", "event": "trial_completed", "id": "E07_warm_m2_n5_adam_s5102", "attempt": 1}
+{"utc": "2026-11-27T11:21:03.407177+00:00", "event": "trial_started", "id": "E07_warm_m2_n5_bee_s5101", "pid": 89575, "attempt": 1}
+{"utc": "2026-11-27T11:22:38.866429+00:00", "event": "trial_completed", "id": "E07_warm_m2_n5_bee_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:22:38.879806+00:00", "event": "trial_started", "id": "E07_cold_m1_n8_bee_s5101", "pid": 90062, "attempt": 1}
+{"utc": "2026-11-27T11:24:34.400096+00:00", "event": "trial_completed", "id": "E07_warm_m1_n9_adam_s5102", "attempt": 1}
+{"utc": "2026-11-27T11:24:34.411423+00:00", "event": "trial_started", "id": "E07_cold_m1_n8_bee_s5102", "pid": 90569, "attempt": 1}
+{"utc": "2026-11-27T11:28:05.250583+00:00", "event": "trial_completed", "id": "E07_cold_m1_n8_bee_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:28:05.262400+00:00", "event": "trial_started", "id": "E05c_n3_p0.02_lr0.01_s4101", "pid": 91505, "attempt": 1}
+{"utc": "2026-11-27T11:28:25.354115+00:00", "event": "trial_completed", "id": "E05c_n3_p0.02_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T11:28:25.364972+00:00", "event": "trial_started", "id": "E05c_n3_p0.02_lr0.01_s4102", "pid": 91606, "attempt": 1}
+{"utc": "2026-11-27T11:28:45.449116+00:00", "event": "trial_completed", "id": "E05c_n3_p0.02_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T11:28:45.459739+00:00", "event": "trial_started", "id": "E05c_n3_p0.055_lr0.01_s4101", "pid": 91697, "attempt": 1}
+{"utc": "2026-11-27T11:29:05.555815+00:00", "event": "trial_completed", "id": "E05c_n3_p0.055_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T11:29:05.566616+00:00", "event": "trial_started", "id": "E05c_n3_p0.055_lr0.01_s4102", "pid": 91803, "attempt": 1}
+{"utc": "2026-11-27T11:29:25.670817+00:00", "event": "trial_completed", "id": "E05c_n3_p0.055_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T11:29:25.682536+00:00", "event": "trial_started", "id": "E05c_n3_p0.062_lr0.01_s4101", "pid": 91887, "attempt": 1}
+{"utc": "2026-11-27T11:29:45.767445+00:00", "event": "trial_completed", "id": "E05c_n3_p0.062_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T11:29:45.778264+00:00", "event": "trial_started", "id": "E05c_n3_p0.062_lr0.01_s4102", "pid": 91972, "attempt": 1}
+{"utc": "2026-11-27T11:29:55.835294+00:00", "event": "trial_completed", "id": "E07_cold_m1_n8_bee_s5102", "attempt": 1}
+{"utc": "2026-11-27T11:29:55.845804+00:00", "event": "trial_started", "id": "E05c_n5_p0.062_lr0.01_s4101", "pid": 92021, "attempt": 1}
+{"utc": "2026-11-27T11:30:00.886656+00:00", "event": "trial_completed", "id": "E05c_n3_p0.062_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T11:30:00.897144+00:00", "event": "trial_started", "id": "E05c_n5_p0.062_lr0.01_s4102", "pid": 92057, "attempt": 1}
+{"utc": "2026-11-27T11:31:31.302688+00:00", "event": "trial_completed", "id": "E05c_n5_p0.062_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T11:31:31.313006+00:00", "event": "trial_started", "id": "E05c_n5_p0.062_lr0.03_s4101", "pid": 92458, "attempt": 1}
+{"utc": "2026-11-27T11:31:36.350565+00:00", "event": "trial_completed", "id": "E05c_n5_p0.062_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T11:31:36.361119+00:00", "event": "trial_started", "id": "E05c_n5_p0.062_lr0.03_s4102", "pid": 92483, "attempt": 1}
+{"utc": "2026-11-27T11:33:06.757461+00:00", "event": "trial_completed", "id": "E05c_n5_p0.062_lr0.03_s4101", "attempt": 1}
+{"utc": "2026-11-27T11:33:06.767668+00:00", "event": "trial_started", "id": "E05c_n7_p0.02_lr0.01_s4101", "pid": 92895, "attempt": 1}
+{"utc": "2026-11-27T11:33:11.806577+00:00", "event": "trial_completed", "id": "E05c_n5_p0.062_lr0.03_s4102", "attempt": 1}
+{"utc": "2026-11-27T11:33:11.818802+00:00", "event": "trial_started", "id": "E05c_n7_p0.02_lr0.01_s4102", "pid": 92935, "attempt": 1}
+{"utc": "2026-11-27T11:33:42.003010+00:00", "event": "trial_completed", "id": "E05c_n7_p0.02_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T11:33:42.013609+00:00", "event": "trial_started", "id": "E05c_n7_p0.055_lr0.01_s4101", "pid": 93076, "attempt": 1}
+{"utc": "2026-11-27T11:33:47.047749+00:00", "event": "trial_completed", "id": "E05c_n7_p0.02_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T11:33:47.060194+00:00", "event": "trial_started", "id": "E05c_n7_p0.055_lr0.01_s4102", "pid": 93115, "attempt": 1}
+{"utc": "2026-11-27T11:34:17.184101+00:00", "event": "trial_completed", "id": "E05c_n7_p0.055_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T11:34:17.194894+00:00", "event": "trial_started", "id": "E05c_n7_p0.062_lr0.01_s4101", "pid": 93281, "attempt": 1}
+{"utc": "2026-11-27T11:34:22.233359+00:00", "event": "trial_completed", "id": "E05c_n7_p0.055_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T11:34:22.245470+00:00", "event": "trial_started", "id": "E05c_n7_p0.062_lr0.01_s4102", "pid": 93305, "attempt": 1}
+{"utc": "2026-11-27T11:34:52.441414+00:00", "event": "trial_completed", "id": "E05c_n7_p0.062_lr0.01_s4101", "attempt": 1}
+{"utc": "2026-11-27T11:34:52.451560+00:00", "event": "trial_started", "id": "E08_m2_n3_p0.04_s5101", "pid": 93449, "attempt": 1}
+{"utc": "2026-11-27T11:34:57.486979+00:00", "event": "trial_completed", "id": "E05c_n7_p0.062_lr0.01_s4102", "attempt": 1}
+{"utc": "2026-11-27T11:34:57.496719+00:00", "event": "trial_started", "id": "E08_m2_n3_p0.04_s5102", "pid": 93473, "attempt": 1}
+{"utc": "2026-11-27T11:36:27.896601+00:00", "event": "trial_completed", "id": "E08_m2_n3_p0.04_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:36:27.905567+00:00", "event": "trial_started", "id": "E08_m2_n3_p0.055_s5101", "pid": 93939, "attempt": 1}
+{"utc": "2026-11-27T11:36:32.938284+00:00", "event": "trial_completed", "id": "E08_m2_n3_p0.04_s5102", "attempt": 1}
+{"utc": "2026-11-27T11:36:32.948138+00:00", "event": "trial_started", "id": "E08_m2_n3_p0.055_s5102", "pid": 93983, "attempt": 1}
+{"utc": "2026-11-27T11:38:03.389539+00:00", "event": "trial_completed", "id": "E08_m2_n3_p0.055_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:38:03.400117+00:00", "event": "trial_started", "id": "E08_m2_n3_p0.062_s5101", "pid": 94423, "attempt": 1}
+{"utc": "2026-11-27T11:38:08.437271+00:00", "event": "trial_completed", "id": "E08_m2_n3_p0.055_s5102", "attempt": 1}
+{"utc": "2026-11-27T11:38:08.447101+00:00", "event": "trial_started", "id": "E08_m2_n3_p0.062_s5102", "pid": 94466, "attempt": 1}
+{"utc": "2026-11-27T11:39:38.843119+00:00", "event": "trial_completed", "id": "E08_m2_n3_p0.062_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:39:38.853388+00:00", "event": "trial_started", "id": "E08_m2_n5_p0.04_s5101", "pid": 94913, "attempt": 1}
+{"utc": "2026-11-27T11:39:43.885743+00:00", "event": "trial_completed", "id": "E08_m2_n3_p0.062_s5102", "attempt": 1}
+{"utc": "2026-11-27T11:39:43.897490+00:00", "event": "trial_started", "id": "E08_m2_n5_p0.04_s5102", "pid": 94951, "attempt": 1}
+{"utc": "2026-11-27T11:41:44.353479+00:00", "event": "trial_completed", "id": "E08_m2_n5_p0.04_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:41:44.363991+00:00", "event": "trial_started", "id": "E08_m2_n5_p0.055_s5101", "pid": 95543, "attempt": 1}
+{"utc": "2026-11-27T11:41:49.402046+00:00", "event": "trial_completed", "id": "E08_m2_n5_p0.04_s5102", "attempt": 1}
+{"utc": "2026-11-27T11:41:49.412841+00:00", "event": "trial_started", "id": "E08_m2_n5_p0.055_s5102", "pid": 95574, "attempt": 1}
+{"utc": "2026-11-27T11:43:49.832412+00:00", "event": "trial_completed", "id": "E08_m2_n5_p0.055_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:43:49.842723+00:00", "event": "trial_started", "id": "E08_m2_n5_p0.062_s5101", "pid": 96144, "attempt": 1}
+{"utc": "2026-11-27T11:43:54.884996+00:00", "event": "trial_completed", "id": "E08_m2_n5_p0.055_s5102", "attempt": 1}
+{"utc": "2026-11-27T11:43:54.896259+00:00", "event": "trial_started", "id": "E08_m2_n5_p0.062_s5102", "pid": 96169, "attempt": 1}
+{"utc": "2026-11-27T11:45:55.419940+00:00", "event": "trial_completed", "id": "E08_m2_n5_p0.062_s5101", "attempt": 1}
+{"utc": "2026-11-27T11:45:55.430119+00:00", "event": "trial_started", "id": "E18_m2_n3_adam_cap0.002_s9401", "pid": 96735, "attempt": 1}
+{"utc": "2026-11-27T11:46:00.466217+00:00", "event": "trial_completed", "id": "E08_m2_n5_p0.062_s5102", "attempt": 1}
+{"utc": "2026-11-27T11:46:00.476308+00:00", "event": "trial_started", "id": "E18_m2_n3_adam_cap0.002_s9402", "pid": 96762, "attempt": 1}
+{"utc": "2026-11-27T11:46:05.512542+00:00", "event": "trial_completed", "id": "E18_m2_n3_adam_cap0.002_s9401", "attempt": 1}
+{"utc": "2026-11-27T11:46:05.522476+00:00", "event": "trial_started", "id": "E18_m2_n3_adam_cap0.002_s9403", "pid": 96798, "attempt": 1}
+{"utc": "2026-11-27T11:46:10.559486+00:00", "event": "trial_completed", "id": "E18_m2_n3_adam_cap0.002_s9402", "attempt": 1}
+{"utc": "2026-11-27T11:46:10.569617+00:00", "event": "trial_started", "id": "E18_m2_n3_adam_cap0.01_s9401", "pid": 96843, "attempt": 1}
+{"utc": "2026-11-27T11:46:15.606961+00:00", "event": "trial_completed", "id": "E18_m2_n3_adam_cap0.002_s9403", "attempt": 1}
+{"utc": "2026-11-27T11:46:15.617274+00:00", "event": "trial_started", "id": "E18_m2_n3_adam_cap0.01_s9402", "pid": 96876, "attempt": 1}
+{"utc": "2026-11-27T11:46:20.653578+00:00", "event": "trial_completed", "id": "E18_m2_n3_adam_cap0.01_s9401", "attempt": 1}
+{"utc": "2026-11-27T11:46:20.663790+00:00", "event": "trial_started", "id": "E18_m2_n3_adam_cap0.01_s9403", "pid": 96899, "attempt": 1}
+{"utc": "2026-11-27T11:46:25.700878+00:00", "event": "trial_completed", "id": "E18_m2_n3_adam_cap0.01_s9402", "attempt": 1}
+{"utc": "2026-11-27T11:46:25.710943+00:00", "event": "trial_started", "id": "E18_m2_n5_adam_cap0.002_s9401", "pid": 96925, "attempt": 1}
+{"utc": "2026-11-27T11:46:30.751807+00:00", "event": "trial_completed", "id": "E18_m2_n3_adam_cap0.01_s9403", "attempt": 1}
+{"utc": "2026-11-27T11:46:30.762487+00:00", "event": "trial_started", "id": "E18_m2_n5_adam_cap0.002_s9402", "pid": 96948, "attempt": 1}
+{"utc": "2026-11-27T11:47:10.928282+00:00", "event": "trial_completed", "id": "E18_m2_n5_adam_cap0.002_s9401", "attempt": 1}
+{"utc": "2026-11-27T11:47:10.939092+00:00", "event": "trial_started", "id": "E18_m2_n5_adam_cap0.002_s9403", "pid": 97052, "attempt": 1}
+{"utc": "2026-11-27T11:47:15.977511+00:00", "event": "trial_completed", "id": "E18_m2_n5_adam_cap0.002_s9402", "attempt": 1}
+{"utc": "2026-11-27T11:47:15.988340+00:00", "event": "trial_started", "id": "E18_m2_n5_adam_cap0.01_s9401", "pid": 97077, "attempt": 1}
+{"utc": "2026-11-27T11:47:56.154005+00:00", "event": "trial_completed", "id": "E18_m2_n5_adam_cap0.002_s9403", "attempt": 1}
+{"utc": "2026-11-27T11:47:56.164498+00:00", "event": "trial_started", "id": "E18_m2_n5_adam_cap0.01_s9402", "pid": 97192, "attempt": 1}
+{"utc": "2026-11-27T11:48:01.202618+00:00", "event": "trial_completed", "id": "E18_m2_n5_adam_cap0.01_s9401", "attempt": 1}
+{"utc": "2026-11-27T11:48:01.213092+00:00", "event": "trial_started", "id": "E18_m2_n5_adam_cap0.01_s9403", "pid": 97222, "attempt": 1}
+{"utc": "2026-11-27T11:48:41.379932+00:00", "event": "trial_completed", "id": "E18_m2_n5_adam_cap0.01_s9402", "attempt": 1}
+{"utc": "2026-11-27T11:48:41.390907+00:00", "event": "trial_started", "id": "E12_n7_cold_100k_s9101", "pid": 97326, "attempt": 1}
+{"utc": "2026-11-27T11:48:46.430472+00:00", "event": "trial_completed", "id": "E18_m2_n5_adam_cap0.01_s9403", "attempt": 1}
+{"utc": "2026-11-27T11:48:46.442059+00:00", "event": "trial_started", "id": "E12_n7_cold_100k_s9102", "pid": 97351, "attempt": 1}
+{"utc": "2026-11-27T12:00:18.999835+00:00", "event": "hourly_health_check", "hour": 6, "completed": 567, "failures": 0, "recoveries": 0}
+{"utc": "2026-11-27T12:15:22.541582+00:00", "event": "trial_completed", "id": "E12_n7_cold_100k_s9101", "attempt": 1}
+{"utc": "2026-11-27T12:15:22.553994+00:00", "event": "trial_started", "id": "E12_n7_cold_nh8_100k_s9101", "pid": 5816, "attempt": 1}
+{"utc": "2026-11-27T12:15:32.675522+00:00", "event": "trial_completed", "id": "E12_n7_cold_100k_s9102", "attempt": 1}
+{"utc": "2026-11-27T12:15:32.686736+00:00", "event": "trial_started", "id": "E12_n7_cold_nh8_100k_s9102", "pid": 5888, "attempt": 1}
+{"utc": "2026-11-27T12:43:14.192862+00:00", "event": "trial_completed", "id": "E12_n7_cold_nh8_100k_s9101", "attempt": 1}
+{"utc": "2026-11-27T12:43:14.204390+00:00", "event": "trial_started", "id": "E05h_m2_n3_finish300", "pid": 14749, "attempt": 1}
+{"utc": "2026-11-27T12:43:19.243935+00:00", "event": "trial_completed", "id": "E05h_m2_n3_finish300", "attempt": 1}
+{"utc": "2026-11-27T12:43:19.254647+00:00", "event": "trial_started", "id": "E05h_m2_n5_finish300", "pid": 14789, "attempt": 1}
+{"utc": "2026-11-27T12:43:24.315773+00:00", "event": "trial_completed", "id": "E12_n7_cold_nh8_100k_s9102", "attempt": 1}
+{"utc": "2026-11-27T12:43:24.343872+00:00", "event": "trial_completed", "id": "E05h_m2_n5_finish300", "attempt": 1}
+{"utc": "2026-11-27T12:43:24.352963+00:00", "event": "trial_started", "id": "E21_n5_adam_nh3_s10001", "pid": 14825, "attempt": 1}
+{"utc": "2026-11-27T12:43:24.355315+00:00", "event": "trial_started", "id": "E21_n5_adam_nh3_s10002", "pid": 14826, "attempt": 1}
+{"utc": "2026-11-27T12:43:39.434406+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh3_s10001", "attempt": 1}
+{"utc": "2026-11-27T12:43:39.460201+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh3_s10002", "attempt": 1}
+{"utc": "2026-11-27T12:43:39.468998+00:00", "event": "trial_started", "id": "E21_n5_adam_nh3_s10003", "pid": 14893, "attempt": 1}
+{"utc": "2026-11-27T12:43:39.471490+00:00", "event": "trial_started", "id": "E21_n5_adam_nh3_s10004", "pid": 14894, "attempt": 1}
+{"utc": "2026-11-27T12:43:54.562120+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh3_s10003", "attempt": 1}
+{"utc": "2026-11-27T12:43:54.590761+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh3_s10004", "attempt": 1}
+{"utc": "2026-11-27T12:43:54.599273+00:00", "event": "trial_started", "id": "E21_n5_adam_nh3_s10005", "pid": 14970, "attempt": 1}
+{"utc": "2026-11-27T12:43:54.601770+00:00", "event": "trial_started", "id": "E21_n5_adam_nh3_s10006", "pid": 14971, "attempt": 1}
+{"utc": "2026-11-27T12:44:09.679655+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh3_s10005", "attempt": 1}
+{"utc": "2026-11-27T12:44:09.705738+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh3_s10006", "attempt": 1}
+{"utc": "2026-11-27T12:44:09.714450+00:00", "event": "trial_started", "id": "E21_n5_adam_nh3_s10007", "pid": 15041, "attempt": 1}
+{"utc": "2026-11-27T12:44:09.716683+00:00", "event": "trial_started", "id": "E21_n5_adam_nh3_s10008", "pid": 15043, "attempt": 1}
+{"utc": "2026-11-27T12:44:29.913567+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh3_s10007", "attempt": 1}
+{"utc": "2026-11-27T12:44:29.937094+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh3_s10008", "attempt": 1}
+{"utc": "2026-11-27T12:44:29.945554+00:00", "event": "trial_started", "id": "E21_n5_adam_nh3_s10009", "pid": 15141, "attempt": 1}
+{"utc": "2026-11-27T12:44:29.947950+00:00", "event": "trial_started", "id": "E21_n5_adam_nh3_s10010", "pid": 15142, "attempt": 1}
+{"utc": "2026-11-27T12:44:45.041367+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh3_s10009", "attempt": 1}
+{"utc": "2026-11-27T12:44:45.068804+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh3_s10010", "attempt": 1}
+{"utc": "2026-11-27T12:44:45.077369+00:00", "event": "trial_started", "id": "E21_n5_adam_nh12_s10001", "pid": 15199, "attempt": 1}
+{"utc": "2026-11-27T12:44:45.079697+00:00", "event": "trial_started", "id": "E21_n5_adam_nh12_s10002", "pid": 15200, "attempt": 1}
+{"utc": "2026-11-27T12:45:00.179209+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh12_s10001", "attempt": 1}
+{"utc": "2026-11-27T12:45:00.206866+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh12_s10002", "attempt": 1}
+{"utc": "2026-11-27T12:45:00.215621+00:00", "event": "trial_started", "id": "E21_n5_adam_nh12_s10003", "pid": 15263, "attempt": 1}
+{"utc": "2026-11-27T12:45:00.218035+00:00", "event": "trial_started", "id": "E21_n5_adam_nh12_s10004", "pid": 15264, "attempt": 1}
+{"utc": "2026-11-27T12:45:15.311583+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh12_s10003", "attempt": 1}
+{"utc": "2026-11-27T12:45:15.340032+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh12_s10004", "attempt": 1}
+{"utc": "2026-11-27T12:45:15.348840+00:00", "event": "trial_started", "id": "E21_n5_adam_nh12_s10005", "pid": 15323, "attempt": 1}
+{"utc": "2026-11-27T12:45:15.351137+00:00", "event": "trial_started", "id": "E21_n5_adam_nh12_s10006", "pid": 15324, "attempt": 1}
+{"utc": "2026-11-27T12:45:30.448796+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh12_s10005", "attempt": 1}
+{"utc": "2026-11-27T12:45:30.476869+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh12_s10006", "attempt": 1}
+{"utc": "2026-11-27T12:45:30.485790+00:00", "event": "trial_started", "id": "E21_n5_adam_nh12_s10007", "pid": 15380, "attempt": 1}
+{"utc": "2026-11-27T12:45:30.488146+00:00", "event": "trial_started", "id": "E21_n5_adam_nh12_s10008", "pid": 15381, "attempt": 1}
+{"utc": "2026-11-27T12:45:45.587915+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh12_s10007", "attempt": 1}
+{"utc": "2026-11-27T12:45:45.615439+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh12_s10008", "attempt": 1}
+{"utc": "2026-11-27T12:45:45.624083+00:00", "event": "trial_started", "id": "E21_n5_adam_nh12_s10009", "pid": 15437, "attempt": 1}
+{"utc": "2026-11-27T12:45:45.626405+00:00", "event": "trial_started", "id": "E21_n5_adam_nh12_s10010", "pid": 15438, "attempt": 1}
+{"utc": "2026-11-27T12:46:00.730198+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh12_s10009", "attempt": 1}
+{"utc": "2026-11-27T12:46:00.760225+00:00", "event": "trial_completed", "id": "E21_n5_adam_nh12_s10010", "attempt": 1}
+{"utc": "2026-11-27T12:46:00.768978+00:00", "event": "trial_started", "id": "E20_n5_p0.055_balanced_s6101", "pid": 15497, "attempt": 1}
+{"utc": "2026-11-27T12:46:00.771298+00:00", "event": "trial_started", "id": "E20_n5_p0.055_balanced_s6102", "pid": 15498, "attempt": 1}
+{"utc": "2026-11-27T12:49:06.520838+00:00", "event": "trial_completed", "id": "E20_n5_p0.055_balanced_s6101", "attempt": 1}
+{"utc": "2026-11-27T12:49:06.545669+00:00", "event": "trial_completed", "id": "E20_n5_p0.055_balanced_s6102", "attempt": 1}
+{"utc": "2026-11-27T12:49:06.554524+00:00", "event": "trial_started", "id": "E20_n5_p0.055_balanced_s6103", "pid": 16362, "attempt": 1}
+{"utc": "2026-11-27T12:49:06.556881+00:00", "event": "trial_started", "id": "E20_n5_p0.055_global_s6101", "pid": 16363, "attempt": 1}
+{"utc": "2026-11-27T12:52:12.316810+00:00", "event": "trial_completed", "id": "E20_n5_p0.055_balanced_s6103", "attempt": 1}
+{"utc": "2026-11-27T12:52:12.344389+00:00", "event": "trial_completed", "id": "E20_n5_p0.055_global_s6101", "attempt": 1}
+{"utc": "2026-11-27T12:52:12.353441+00:00", "event": "trial_started", "id": "E20_n5_p0.055_global_s6102", "pid": 17188, "attempt": 1}
+{"utc": "2026-11-27T12:52:12.355775+00:00", "event": "trial_started", "id": "E20_n5_p0.055_global_s6103", "pid": 17189, "attempt": 1}
+{"utc": "2026-11-27T12:55:18.188567+00:00", "event": "trial_completed", "id": "E20_n5_p0.055_global_s6102", "attempt": 1}
+{"utc": "2026-11-27T12:55:18.215189+00:00", "event": "trial_completed", "id": "E20_n5_p0.055_global_s6103", "attempt": 1}
+{"utc": "2026-11-27T12:55:18.225567+00:00", "event": "trial_started", "id": "E05i_n7_nh16_s9101", "pid": 18015, "attempt": 1}
+{"utc": "2026-11-27T12:55:18.229708+00:00", "event": "trial_started", "id": "E05i_n7_nh16_s9102", "pid": 18016, "attempt": 1}
+{"utc": "2026-11-27T12:55:43.360627+00:00", "event": "trial_completed", "id": "E05i_n7_nh16_s9101", "attempt": 1}
+{"utc": "2026-11-27T12:55:43.386185+00:00", "event": "trial_completed", "id": "E05i_n7_nh16_s9102", "attempt": 1}
+{"utc": "2026-11-27T12:55:43.395580+00:00", "event": "trial_started", "id": "E05i_n7_nh8_s9101", "pid": 18140, "attempt": 1}
+{"utc": "2026-11-27T12:55:43.398519+00:00", "event": "trial_started", "id": "E05i_n7_nh8_s9102", "pid": 18141, "attempt": 1}
+{"utc": "2026-11-27T12:56:03.526780+00:00", "event": "trial_completed", "id": "E05i_n7_nh8_s9101", "attempt": 1}
+{"utc": "2026-11-27T12:56:03.555572+00:00", "event": "trial_completed", "id": "E05i_n7_nh8_s9102", "attempt": 1}
+{"utc": "2026-11-27T12:56:03.565360+00:00", "event": "trial_started", "id": "E07b_updated_m1_n8_transfer", "pid": 18230, "attempt": 1}
+{"utc": "2026-11-27T12:56:03.568341+00:00", "event": "trial_started", "id": "E07b_updated_m1_n9_transfer", "pid": 18231, "attempt": 1}
+{"utc": "2026-11-27T12:56:08.621919+00:00", "event": "trial_completed", "id": "E07b_updated_m1_n8_transfer", "attempt": 1}
+{"utc": "2026-11-27T12:56:08.636823+00:00", "event": "trial_started", "id": "E07b_updated_m2_n5_transfer", "pid": 18269, "attempt": 1}
+{"utc": "2026-11-27T12:56:13.680271+00:00", "event": "trial_completed", "id": "E07b_updated_m2_n5_transfer", "attempt": 1}
+{"utc": "2026-11-27T12:56:13.692217+00:00", "event": "trial_started", "id": "E22_n7_cold_nh4_60k_s9101", "pid": 18292, "attempt": 1}
+{"utc": "2026-11-27T12:56:23.755387+00:00", "event": "trial_completed", "id": "E07b_updated_m1_n9_transfer", "attempt": 1}
+{"utc": "2026-11-27T12:56:23.767499+00:00", "event": "trial_started", "id": "E22_n7_cold_nh4_60k_s9102", "pid": 18350, "attempt": 1}
+{"utc": "2026-11-27T13:00:19.661995+00:00", "event": "hourly_health_check", "hour": 7, "completed": 606, "failures": 0, "recoveries": 0}
+{"utc": "2026-11-27T13:12:37.548875+00:00", "event": "trial_completed", "id": "E22_n7_cold_nh4_60k_s9101", "attempt": 1}
+{"utc": "2026-11-27T13:12:42.620502+00:00", "event": "trial_completed", "id": "E22_n7_cold_nh4_60k_s9102", "attempt": 1}
+{"utc": "2026-11-27T13:12:42.632385+00:00", "event": "trial_started", "id": "E05j_n7_nh4_s9101", "pid": 23250, "attempt": 1}
+{"utc": "2026-11-27T13:12:42.635679+00:00", "event": "trial_started", "id": "E05j_n7_nh4_s9102", "pid": 23251, "attempt": 1}
+{"utc": "2026-11-27T13:13:07.768117+00:00", "event": "trial_completed", "id": "E05j_n7_nh4_s9101", "attempt": 1}
+{"utc": "2026-11-27T13:13:07.797299+00:00", "event": "trial_completed", "id": "E05j_n7_nh4_s9102", "attempt": 1}
+{"utc": "2026-11-27T13:14:28.254233+00:00", "event": "controller_finished", "completed": 610, "failures": 0, "recoveries": 0}

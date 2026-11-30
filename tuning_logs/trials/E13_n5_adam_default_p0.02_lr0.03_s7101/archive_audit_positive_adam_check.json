@@ -1,0 +1,3244 @@
+{
+  "id": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+  "n": 5,
+  "m": 1,
+  "nh": 6,
+  "seed": 7101,
+  "baseline_p": 0.0633,
+  "improvement_resolution": 1e-06,
+  "stride": 1,
+  "all_candidates_scanned": true,
+  "scan_completed": true,
+  "nominal_candidates": 2001,
+  "visited_candidates": 2001,
+  "filtered_below_margin_at_lower_p": 0,
+  "screening_ci_calls": 2112,
+  "bracketing_ci_calls": 2220,
+  "improvements": [
+    {
+      "threshold_p": 0.06330528259277346,
+      "negative_or_below_margin_p": 0.06330596923828127,
+      "threshold_ci": 4.395211733676518e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06330528259277346
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 59,
+      "source_candidate_index": 0,
+      "source_p": 0.06329852087112428,
+      "source_ci": 4.9404650448892085e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06331214904785157,
+      "negative_or_below_margin_p": 0.06331283569335938,
+      "threshold_ci": 2.8720145386351703e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06331214904785157
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 60,
+      "source_candidate_index": 0,
+      "source_p": 0.0633057924123628,
+      "source_ci": 4.51547696336263e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06331832885742189,
+      "negative_or_below_margin_p": 0.0633190155029297,
+      "threshold_ci": 2.2834127770821055e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06331832885742189
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 61,
+      "source_candidate_index": 0,
+      "source_p": 0.06331243027418479,
+      "source_ci": 4.149279592091659e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.0633238220214844,
+      "negative_or_below_margin_p": 0.06332450866699221,
+      "threshold_ci": 3.03609278207162e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0633238220214844
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 62,
+      "source_candidate_index": 0,
+      "source_p": 0.06331852175658856,
+      "source_ci": 3.82458397973906e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06332931518554688,
+      "negative_or_below_margin_p": 0.0633300018310547,
+      "threshold_ci": 7.725154662630018e-07,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06332931518554688
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 63,
+      "source_candidate_index": 0,
+      "source_p": 0.06332412837807412,
+      "source_ci": 3.520829160708061e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06333412170410158,
+      "negative_or_below_margin_p": 0.06333480834960939,
+      "threshold_ci": 4.957295556273777e-07,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06333412170410158
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 64,
+      "source_candidate_index": 0,
+      "source_p": 0.06332928079117721,
+      "source_ci": 3.261848921676247e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06333824157714846,
+      "negative_or_below_margin_p": 0.06333892822265627,
+      "threshold_ci": 2.4148187942607535e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06333824157714846
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 65,
+      "source_candidate_index": 0,
+      "source_p": 0.06333404559812321,
+      "source_ci": 3.024515924243687e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06334236145019531,
+      "negative_or_below_margin_p": 0.06334304809570312,
+      "threshold_ci": 2.1552977207406343e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06334236145019531
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 66,
+      "source_candidate_index": 0,
+      "source_p": 0.06333845479931874,
+      "source_ci": 2.8055283119776675e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06334579467773438,
+      "negative_or_below_margin_p": 0.06334648132324219,
+      "threshold_ci": 4.5851371877070335e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06334579467773438
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 67,
+      "source_candidate_index": 0,
+      "source_p": 0.06334253563318504,
+      "source_ci": 2.6182668953822485e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06334991455078126,
+      "negative_or_below_margin_p": 0.06335060119628907,
+      "threshold_ci": 7.002395676636297e-07,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06334991455078126
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 68,
+      "source_candidate_index": 0,
+      "source_p": 0.06334633561090554,
+      "source_ci": 2.4408233987749384e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06335266113281252,
+      "negative_or_below_margin_p": 0.06335334777832033,
+      "threshold_ci": 4.327938496917483e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06335266113281252
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 69,
+      "source_candidate_index": 0,
+      "source_p": 0.06334986923770865,
+      "source_ci": 2.2815682548582572e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06335609436035158,
+      "negative_or_below_margin_p": 0.0633567810058594,
+      "threshold_ci": 2.0181399515983856e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06335609436035158
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 70,
+      "source_candidate_index": 0,
+      "source_p": 0.06335316365105748,
+      "source_ci": 2.1418791555927186e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06335884094238281,
+      "negative_or_below_margin_p": 0.06335952758789062,
+      "threshold_ci": 2.9169516340132873e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06335884094238281
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 71,
+      "source_candidate_index": 0,
+      "source_p": 0.06335624811910147,
+      "source_ci": 2.0075664953544958e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06336158752441406,
+      "negative_or_below_margin_p": 0.06336227416992188,
+      "threshold_ci": 2.6492289908475186e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06336158752441406
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 72,
+      "source_candidate_index": 0,
+      "source_p": 0.06335913057328948,
+      "source_ci": 1.8904006805708917e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06336433410644532,
+      "negative_or_below_margin_p": 0.06336502075195313,
+      "threshold_ci": 1.3098970690350598e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06336433410644532
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 73,
+      "source_candidate_index": 0,
+      "source_p": 0.06336183677727787,
+      "source_ci": 1.7827146208126976e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06336639404296876,
+      "negative_or_below_margin_p": 0.06336708068847657,
+      "threshold_ci": 3.4970123286015564e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06336639404296876
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 74,
+      "source_candidate_index": 0,
+      "source_p": 0.06336438093053669,
+      "source_ci": 1.6808183157301926e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06336914062500001,
+      "negative_or_below_margin_p": 0.06336982727050783,
+      "threshold_ci": 2.6407625997038053e-07,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06336914062500001
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 75,
+      "source_candidate_index": 0,
+      "source_p": 0.0633667716547835,
+      "source_ci": 1.592447600273772e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06337120056152346,
+      "negative_or_below_margin_p": 0.06337188720703127,
+      "threshold_ci": 7.253914211524659e-07,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06337120056152346
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 76,
+      "source_candidate_index": 0,
+      "source_p": 0.06336902927482704,
+      "source_ci": 1.5075767103578386e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.0633732604980469,
+      "negative_or_below_margin_p": 0.06337394714355471,
+      "threshold_ci": 4.181604196240585e-07,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0633732604980469
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 77,
+      "source_candidate_index": 0,
+      "source_p": 0.06337115898935555,
+      "source_ci": 1.430435041127609e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06337463378906252,
+      "negative_or_below_margin_p": 0.06337532043457034,
+      "threshold_ci": 3.958489528610443e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06337463378906252
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 78,
+      "source_candidate_index": 0,
+      "source_p": 0.06337317242304172,
+      "source_ci": 1.3612792113981698e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06337669372558596,
+      "negative_or_below_margin_p": 0.06337738037109378,
+      "threshold_ci": 2.2939169466162923e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06337669372558596
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 79,
+      "source_candidate_index": 0,
+      "source_p": 0.06337508160030944,
+      "source_ci": 1.2942045121810963e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06337806701660159,
+      "negative_or_below_margin_p": 0.0633787536621094,
+      "threshold_ci": 4.5760414519868675e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06337806701660159
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 80,
+      "source_candidate_index": 0,
+      "source_p": 0.06337688961029808,
+      "source_ci": 1.235141531896744e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06338012695312502,
+      "negative_or_below_margin_p": 0.06338081359863282,
+      "threshold_ci": 1.7664952705054304e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06338012695312502
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 81,
+      "source_candidate_index": 0,
+      "source_p": 0.06337860851819559,
+      "source_ci": 1.179220019587035e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06338150024414063,
+      "negative_or_below_margin_p": 0.06338218688964845,
+      "threshold_ci": 2.968393568281158e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06338150024414063
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 82,
+      "source_candidate_index": 0,
+      "source_p": 0.06338024302998925,
+      "source_ci": 1.1267959255878424e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06338287353515626,
+      "negative_or_below_margin_p": 0.06338356018066407,
+      "threshold_ci": 3.704051406483444e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06338287353515626
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 83,
+      "source_candidate_index": 0,
+      "source_p": 0.06338179840594321,
+      "source_ci": 1.0800414739886577e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06338424682617189,
+      "negative_or_below_margin_p": 0.0633849334716797,
+      "threshold_ci": 3.985047442700562e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06338424682617189
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 84,
+      "source_candidate_index": 0,
+      "source_p": 0.06338179840594321,
+      "source_ci": 2.0143352390089575e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06338562011718751,
+      "negative_or_below_margin_p": 0.06338630676269533,
+      "threshold_ci": 3.8579133705418656e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06338562011718751
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 85,
+      "source_candidate_index": 0,
+      "source_p": 0.06338469910712057,
+      "source_ci": 9.935158944429645e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06338699340820314,
+      "negative_or_below_margin_p": 0.06338768005371095,
+      "threshold_ci": 3.3471850309219064e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06338699340820314
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 86,
+      "source_candidate_index": 0,
+      "source_p": 0.06338469910712057,
+      "source_ci": 1.8484012344721634e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06338836669921877,
+      "negative_or_below_margin_p": 0.06338905334472658,
+      "threshold_ci": 2.471602695397479e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06338836669921877
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 87,
+      "source_candidate_index": 0,
+      "source_p": 0.06338734914341512,
+      "source_ci": 9.18404482685986e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.0633897399902344,
+      "negative_or_below_margin_p": 0.06339042663574221,
+      "threshold_ci": 1.2683101666688401e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0633897399902344
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 88,
+      "source_candidate_index": 0,
+      "source_p": 0.06338734914341512,
+      "source_ci": 1.703783264828118e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06339042663574221,
+      "negative_or_below_margin_p": 0.06339111328125002,
+      "threshold_ci": 4.273945533483925e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06339042663574221
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 89,
+      "source_candidate_index": 0,
+      "source_p": 0.06338978064102814,
+      "source_ci": 8.534225068856927e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06339179992675784,
+      "negative_or_below_margin_p": 0.06339248657226565,
+      "threshold_ci": 2.4598901156025477e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06339179992675784
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 90,
+      "source_candidate_index": 0,
+      "source_p": 0.06338978064102814,
+      "source_ci": 1.577533558627664e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06339317321777346,
+      "negative_or_below_margin_p": 0.06339385986328128,
+      "threshold_ci": 3.717872969488667e-07,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06339317321777346
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 91,
+      "source_candidate_index": 0,
+      "source_p": 0.06339202129696499,
+      "source_ci": 7.966773519996195e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06339385986328128,
+      "negative_or_below_margin_p": 0.06339454650878909,
+      "threshold_ci": 2.548672378921424e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06339385986328128
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 92,
+      "source_candidate_index": 0,
+      "source_p": 0.06339202129696499,
+      "source_ci": 1.4669640425957198e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06339454650878909,
+      "negative_or_below_margin_p": 0.0633952331542969,
+      "threshold_ci": 4.486622638744109e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06339454650878909
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 93,
+      "source_candidate_index": 0,
+      "source_p": 0.06339409475480505,
+      "source_ci": 7.464521739386498e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06339591979980472,
+      "negative_or_below_margin_p": 0.06339660644531252,
+      "threshold_ci": 1.6657979782230825e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06339591979980472
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 94,
+      "source_candidate_index": 0,
+      "source_p": 0.06339409475480505,
+      "source_ci": 1.3694967052835239e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06339660644531252,
+      "negative_or_below_margin_p": 0.06339729309082032,
+      "threshold_ci": 3.1575088534907536e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06339660644531252
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 95,
+      "source_candidate_index": 0,
+      "source_p": 0.06339602079648246,
+      "source_ci": 7.0172022463843575e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06339729309082032,
+      "negative_or_below_margin_p": 0.06339797973632813,
+      "threshold_ci": 4.445667348473847e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06339729309082032
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 96,
+      "source_candidate_index": 0,
+      "source_p": 0.06339602079648246,
+      "source_ci": 1.2829880628117962e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06339866638183594,
+      "negative_or_below_margin_p": 0.06339935302734376,
+      "threshold_ci": 1.0156563283736375e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06339866638183594
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 97,
+      "source_candidate_index": 0,
+      "source_p": 0.06339781595563843,
+      "source_ci": 6.619242395089486e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06340003967285157,
+      "negative_or_below_margin_p": 0.06340072631835938,
+      "threshold_ci": 2.6728265853925848e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06340003967285157
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 99,
+      "source_candidate_index": 0,
+      "source_p": 0.0633994943841125,
+      "source_ci": 6.265140692018889e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06340072631835938,
+      "negative_or_below_margin_p": 0.0634014129638672,
+      "threshold_ci": 3.253319556861811e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06340072631835938
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 100,
+      "source_candidate_index": 0,
+      "source_p": 0.0633994943841125,
+      "source_ci": 1.1368501721786828e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.0634014129638672,
+      "negative_or_below_margin_p": 0.06340209960937501,
+      "threshold_ci": 3.6786960495582832e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0634014129638672
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 101,
+      "source_candidate_index": 0,
+      "source_p": 0.06340106837663204,
+      "source_ci": 5.9484079173444115e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06340209960937501,
+      "negative_or_below_margin_p": 0.06340278625488283,
+      "threshold_ci": 3.957301162316185e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06340209960937501
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 102,
+      "source_candidate_index": 0,
+      "source_p": 0.06340106837663204,
+      "source_ci": 1.07492259702191e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06340278625488283,
+      "negative_or_below_margin_p": 0.06340347290039064,
+      "threshold_ci": 4.0977059878599675e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06340278625488283
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 103,
+      "source_candidate_index": 0,
+      "source_p": 0.06340106837663204,
+      "source_ci": 1.5411119245634097e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06340347290039064,
+      "negative_or_below_margin_p": 0.06340415954589845,
+      "threshold_ci": 4.1042765253074265e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06340347290039064
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 104,
+      "source_candidate_index": 0,
+      "source_p": 0.06340325660590108,
+      "source_ci": 5.528598166826271e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06340415954589845,
+      "negative_or_below_margin_p": 0.06340484619140627,
+      "threshold_ci": 3.986157336655083e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06340415954589845
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 105,
+      "source_candidate_index": 0,
+      "source_p": 0.06340325660590108,
+      "source_ci": 9.931661041129303e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06340484619140627,
+      "negative_or_below_margin_p": 0.06340553283691408,
+      "threshold_ci": 3.746767102352777e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06340484619140627
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 106,
+      "source_candidate_index": 0,
+      "source_p": 0.06340325660590108,
+      "source_ci": 1.4212787557088546e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06340553283691408,
+      "negative_or_below_margin_p": 0.0634062194824219,
+      "threshold_ci": 3.393293636300143e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06340553283691408
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 107,
+      "source_candidate_index": 0,
+      "source_p": 0.06340526335657973,
+      "source_ci": 5.167437532538344e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.0634062194824219,
+      "negative_or_below_margin_p": 0.06340690612792971,
+      "threshold_ci": 2.9303208664011038e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0634062194824219
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 108,
+      "source_candidate_index": 0,
+      "source_p": 0.06340526335657973,
+      "source_ci": 9.224593722212404e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06340690612792971,
+      "negative_or_below_margin_p": 0.06340759277343752,
+      "threshold_ci": 2.3622435660897168e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06340690612792971
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 109,
+      "source_candidate_index": 0,
+      "source_p": 0.06340526335657973,
+      "source_ci": 1.3176014840077244e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06340827941894533,
+      "negative_or_below_margin_p": 0.06340896606445315,
+      "threshold_ci": 9.306265322805984e-07,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06340827941894533
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 111,
+      "source_candidate_index": 0,
+      "source_p": 0.0634071130580815,
+      "source_ci": 8.607254806669573e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06340896606445315,
+      "negative_or_below_margin_p": 0.06340965270996096,
+      "threshold_ci": 3.6500055471400117e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06340896606445315
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 113,
+      "source_candidate_index": 0,
+      "source_p": 0.06340882554097697,
+      "source_ci": 4.574761898190616e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06340965270996096,
+      "negative_or_below_margin_p": 0.06341033935546878,
+      "threshold_ci": 2.6214131660928786e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06340965270996096
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 114,
+      "source_candidate_index": 0,
+      "source_p": 0.06340882554097697,
+      "source_ci": 8.064498608018056e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06341102600097659,
+      "negative_or_below_margin_p": 0.0634117126464844,
+      "threshold_ci": 3.2335640076652794e-07,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06341102600097659
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 116,
+      "source_candidate_index": 0,
+      "source_p": 0.06341041708514375,
+      "source_ci": 4.329729806240579e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.0634117126464844,
+      "negative_or_below_margin_p": 0.06341239929199222,
+      "threshold_ci": 2.241752934839525e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0634117126464844
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 118,
+      "source_candidate_index": 0,
+      "source_p": 0.06341041708514375,
+      "source_ci": 1.0764932568019248e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06341239929199222,
+      "negative_or_below_margin_p": 0.06341308593750002,
+      "threshold_ci": 3.880048313309459e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06341239929199222
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 120,
+      "source_candidate_index": 0,
+      "source_p": 0.06341190138914649,
+      "source_ci": 7.155240788314643e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06341308593750002,
+      "negative_or_below_margin_p": 0.06341377258300782,
+      "threshold_ci": 2.3421239752074996e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06341308593750002
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 121,
+      "source_candidate_index": 0,
+      "source_p": 0.06341190138914649,
+      "source_ci": 1.0133616070717721e-05,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06341377258300782,
+      "negative_or_below_margin_p": 0.06341445922851563,
+      "threshold_ci": 3.5963496318736077e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06341377258300782
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 123,
+      "source_candidate_index": 0,
+      "source_p": 0.06341328997397695,
+      "source_ci": 6.770402832589895e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06341514587402344,
+      "negative_or_below_margin_p": 0.06341583251953126,
+      "threshold_ci": 1.0017483909052771e-07,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06341514587402344
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 125,
+      "source_candidate_index": 0,
+      "source_p": 0.06341459251163975,
+      "source_ci": 3.739156075877048e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06341583251953126,
+      "negative_or_below_margin_p": 0.06341651916503907,
+      "threshold_ci": 3.479368888115175e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06341583251953126
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 128,
+      "source_candidate_index": 0,
+      "source_p": 0.06341581731795652,
+      "source_ci": 3.5793211781154355e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06341651916503907,
+      "negative_or_below_margin_p": 0.06341720581054688,
+      "threshold_ci": 3.97445960098608e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06341651916503907
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 130,
+      "source_candidate_index": 0,
+      "source_p": 0.06341581731795652,
+      "source_ci": 8.58875806875048e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06341720581054688,
+      "negative_or_below_margin_p": 0.0634178924560547,
+      "threshold_ci": 4.281600640254624e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06341720581054688
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 132,
+      "source_candidate_index": 0,
+      "source_p": 0.06341697158433583,
+      "source_ci": 5.82137270388472e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.0634178924560547,
+      "negative_or_below_margin_p": 0.06341857910156251,
+      "threshold_ci": 4.411634168643985e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0634178924560547
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 134,
+      "source_candidate_index": 0,
+      "source_p": 0.06341806150367534,
+      "source_ci": 3.30044181318101e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06341857910156251,
+      "negative_or_below_margin_p": 0.06341926574707032,
+      "threshold_ci": 4.37452499735258e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06341857910156251
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 136,
+      "source_candidate_index": 0,
+      "source_p": 0.06341806150367534,
+      "source_ci": 7.776532281233983e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06341926574707032,
+      "negative_or_below_margin_p": 0.06341995239257814,
+      "threshold_ci": 4.179431431161618e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06341926574707032
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 138,
+      "source_candidate_index": 0,
+      "source_p": 0.06341909251557372,
+      "source_ci": 5.317926712766763e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06341995239257814,
+      "negative_or_below_margin_p": 0.06342063903808595,
+      "threshold_ci": 3.8347698136931285e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06341995239257814
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 140,
+      "source_candidate_index": 0,
+      "source_p": 0.0634200694120674,
+      "source_ci": 3.065771709387377e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06342063903808595,
+      "negative_or_below_margin_p": 0.06342132568359377,
+      "threshold_ci": 3.3483421253421852e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06342063903808595
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 142,
+      "source_candidate_index": 0,
+      "source_p": 0.0634200694120674,
+      "source_ci": 7.091367390188452e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06342132568359377,
+      "negative_or_below_margin_p": 0.06342201232910158,
+      "threshold_ci": 2.7273735114796693e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06342132568359377
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 144,
+      "source_candidate_index": 0,
+      "source_p": 0.06342099641403133,
+      "source_ci": 4.890835871851351e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06342201232910158,
+      "negative_or_below_margin_p": 0.06342269897460939,
+      "threshold_ci": 3.813697099452895e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06342201232910158
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 147,
+      "source_candidate_index": 0,
+      "source_p": 0.06342187729665995,
+      "source_ci": 4.700825994685687e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06342269897460939,
+      "negative_or_below_margin_p": 0.0634233856201172,
+      "threshold_ci": 2.884487065202279e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06342269897460939
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 149,
+      "source_candidate_index": 0,
+      "source_p": 0.06342271542820248,
+      "source_ci": 2.7763992744844757e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.0634233856201172,
+      "negative_or_below_margin_p": 0.06342407226562502,
+      "threshold_ci": 3.5355121350555407e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0634233856201172
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 152,
+      "source_candidate_index": 0,
+      "source_p": 0.06342351383505444,
+      "source_ci": 2.6933246779492492e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06342407226562502,
+      "negative_or_below_margin_p": 0.06342475891113283,
+      "threshold_ci": 2.333262913989387e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06342407226562502
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 154,
+      "source_candidate_index": 0,
+      "source_p": 0.06342351383505444,
+      "source_ci": 6.001103669994734e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06342475891113283,
+      "negative_or_below_margin_p": 0.06342544555664065,
+      "threshold_ci": 2.597515293523145e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06342475891113283
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 157,
+      "source_candidate_index": 0,
+      "source_p": 0.06342427525350249,
+      "source_ci": 5.773925575880412e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06342544555664065,
+      "negative_or_below_margin_p": 0.06342613220214846,
+      "threshold_ci": 2.6498531262575398e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06342544555664065
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 160,
+      "source_candidate_index": 0,
+      "source_p": 0.06342500215585858,
+      "source_ci": 5.5616025660398805e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06342613220214846,
+      "negative_or_below_margin_p": 0.06342681884765627,
+      "threshold_ci": 2.5038020385892423e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06342613220214846
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 163,
+      "source_candidate_index": 0,
+      "source_p": 0.06342569679454212,
+      "source_ci": 5.3628020983964575e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06342681884765627,
+      "negative_or_below_margin_p": 0.06342750549316409,
+      "threshold_ci": 2.1717398017706557e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06342681884765627
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 166,
+      "source_candidate_index": 0,
+      "source_p": 0.06342636122027447,
+      "source_ci": 5.176378716775787e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06342750549316409,
+      "negative_or_below_margin_p": 0.0634281921386719,
+      "threshold_ci": 2.961706590198787e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06342750549316409
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 170,
+      "source_candidate_index": 0,
+      "source_p": 0.06342760678545857,
+      "source_ci": 2.296727334538673e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.0634281921386719,
+      "negative_or_below_margin_p": 0.06342887878417972,
+      "threshold_ci": 2.2380318043246916e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0634281921386719
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 173,
+      "source_candidate_index": 0,
+      "source_p": 0.06342819122757418,
+      "source_ci": 2.244012644592175e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06342887878417972,
+      "negative_or_below_margin_p": 0.06342956542968751,
+      "threshold_ci": 2.5411356801008367e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06342887878417972
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 177,
+      "source_candidate_index": 0,
+      "source_p": 0.06342875209433887,
+      "source_ci": 3.372699762138609e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06342956542968751,
+      "negative_or_below_margin_p": 0.06343025207519531,
+      "threshold_ci": 2.5945489023904145e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06342956542968751
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 181,
+      "source_candidate_index": 0,
+      "source_p": 0.06342929073135387,
+      "source_ci": 4.397437292968931e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06343025207519531,
+      "negative_or_below_margin_p": 0.06343093872070313,
+      "threshold_ci": 2.4165165939393773e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06343025207519531
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 185,
+      "source_candidate_index": 0,
+      "source_p": 0.06342997647088958,
+      "source_ci": 4.225186485573573e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06343093872070313,
+      "negative_or_below_margin_p": 0.06343162536621094,
+      "threshold_ci": 3.019957797167905e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06343093872070313
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 190,
+      "source_candidate_index": 0,
+      "source_p": 0.0634306275951419,
+      "source_ci": 5.061521452631723e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06343162536621094,
+      "negative_or_below_margin_p": 0.06343231201171876,
+      "threshold_ci": 2.379216551329222e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06343162536621094
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 194,
+      "source_candidate_index": 0,
+      "source_p": 0.06343124655269057,
+      "source_ci": 4.864736294241112e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06343231201171876,
+      "negative_or_below_margin_p": 0.06343299865722657,
+      "threshold_ci": 2.448565807000591e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06343231201171876
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 199,
+      "source_candidate_index": 0,
+      "source_p": 0.06343239667095052,
+      "source_ci": 1.8931433340974024e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06343299865722657,
+      "negative_or_below_margin_p": 0.06343368530273438,
+      "threshold_ci": 2.2551592113728702e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06343299865722657
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 204,
+      "source_candidate_index": 0,
+      "source_p": 0.06343293170883889,
+      "source_ci": 2.694346903364675e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06343368530273438,
+      "negative_or_below_margin_p": 0.0634343719482422,
+      "threshold_ci": 2.606539847960221e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06343368530273438
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 210,
+      "source_candidate_index": 0,
+      "source_p": 0.06343344237545828,
+      "source_ci": 4.20000548917443e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.0634343719482422,
+      "negative_or_below_margin_p": 0.06343505859375001,
+      "threshold_ci": 2.6419696741442067e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0634343719482422
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 216,
+      "source_candidate_index": 0,
+      "source_p": 0.0634343966756325,
+      "source_ci": 2.479787589937388e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06343505859375001,
+      "negative_or_below_margin_p": 0.06343574523925782,
+      "threshold_ci": 2.3900076993044195e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06343505859375001
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 222,
+      "source_candidate_index": 0,
+      "source_p": 0.06343484304588616,
+      "source_ci": 3.80361914009697e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06343574523925782,
+      "negative_or_below_margin_p": 0.06343643188476564,
+      "threshold_ci": 2.516863562007643e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06343574523925782
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 229,
+      "source_candidate_index": 0,
+      "source_p": 0.06343568027992766,
+      "source_ci": 2.9428400845077363e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06343643188476564,
+      "negative_or_below_margin_p": 0.06343711853027345,
+      "threshold_ci": 2.3220935725376535e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06343643188476564
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 236,
+      "source_candidate_index": 0,
+      "source_p": 0.06343645053053337,
+      "source_ci": 2.199833361693493e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06343711853027345,
+      "negative_or_below_margin_p": 0.06343780517578126,
+      "threshold_ci": 2.3883458579732064e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06343711853027345
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 244,
+      "source_candidate_index": 0,
+      "source_p": 0.06343716117330826,
+      "source_ci": 2.108762208408166e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06343780517578126,
+      "negative_or_below_margin_p": 0.06343849182128908,
+      "threshold_ci": 2.6214202022423194e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06343780517578126
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 253,
+      "source_candidate_index": 0,
+      "source_p": 0.06343781856403505,
+      "source_ci": 2.533650368619078e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06343849182128908,
+      "negative_or_below_margin_p": 0.06343917846679689,
+      "threshold_ci": 2.4737514001671457e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06343849182128908
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 262,
+      "source_candidate_index": 0,
+      "source_p": 0.063438428207147,
+      "source_ci": 2.8907514706411064e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06343917846679689,
+      "negative_or_below_margin_p": 0.0634398651123047,
+      "threshold_ci": 2.4143721675251584e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06343917846679689
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 272,
+      "source_candidate_index": 0,
+      "source_p": 0.06343926345360953,
+      "source_ci": 1.857322278642215e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.0634398651123047,
+      "negative_or_below_margin_p": 0.06344055175781252,
+      "threshold_ci": 2.3750095423658024e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0634398651123047
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 283,
+      "source_candidate_index": 0,
+      "source_p": 0.06344001561237668,
+      "source_ci": 1.3886401610818666e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06344055175781252,
+      "negative_or_below_margin_p": 0.06344123840332033,
+      "threshold_ci": 2.2974593645308516e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06344055175781252
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 295,
+      "source_candidate_index": 0,
+      "source_p": 0.06344069597891293,
+      "source_ci": 1.3523268185267057e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06344123840332033,
+      "negative_or_below_margin_p": 0.06344192504882815,
+      "threshold_ci": 2.449588857977858e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06344123840332033
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 309,
+      "source_candidate_index": 0,
+      "source_p": 0.06344141143078923,
+      "source_ci": 1.3157838747446249e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06344192504882815,
+      "negative_or_below_margin_p": 0.06344261169433596,
+      "threshold_ci": 2.412853746136534e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06344192504882815
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 324,
+      "source_candidate_index": 0,
+      "source_p": 0.06344209758857294,
+      "source_ci": 1.2823453920951522e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06344261169433596,
+      "negative_or_below_margin_p": 0.06344329833984377,
+      "threshold_ci": 2.1667719316553757e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06344261169433596
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 340,
+      "source_candidate_index": 0,
+      "source_p": 0.06344271259500923,
+      "source_ci": 1.5057099491677661e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06344329833984377,
+      "negative_or_below_margin_p": 0.06344398498535159,
+      "threshold_ci": 2.363683441863884e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06344329833984377
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 360,
+      "source_candidate_index": 0,
+      "source_p": 0.06344343906393152,
+      "source_ci": 1.4417984464110134e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06344398498535159,
+      "negative_or_below_margin_p": 0.0634446716308594,
+      "threshold_ci": 2.1767040556675e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06344398498535159
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 381,
+      "source_candidate_index": 0,
+      "source_p": 0.06344407586526944,
+      "source_ci": 1.5813982878754018e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.0634446716308594,
+      "negative_or_below_margin_p": 0.06344535827636721,
+      "threshold_ci": 2.298017911961381e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0634446716308594
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 407,
+      "source_candidate_index": 0,
+      "source_p": 0.06344476827340176,
+      "source_ci": 1.6650197527390276e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06344535827636721,
+      "negative_or_below_margin_p": 0.06344604492187501,
+      "threshold_ci": 2.1954599391804663e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06344535827636721
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 436,
+      "source_candidate_index": 0,
+      "source_p": 0.06344547629063398,
+      "source_ci": 1.4225429318948102e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06344604492187501,
+      "negative_or_below_margin_p": 0.06344673156738281,
+      "threshold_ci": 2.1631957372036936e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06344604492187501
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 471,
+      "source_candidate_index": 0,
+      "source_p": 0.06344611424666852,
+      "source_ci": 1.7092002315699517e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06344673156738281,
+      "negative_or_below_margin_p": 0.06344741821289063,
+      "threshold_ci": 2.1828582239535876e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06344673156738281
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 514,
+      "source_candidate_index": 0,
+      "source_p": 0.063446897709588,
+      "source_ci": 1.094911147525579e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06344741821289063,
+      "negative_or_below_margin_p": 0.06344810485839844,
+      "threshold_ci": 2.1559151286432154e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06344741821289063
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 567,
+      "source_candidate_index": 0,
+      "source_p": 0.06344752511821532,
+      "source_ci": 1.4559221632737263e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06344810485839844,
+      "negative_or_below_margin_p": 0.06344879150390625,
+      "threshold_ci": 2.2804563863942917e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06344810485839844
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 642,
+      "source_candidate_index": 0,
+      "source_p": 0.06344819505852592,
+      "source_ci": 1.6899000314651857e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06344879150390625,
+      "negative_or_below_margin_p": 0.06344947814941407,
+      "threshold_ci": 2.1821572016023083e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06344879150390625
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 732,
+      "source_candidate_index": 0,
+      "source_p": 0.06344896594430977,
+      "source_ci": 1.0401265013726402e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06344947814941407,
+      "negative_or_below_margin_p": 0.06345016479492188,
+      "threshold_ci": 2.5351751657964883e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06344947814941407
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 884,
+      "source_candidate_index": 0,
+      "source_p": 0.06344963317656559,
+      "source_ci": 1.5203149792419879e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.06345016479492188,
+      "negative_or_below_margin_p": 0.0634508514404297,
+      "threshold_ci": 2.1607759981279173e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.06345016479492188
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 1094,
+      "source_candidate_index": 0,
+      "source_p": 0.06345033055523434,
+      "source_ci": 1.0757119808246784e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    },
+    {
+      "threshold_p": 0.0634508514404297,
+      "negative_or_below_margin_p": 0.06345153808593751,
+      "threshold_ci": 2.3438796112884575e-06,
+      "right_censored": false,
+      "source_ci_kind": "recomputed at recorded p",
+      "problem": {
+        "n": 5,
+        "m": 1,
+        "dR": 2,
+        "dA": 2,
+        "basisType": "raw",
+        "encoding": "d-ary",
+        "modelType": "RBM",
+        "modelSpec": {
+          "nh": 6
+        },
+        "channelType": "Depol",
+        "p": 0.0634508514404297
+      },
+      "source_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101_archive",
+      "parent_trial": "E13_n5_adam_default_p0.02_lr0.03_s7101",
+      "source_epoch": 1598,
+      "source_candidate_index": 0,
+      "source_p": 0.0634510199964381,
+      "source_ci": 1.2405761244949076e-06,
+      "source_kind": "Adam current",
+      "source_site_id": -1
+    }
+  ],
+  "archive_threshold_p": 0.06345118939876557,
+  "found_improvement": true,
+  "improving_witness_verified": true,
+  "seconds": 3.8884971249972295,
+  "completed_utc": "2026-11-27T10:12:49.266911+00:00",
+  "comparison_label": "positive_adam_check"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "E05d_n4_nh3_lr0.01",
+  "candidate_count": 1,
+  "original_witness_fine_p": 0.06337638258934024,
+  "fine_pool_p": 0.06337638258934024,
+  "winner_kind": "original witness",
+  "selection_calls": 27,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 0.03727108400198631,
+  "checked_utc": "2026-11-27T13:43:47.282752+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

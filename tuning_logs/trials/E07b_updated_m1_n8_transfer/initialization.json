@@ -1,0 +1,16 @@
+{
+  "kind": "embedded",
+  "source_m": 1,
+  "source_n": 6,
+  "source_nh": 7,
+  "target_m": 1,
+  "target_n": 8,
+  "target_nh": 9,
+  "added_reference": 0,
+  "added_input": 2,
+  "added_hidden": 2,
+  "extra_qubit_state": "independent |+>",
+  "source": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/trials/E05e_n6_extra1000_lr0.03/witness.pt",
+  "jitter_std": 0.0,
+  "p": 0.0634
+}

@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "source_m": 1,
+      "source_n": 5,
+      "source_nh": 6,
+      "target_m": 1,
+      "target_n": 7,
+      "target_nh": 8,
+      "added_reference": 0,
+      "added_input": 2,
+      "added_hidden": 2,
+      "extra_qubit_state": "independent |+>",
+      "fidelity": 1.0000000000000009,
+      "max_ci_error": 1.3322676295501878e-15,
+      "p_gradient_error": 1.3322676295501878e-14,
+      "passed": true
+    },
+    {
+      "source_m": 1,
+      "source_n": 5,
+      "source_nh": 6,
+      "target_m": 1,
+      "target_n": 8,
+      "target_nh": 9,
+      "added_reference": 0,
+      "added_input": 3,
+      "added_hidden": 3,
+      "extra_qubit_state": "independent |+>",
+      "fidelity": 0.9999999999999969,
+      "max_ci_error": 5.773159728050814e-15,
+      "p_gradient_error": 6.217248937900877e-15,
+      "passed": true
+    },
+    {
+      "source_m": 1,
+      "source_n": 5,
+      "source_nh": 6,
+      "target_m": 2,
+      "target_n": 5,
+      "target_nh": 7,
+      "added_reference": 1,
+      "added_input": 0,
+      "added_hidden": 1,
+      "extra_qubit_state": "independent |+>",
+      "fidelity": 0.9999999999999996,
+      "max_ci_error": 5.773159728050814e-15,
+      "p_gradient_error": 5.329070518200751e-15,
+      "passed": true
+    }
+  ]
+}

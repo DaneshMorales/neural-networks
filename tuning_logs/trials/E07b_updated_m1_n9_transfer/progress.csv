@@ -1,0 +1,2 @@
+epoch,active_seconds,p,best_ci,current_ci,pre_p_ci,dci_dp,growth_window,average_wait,p_steps,calls,site_ci_mean,site_ci_std,parameter_site_rms,mean_radius,scout_best_ci,forager_best_ci,restart_count
+1,2.2324155420064926,0.0634,0.00034062958661706944,0.00034062958661706944,,,,,0,2,,,,,,,

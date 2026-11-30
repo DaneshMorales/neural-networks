@@ -1,0 +1,12 @@
+{
+  "archive": "/Users/jacklee/Documents/GitHub/neural-networks/tuning_logs/portable_checks.zip",
+  "bytes": 242214,
+  "sha256": "e05764954b436604dfb883ded776c120a43ff01d96045e99d7bde335e78bb6d9",
+  "files": 106,
+  "checkpoint_problem_settings": 11,
+  "includes_full_training_histories": false,
+  "portable_rechecked_weights_unchanged": {
+    "5": true,
+    "9": true
+  }
+}

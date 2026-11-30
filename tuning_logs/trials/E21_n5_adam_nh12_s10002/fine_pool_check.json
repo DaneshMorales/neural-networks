@@ -1,0 +1,13 @@
+{
+  "id": "E21_n5_adam_nh12_s10002",
+  "candidate_count": 8,
+  "original_witness_fine_p": 0.06345160245895387,
+  "fine_pool_p": 0.063451629281044,
+  "winner_kind": "recent p=0.0634514906446 stage",
+  "selection_calls": 88,
+  "verified": true,
+  "gradient_verified": true,
+  "seconds": 0.21774374999949941,
+  "checked_utc": "2026-11-27T12:46:45.161000+00:00",
+  "selection": "original retained candidate pool; no new training or archive search"
+}

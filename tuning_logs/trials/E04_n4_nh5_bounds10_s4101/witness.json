@@ -1,0 +1,29 @@
+{
+  "threshold_p": 0.06336433410644532,
+  "negative_or_below_margin_p": 0.06336502075195313,
+  "threshold_ci": 7.0779527603370695e-06,
+  "right_censored": false,
+  "independent_ci": 7.077952761669337e-06,
+  "joint_ci": 7.077952760781159e-06,
+  "state_norm": 1.0000000000000002,
+  "trace_real": 1.0000000000000004,
+  "trace_imag": 0.0,
+  "hermitian_error": 0.0,
+  "min_eigenvalue": 0.00012881931929275203,
+  "verified": true,
+  "problem": {
+    "n": 4,
+    "m": 1,
+    "dR": 2,
+    "dA": 2,
+    "basisType": "raw",
+    "encoding": "d-ary",
+    "modelType": "RBM",
+    "modelSpec": {
+      "nh": 5
+    },
+    "channelType": "Depol",
+    "p": 0.06336433410644532
+  },
+  "source_trial": "E04_n4_nh5_bounds10_s4101"
+}
