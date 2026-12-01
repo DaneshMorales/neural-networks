@@ -1,8 +1,8 @@
+from math import log2
+
 import torch
-if __package__:
-    from .algebra import *
-else:
-    from algebra import *
+
+from utils.algebra import applyChannel_toPure, mergeTensor, partialTrace
 
 
 def vonNeumannEntropy(rho : torch.Tensor) -> torch.Tensor:
@@ -40,19 +40,27 @@ def coherentInformation(rho_RB : torch.Tensor) -> torch.Tensor:
     return vonNeumannEntropy(rho_B) - vonNeumannEntropy(rho_RB2)
 
 
-def ci_rate(psi_RA: torch.Tensor, kraus: torch.Tensor, n_qubits_sys: int) -> torch.Tensor:
+def ci_rate(psi_RA: torch.Tensor, kraus: torch.Tensor, n_qubits_sys: int | None = None) -> torch.Tensor:
     """Compute coherent information per channel use.
 
     Args:
-        psi_RA: torch.Tensor Normalized quantum state [2**m, 2**n].
-        kraus: torch.Tensor [k, 2, 2] for a qubit-to-qubit channel with k Kraus operators.
-        n_qubits_sys: Number n of system qubits sent through the channel.
+        psi_RA: Normalized state with reference rows and 2**n system columns.
+        kraus: Single-use qubit channel operators of shape [k, 2, 2].
+        n_qubits_sys: Optional count for compatibility with existing callers.
+            When supplied, it must match the count inferred from the system width.
     Returns:
-        torch.Tensor: A scalar tensor equal to (S(B) - S(RB)) / n.
+        A scalar tensor equal to (S(B) - S(RB)) / n.
     """
-    # psi_RA: [2**m, 2**n], kraus: [k, 2, 2], n = n_qubits_sys
+    if psi_RA.ndim != 2:
+        raise ValueError("Expected a state matrix with reference rows and system columns.")
+    system_dim = psi_RA.shape[1]
+    if system_dim < 2:
+        raise ValueError("At least two system columns are required for one channel use.")
+    n = int(log2(system_dim))
+    if 2**n != system_dim:
+        raise ValueError(f"Expected 2**n system columns for n >= 1, got {system_dim}.")
+    if n_qubits_sys is not None and n_qubits_sys != n:
+        raise ValueError(f"State has {system_dim} system columns ({n} qubits), got n_qubits_sys={n_qubits_sys}.")
 
-    rho_RB = applyChannel_toPure(psi_RA, kraus, n_qubits_sys)  # [2**m, 2**m, 2**n, 2**n]
-
-    # Divide the total coherent information by the number of channel uses.
-    return coherentInformation(rho_RB) / n_qubits_sys
+    rho_RB = applyChannel_toPure(psi_RA, kraus, n)
+    return coherentInformation(rho_RB) / n
