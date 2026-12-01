@@ -1,0 +1,14 @@
+{
+  "best_ci": 0.00040897847937992893,
+  "case": "Dephrasure_q0.1",
+  "current_ci": 0.00040897847937992893,
+  "elapsed_minutes": 776.6442514666667,
+  "epoch": 1541,
+  "family": "paper_FF",
+  "n": 4,
+  "p": 0.32,
+  "seed": 155921,
+  "stage": "fixed_p_Bee",
+  "state": "running",
+  "target_p": 0.32
+}

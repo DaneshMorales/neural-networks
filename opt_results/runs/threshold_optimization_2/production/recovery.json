@@ -1,0 +1,15 @@
+{
+  "state": "verified",
+  "original_successes": 275,
+  "original_failed_attempts": 1,
+  "numerical_recoveries": 1,
+  "recovery_fingerprint": "84391fbfb382a5efcf28b2b5da42ae90d89a8a1ea0d98fc652d742de731abfcf",
+  "p": 0.3916864129542025,
+  "ci": 1.0003209642839295e-06,
+  "state_norm": 1.0000000000000002,
+  "bee_updates": 2000,
+  "adam_updates": 1000,
+  "numerical_change": "Retry eigvalsh with UPLO=U only after a lower-triangle LinAlgError.",
+  "archive": "numerical_recovery",
+  "original_records_preserved": true
+}

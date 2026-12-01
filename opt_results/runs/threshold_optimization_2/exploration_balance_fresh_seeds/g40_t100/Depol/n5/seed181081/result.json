@@ -1,0 +1,42 @@
+{
+  "candidates_per_update": 90,
+  "case": {
+    "cap": 0.065,
+    "channel": "Depol",
+    "key": "Depol",
+    "start": 0.063,
+    "step": 0.001
+  },
+  "elapsed_seconds": 716.9860679590056,
+  "final_positive_sites": 1,
+  "fingerprint": "39293b87f1d9fb57ccc5f159e3a40a03c536bdd17956931cda8322d481db8205",
+  "first_target_epoch": null,
+  "last_positive_active_epoch": 1000,
+  "n": 5,
+  "optimizer_ci_calls": 93042,
+  "optimizer_ci_calls_to_target": null,
+  "phases": {
+    "Bee": {
+      "CI_evaluations": 92042,
+      "effective_growth_window": 3.4867844010000014e-09,
+      "epochs": 1000,
+      "final_ci": 1.0006818587093846e-06,
+      "final_p": 0.06337620243076075,
+      "mean_completed_window_wait": 4.420353982300885,
+      "p_gradient_evaluations": 1000,
+      "p_step_count": 226,
+      "stop_reason": "fixed update count"
+    }
+  },
+  "positive_active_fraction": 0.989,
+  "pre_training_refresh": false,
+  "profile": "g40_t100",
+  "profile_label": "G40, local6/8, tolerance100",
+  "restarts_total": 0,
+  "seconds_to_target": null,
+  "seed": 181081,
+  "target_p": 0.06345,
+  "threshold_ci": 1.0006818587093846e-06,
+  "threshold_p": 0.06337620243076075,
+  "warmup_epochs": 0
+}

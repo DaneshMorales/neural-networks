@@ -1,0 +1,14 @@
+{
+  "best_ci": 1.000000000139778e-06,
+  "case": "GAD_N0.2",
+  "current_ci": 1.000000000139778e-06,
+  "elapsed_minutes": 1.565973844450006,
+  "epoch": 2000,
+  "family": "paper_FF",
+  "n": 3,
+  "p": 0.41297507337427175,
+  "seed": 155921,
+  "stage": "continuation",
+  "state": "target_not_reached",
+  "target_p": 0.41488
+}

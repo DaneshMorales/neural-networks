@@ -1,0 +1,14 @@
+{
+  "best_ci": -6.8833827526759706e-15,
+  "case": "Depol",
+  "current_ci": -0.0011565470338736894,
+  "elapsed_minutes": 1.3405086694501127,
+  "epoch": 2000,
+  "family": "paper_FF",
+  "n": 3,
+  "p": 0.063,
+  "seed": 130363,
+  "stage": "continuation",
+  "state": "target_not_reached",
+  "target_p": 0.063075
+}

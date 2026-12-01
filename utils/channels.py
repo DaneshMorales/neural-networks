@@ -67,3 +67,49 @@ def getGADKraus(N, gamma):
     up * matrix(retained, zero, zero, one),
     up * matrix(zero, zero, damped, zero),
   )).to(dtype=torch.complex128)
+
+
+def getDephrasureKraus(
+    q: float | torch.Tensor, p: float | torch.Tensor
+) -> torch.Tensor:
+    """Return Kraus operators for dephasing followed by erasure.
+
+    Use a fixed q and vary p for continuation. Inputs are converted to
+    float64, preserving existing tensor gradients. Passing floats does not
+    enable gradient tracking. Use interior probabilities for derivatives.
+
+    Args:
+        q: Erasure probability in [0, 1], supplied as a float or a real
+            scalar tensor of shape (). Converted to the same device as p.
+        p: Dephasing probability in [0, 1], supplied as a float or a real
+            scalar tensor of shape (). For differentiation, supply a
+            tensor with requires_grad=True.
+
+    Returns:
+        Four complex128 Kraus matrices with shape (4, 3, 2).
+        Output rows use the basis |0>, |1>, |e>; input columns use |0>, |1>.
+        The output follows p's device, or uses CPU when p is a float.
+    """
+    p = torch.as_tensor(p, dtype=torch.float64)
+    q = torch.as_tensor(q, dtype=torch.float64, device=p.device)
+
+    operators = torch.tensor([
+        [[1, 0],
+         [0, 1],
+         [0, 0]],  # Identity on the non-erased output.
+
+        [[1, 0],
+         [0, -1],
+         [0, 0]],  # Z on the non-erased output.
+
+        [[0, 0],
+         [0, 0],
+         [1, 0]],  # |e><0|
+
+        [[0, 0],
+         [0, 0],
+         [0, 1]],  # |e><1|
+    ], dtype=torch.complex128, device=p.device)
+
+    weights = torch.stack(((1 - q) * (1 - p), (1 - q) * p, q, q))
+    return operators * weights.sqrt()[:, None, None]

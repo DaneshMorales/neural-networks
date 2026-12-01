@@ -1,0 +1,8 @@
+{
+  "source_case": "GAD_N0.5",
+  "n": 5,
+  "seed": 155921,
+  "change": "Retry eigvalsh with UPLO=U only after a lower-triangle LinAlgError.",
+  "original_outcome": "Failed twice near Adam update 980; captured finite Hermitian input.",
+  "original_frozen_sources_preserved": true
+}

@@ -1,0 +1,20 @@
+{
+  "adam_updates": 0,
+  "case": "GAD_N0.3",
+  "channel": "GAD",
+  "ci_at_target": null,
+  "ci_per_use": null,
+  "continuation_updates": 2000,
+  "elapsed_seconds": 168.1044518330018,
+  "family": "current_RBM",
+  "final_ci": 1.0002233818973139e-06,
+  "final_p": 0.40101465261088104,
+  "fingerprint": "f33bedf699484606521416fceb5d623e1f12247d72ad2fddd3ef6a083ae95c2c",
+  "fixed_p_bee_updates": 0,
+  "n": 4,
+  "paper_ci_per_use": 0.00073635,
+  "seed": 104729,
+  "state": "target_not_reached",
+  "target_p": 0.40102,
+  "target_reached": false
+}

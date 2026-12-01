@@ -1,0 +1,17 @@
+{
+  "attempt": 1,
+  "best_ci": 1.0030018700035725e-06,
+  "case": "TwoPauli",
+  "current_ci": 1.0030018700035725e-06,
+  "elapsed_minutes": 0.7493503986000482,
+  "epoch": 1000,
+  "n": 2,
+  "p": 0.11354591124698635,
+  "parameter_name": "p",
+  "phase": "Adam",
+  "seed": 104729,
+  "state": "finished",
+  "threshold_ci": 1.0030018700035725e-06,
+  "threshold_p": 0.11354591124698635,
+  "total_attempts": 6
+}

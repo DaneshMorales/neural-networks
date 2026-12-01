@@ -1,0 +1,11 @@
+{
+  "state": "finished with failures",
+  "completed_attempts": 275,
+  "scheduled_attempts": 276,
+  "initial_attempts": 246,
+  "extra_setting_n_pairs": 10,
+  "active": [],
+  "errors": [
+    "GAD_N0.5/n5/seed155921"
+  ]
+}

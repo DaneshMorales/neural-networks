@@ -1,0 +1,54 @@
+{
+  "case": {
+    "N": 0.1,
+    "cap": 0.999,
+    "channel": "GAD",
+    "key": "GAD_N0.1",
+    "n_values": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "start": 0.37,
+    "step": 0.001
+  },
+  "elapsed_seconds": 1554.1433877090021,
+  "fingerprint": "1f90dba1765f20736027054fb151c2c1a79456a5d7238b4b29bedd54855e897a",
+  "handoff": "existing updateOptimConfig: Bee incumbent at its current p; fresh Adam backend",
+  "interpretation": "observed positive-CI lower bound; optimizer failure is not an upper bound",
+  "n": 5,
+  "phases": {
+    "Adam": {
+      "CI_evaluations": null,
+      "effective_growth_window": 2.287679245496101e-09,
+      "elapsed_seconds": 71.86911049998889,
+      "epochs": 1000,
+      "final_ci": 1.0003819834736305e-06,
+      "final_p": 0.44021726204115463,
+      "mean_completed_window_wait": 6.0120481927710845,
+      "p_gradient_evaluations": 1000,
+      "p_step_count": 166,
+      "stop_reason": "fixed update count",
+      "window_decay_count": 14
+    },
+    "Bee": {
+      "CI_evaluations": 183239,
+      "effective_growth_window": 4.2391158275216234e-10,
+      "elapsed_seconds": 1482.2389011250052,
+      "epochs": 2000,
+      "final_ci": 1.000000000139778e-06,
+      "final_p": 0.4402163272411576,
+      "mean_completed_window_wait": 5.564245810055866,
+      "p_gradient_evaluations": 2000,
+      "p_step_count": 359,
+      "stop_reason": "fixed update count",
+      "window_decay_count": 30
+    }
+  },
+  "seed": 104729,
+  "threshold_ci": 1.0003819834736305e-06,
+  "threshold_p": 0.44021726204115463,
+  "warmup_epochs": 0
+}

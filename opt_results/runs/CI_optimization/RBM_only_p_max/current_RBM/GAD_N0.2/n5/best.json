@@ -1,0 +1,10 @@
+{
+  "at_target": true,
+  "ci": 0.0007519104409103861,
+  "ci_per_use": 0.0001503820881820772,
+  "epoch": 1000,
+  "fingerprint": "f33bedf699484606521416fceb5d623e1f12247d72ad2fddd3ef6a083ae95c2c",
+  "p": 0.41488,
+  "phase": "Adam",
+  "seed": 130363
+}

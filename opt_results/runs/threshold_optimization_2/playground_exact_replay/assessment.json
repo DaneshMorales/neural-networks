@@ -1,0 +1,73 @@
+{
+  "case": {
+    "cap": 0.065,
+    "channel": "Depol",
+    "key": "Depol",
+    "start": 0.063,
+    "step": 0.001
+  },
+  "elapsed_seconds": 936.294531708998,
+  "fingerprint": "98a35758e6f99c1611a94a5be1f12c2c9e99d22b62db7f92c07d57e7d270fdd1",
+  "initial_population_ci": -0.0011239916771175196,
+  "n": 5,
+  "phases": {
+    "Bee": {
+      "CI_evaluations": 115710,
+      "effective_growth_window": 2.8242953648100014e-09,
+      "epochs": 1000,
+      "final_ci": 1.0024024099664075e-06,
+      "final_p": 0.06345170735254504,
+      "mean_completed_window_wait": 12.512820512820513,
+      "p_gradient_evaluations": 1000,
+      "p_step_count": 78,
+      "stop_reason": "Playground fixed update count"
+    }
+  },
+  "pre_training_refresh": false,
+  "seed": 7,
+  "threshold_ci": 1.0024024099664075e-06,
+  "threshold_p": 0.06345170735254504,
+  "state_structure": {
+    "input_basis_states": [
+      "10110",
+      "01001"
+    ],
+    "probabilities": [
+      0.49996201830781156,
+      0.4999309626359896
+    ],
+    "top_two_probability": 0.9998929809438011,
+    "differing_input_positions": 5
+  },
+  "recorded_playground_p_approx": 0.0634517,
+  "delta_from_recorded_approx_p": 7.352545045025138e-09,
+  "reproduced_recorded_threshold_region": true,
+  "initial_refresh_prefix_check": {
+    "updates_checked": 20,
+    "positions_identical": true,
+    "incumbent_identical": true,
+    "radii_identical": true,
+    "stagnation_counts_identical": true,
+    "ci_and_p_identical": true,
+    "elapsed_seconds": 36.073253458998806,
+    "interpretation": "The extra initial refresh changes logging version metadata but not this numerical search prefix."
+  },
+  "saved_notebook_numeric_matches": [
+    {
+      "epoch": 615,
+      "p_and_ci_match_exactly": true
+    },
+    {
+      "epoch": 643,
+      "p_and_ci_match_exactly": true
+    },
+    {
+      "epoch": 770,
+      "p_and_ci_match_exactly": true
+    },
+    {
+      "epoch": 793,
+      "p_and_ci_match_exactly": true
+    }
+  ]
+}

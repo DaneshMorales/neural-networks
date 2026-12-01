@@ -1,0 +1,20 @@
+{
+  "adam_updates": 1000,
+  "case": "Depol",
+  "channel": "Depol",
+  "ci_at_target": 0.0031791594813270763,
+  "ci_per_use": 0.0007947898703317691,
+  "continuation_updates": 34,
+  "elapsed_seconds": 161.51030558301136,
+  "family": "current_RBM",
+  "final_ci": 0.0031791594813270763,
+  "final_p": 0.063075,
+  "fingerprint": "f33bedf699484606521416fceb5d623e1f12247d72ad2fddd3ef6a083ae95c2c",
+  "fixed_p_bee_updates": 2000,
+  "n": 4,
+  "paper_ci_per_use": 0.00085431,
+  "seed": 104729,
+  "state": "finished",
+  "target_p": 0.063075,
+  "target_reached": true
+}

@@ -1,0 +1,53 @@
+{
+  "at_target": false,
+  "ci": 1.0000000010279564e-06,
+  "epoch": 1000,
+  "fingerprint": "7ef38e3c97f4dfe770673f4ed7ba4771942433a856523e7b74a6836dbfc664fd",
+  "p": 0.06337387030846364,
+  "parameter_names": [
+    "rbm_am.weights",
+    "rbm_am.visible_bias",
+    "rbm_am.hidden_bias",
+    "rbm_ph.weights",
+    "rbm_ph.visible_bias",
+    "rbm_ph.hidden_bias"
+  ],
+  "parameter_shapes": [
+    [
+      12,
+      6
+    ],
+    [
+      6
+    ],
+    [
+      12
+    ],
+    [
+      12,
+      6
+    ],
+    [
+      6
+    ],
+    [
+      12
+    ]
+  ],
+  "phase": "Adam",
+  "problemConfig": {
+    "basisType": "raw",
+    "channelType": "Depol",
+    "dA": 2,
+    "dR": 2,
+    "encoding": "d-ary",
+    "m": 1,
+    "modelSpec": {
+      "nh": 12
+    },
+    "modelType": "RBM",
+    "n": 5,
+    "p": 0.06337387030846364
+  },
+  "seed": 7
+}

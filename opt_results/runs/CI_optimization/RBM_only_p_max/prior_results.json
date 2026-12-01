@@ -1,0 +1,194 @@
+[
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.1/n3/seed104729/result.json",
+    "sha256": "9abb0be54996a62b4208e7ec2eb54c993ba7a6f043dbdebefc0f038c0c985d62"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.1/n3/seed130363/result.json",
+    "sha256": "7d65c014c31f978c61fd05c82cceccf2193e8afa804e94a7a3f33645b1e396f8"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.1/n3/seed155921/result.json",
+    "sha256": "99dc1f09a5bdf49c56385e7d5bef902732d2a8a04ec63062afc05f9f1b8f06dc"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.2/n3/seed104729/result.json",
+    "sha256": "f6806571690ac707cb6c7bbed1e7be9105dedeff54730432d83b0982c8ea85cf"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.2/n3/seed130363/result.json",
+    "sha256": "3c1fbcad502bec5e0e3f2240ea4363186ad3d53fdb069d754b7e72940756266f"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.2/n3/seed155921/result.json",
+    "sha256": "14759c15bb351fc29b0b962528f6ab19f9d445471a5c33523a42d7f0faabe5b6"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.3/n3/seed104729/result.json",
+    "sha256": "20285503a317bfaf857dafb51c65a4c1ef2139ce68cf08b3d2690e71b375a84b"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.3/n3/seed130363/result.json",
+    "sha256": "8eda5d28ee54f03def01b36d0505d49bd451d6bd1629f90a6442f85cd68517c4"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.3/n3/seed155921/result.json",
+    "sha256": "94834bf428c71ca0bb09ac3850739bae6773a5b7bee6ed40ec05acb90f0ff578"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.4/n3/seed104729/result.json",
+    "sha256": "ce5264887ba034867fe74dffffebfcae6f9bdb29c0dbddeaaf65d8bdc14f5668"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.4/n3/seed130363/result.json",
+    "sha256": "816904dfb3f63c34b824ec9cbe2e1dbb1f1581024d494298b82d7e6421cbf6be"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.4/n3/seed155921/result.json",
+    "sha256": "32e166e7deb22d877d8fda590fd2050005ea70289824e97d91b6ccbddda5ab2e"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.5/n3/seed104729/result.json",
+    "sha256": "f03ff25441127b1d6609ccea5f914b11f7c4a5e5e908b2be0a4ed52e1de311bc"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.5/n3/seed130363/result.json",
+    "sha256": "cdb15f51559379c66a3843b2a230be6e21754389966569f6c090e757681bd03a"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/GAD_N0.5/n3/seed155921/result.json",
+    "sha256": "596438171c754c1505ab5f52b25e4008c36f6811dec635b6361f10cc0d9ce251"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.4/n2/seed104729/result.json",
+    "sha256": "83e602e629b88d674ec004d96bbebc430706f1ab5a16608501cd21baab25bce1"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.4/n2/seed130363/result.json",
+    "sha256": "1d6e0b40e4bc6fdcd6967806655cf4f6b047deefba478ca4179eaf92bc8f0611"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.4/n2/seed155921/result.json",
+    "sha256": "fb57688566d0f186144457093d200f7c8e1782231fbed822adcdab5da722ed7a"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.4/n3/seed104729/result.json",
+    "sha256": "004aaf14ec1ee44842e5e8feaa2fbb00a921c2b6887cada7acb916c213e58710"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.4/n3/seed130363/result.json",
+    "sha256": "54606bfe732dc4cbac55f084e3f6c557fdf66b96397d7c96ad493889c7a1036c"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.4/n3/seed155921/result.json",
+    "sha256": "adbad53f90bc7975f3b9996604c969126fdd4d8867c79ac6b75c0c6c3ab7ba26"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.3/n2/seed104729/result.json",
+    "sha256": "872ce19b81d654a8378aa0c972a1339df1ec57556e5ddde5c3f2e65e0486d8a3"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.3/n2/seed130363/result.json",
+    "sha256": "ef9c1b7ecfd8a76c7a297d1cc76e3cfa6bd6785df010618663a056af72d65d59"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.3/n2/seed155921/result.json",
+    "sha256": "0c765f6d7dcac34bb2eee32417e049d3bab5cc950a1142bc00bf2b2c79d69bc2"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.3/n3/seed104729/result.json",
+    "sha256": "9083d7931524b7fbe0f7ff5df82c3a9ab10ebc30ee09e4ee5d476b189d509a5c"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.3/n3/seed130363/result.json",
+    "sha256": "9b8a14e18427a92ef73d699c40d1cfa1e1734cf7cdfdcbf1dc0bf02decc71bd0"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.3/n3/seed155921/result.json",
+    "sha256": "77dbc50a44a27f598f7568689614629ac4efe279043395778ce11dd62519ae66"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.2/n2/seed104729/result.json",
+    "sha256": "4be5117c5637631d1028cdce906eeafd5c1c29edd5ad415b13eb50032d7f1103"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.2/n2/seed130363/result.json",
+    "sha256": "36d58f44cf6bed7bf1c9052ba32e6639723e3e2e0afa005bcde81e957e1d9720"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.2/n2/seed155921/result.json",
+    "sha256": "85ed7ae6218b9dc3b6e8f5b11da67e8328d9c281117ebf781f45e0ed53160e06"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.2/n3/seed104729/result.json",
+    "sha256": "4786be029356ae11f97b5c33d86e7eeadc7c0c02a3cadc580a074a2b0af8608a"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.2/n3/seed130363/result.json",
+    "sha256": "c6494ca6e5a61ee2bd6aa525acd39cb7b5d1cfd3996055472cab08ebc1286142"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.2/n3/seed155921/result.json",
+    "sha256": "ca4bda367a2bf9d4afe221ab2f72e8e114e8b8bc6c74f84f616a8cc8cd477267"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.2/n4/seed104729/result.json",
+    "sha256": "81c5b12a5711c7991324e73bd1044a5928404c255f6ed9010f0961bbe3b4a8c3"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.2/n4/seed130363/result.json",
+    "sha256": "6e7f1acd0969030ae5dadae36917580e910d3c1af9f3650c68c404b59793f903"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.2/n4/seed155921/result.json",
+    "sha256": "7c5a69a4215b77bf91600524aa4e67613fcecbc89e7e78e0085a08335d0fde37"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.1/n2/seed104729/result.json",
+    "sha256": "a451f98f96cf31d316ba9b24974d9ebcb817d413a09a55c241173976c28e302f"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.1/n2/seed130363/result.json",
+    "sha256": "e7c257f24f62c0af2b0fde22106fb65cc5f6df5d88d42886723e98e296684984"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.1/n2/seed155921/result.json",
+    "sha256": "40e62886e034ab55aacce814497f22ca4878b69da250d01364a735fab80be2de"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.1/n3/seed104729/result.json",
+    "sha256": "7942f18151f503c497958647376264c6e71dc0e69888734f643226b48eeb30f3"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.1/n3/seed130363/result.json",
+    "sha256": "6d118855e030b1a5582e4aa78b7abe9b3aed88b2404b2e8b8a59ab0d5e47e721"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.1/n3/seed155921/result.json",
+    "sha256": "b71d7ecdf4c6afe55385751d502d54dbf815e0424db9532e8782f8aed9cfc13a"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.1/n4/seed104729/result.json",
+    "sha256": "d178cc8136fddff4069f0a4f3a25edd2046b5e9114cc40a6946bd8b233bc6ddd"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.1/n4/seed130363/result.json",
+    "sha256": "cdfc1d51c748805c98ad6e4355df07a19470d94fd63793f53fe09ddfe5acba55"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Dephrasure_q0.1/n4/seed155921/result.json",
+    "sha256": "a57cc851e01cf1a9907a29e3db25db8c7ce66f4d2a5ab4a7cb4782f84be11b8a"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Depol/n3/seed104729/result.json",
+    "sha256": "b1c35548e93bce5a33c1922eb354cf40134a1de7df87eb029d4bb39529c78dbf"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Depol/n3/seed130363/result.json",
+    "sha256": "83511351a54bcc16c242a02e2a433f8e247619983151ee155df9495f37131c0a"
+  },
+  {
+    "path": "/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/CI_optimization/current_RBM/Depol/n3/seed155921/result.json",
+    "sha256": "370d703661e0a41ded03d78d4b0da786d638d7a201bf13b5c4a313a5ce7d3c87"
+  }
+]

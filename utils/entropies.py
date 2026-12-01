@@ -2,19 +2,29 @@ import torch
 from algebra import *
 
 
-def vonNeumannEntropy(rho : torch.Tensor) -> torch.Tensor:
-    """
-        computes the von Neumann entropy of a density matrix.
+def vonNeumannEntropy(rho: torch.Tensor) -> torch.Tensor:
+    """Return a density matrix's von Neumann entropy in bits.
 
-        Arguement:
-            rho     : torch.Tensor of shape [dA, dA]
-                      Assumes Hermiotian and PSD
-        
-        Returns:    torch.Tensor
-                        The von Neumann entropy base 2.
+    Hermiticity is enforced before solving. If Torch's lower-triangle solve
+    fails, retry the upper triangle of the same matrix without perturbing it.
+    A second solver failure propagates to the caller.
+
+    Args:
+        rho: Real or complex Torch tensor of shape (d, d), representing a
+            Hermitian positive semidefinite matrix with unit trace.
+
+    Returns:
+        A real scalar tensor, preserving the autograd graph to rho. Small
+        negative eigenvalues are clipped to zero; logarithms use a 1e-14 floor.
+
     """
-    rho = (rho + rho.conj().T) / 2                          # [dA, dA]
-    eigenvalues = torch.linalg.eigvalsh(rho).clamp(min=0)   # [dA]
+    rho = (rho + rho.conj().T) / 2
+    try:
+        eigenvalues = torch.linalg.eigvalsh(rho)
+    except torch.linalg.LinAlgError:
+        # The lower-triangle solve can fail on valid matrices during autograd.
+        eigenvalues = torch.linalg.eigvalsh(rho, UPLO='U')
+    eigenvalues = eigenvalues.clamp(min=0)
 
     return -(eigenvalues * torch.log2(eigenvalues.clamp(min=1e-14))).sum()
 

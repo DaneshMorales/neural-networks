@@ -1,0 +1,373 @@
+{
+  "problem": {
+    "basisType": "raw",
+    "channelType": "Depol",
+    "dA": 2,
+    "dR": 2,
+    "encoding": "d-ary",
+    "m": 1,
+    "modelSpec": {
+      "nh": 12
+    },
+    "modelType": "RBM",
+    "n": 5,
+    "p": 0.063
+  },
+  "policy": {
+    "decay_patience": 50,
+    "dynamic_window_decay": true,
+    "growth_threshold": 1e-08,
+    "min_ci": 1e-08,
+    "min_growth_threshold": null,
+    "target_ci": 1e-06,
+    "window_decay": 0.9
+  },
+  "case": {
+    "cap": 0.065,
+    "channel": "Depol",
+    "key": "Depol",
+    "start": 0.063,
+    "step": 0.001
+  },
+  "profiles": {
+    "baseline": {
+      "label": "Original: G30, local10/15, tolerance50",
+      "bee": {
+        "init_spread": 2.0,
+        "initial_ngh": 0.2,
+        "max_param_value": 20.0,
+        "min_param_value": -20.0,
+        "n_elite_sites": 1,
+        "n_foragers_elite": 15,
+        "n_foragers_site": 10,
+        "n_scouts": 30,
+        "n_sites": 8,
+        "optimizerType": "Bee",
+        "shrink_factor": 0.05,
+        "stagnation_limit": 50
+      }
+    },
+    "g40_t100": {
+      "label": "G40, local6/8, tolerance100",
+      "bee": {
+        "init_spread": 2.0,
+        "initial_ngh": 0.2,
+        "max_param_value": 20.0,
+        "min_param_value": -20.0,
+        "n_elite_sites": 1,
+        "n_foragers_elite": 8,
+        "n_foragers_site": 6,
+        "n_scouts": 40,
+        "n_sites": 8,
+        "optimizerType": "Bee",
+        "shrink_factor": 0.05,
+        "stagnation_limit": 100
+      }
+    }
+  },
+  "seeds": [
+    104729,
+    130363,
+    155921,
+    181081,
+    206369
+  ],
+  "epochs": 1000,
+  "target_p": 0.06345,
+  "ci_margin": 1e-07,
+  "imports": "from pathlib import Path\nimport csv\nimport gc\nimport gzip\nimport hashlib\nimport html\nimport io\nimport json\nimport math\nimport os\nimport time\nimport warnings\nfrom copy import deepcopy\nimport sys\nimport re\nimport logging\n\n# Open the notebook from the repository root or its opt_results directory.\n# Set REPO explicitly only if launching Jupyter from somewhere else.\nREPO = next((p for p in (Path.cwd(), Path.cwd().parent)\n             if (p / 'models/nn_state.py').is_file()\n             and (p / 'utils/channels.py').is_file()), None)\nif REPO is None:\n    raise RuntimeError('Open this notebook from neural-networks or opt_results.')\nfor folder in (REPO, REPO / 'utils'):\n    if str(folder) not in sys.path:\n        sys.path.insert(0, str(folder))\n\n# Restrict plotting to task-local configuration and Matplotlib's bundled fonts.\n# Seed a synthetic font cache BEFORE pyplot/font_manager can enumerate host fonts.\nplot_cache = Path(os.environ.get('THRESHOLD_PLOT_CACHE', REPO / 'opt_results/.plot_cache'))\nplot_cache.mkdir(parents=True, exist_ok=True)\nos.environ['MPLCONFIGDIR'] = str(plot_cache)\nos.environ['MATPLOTLIBRC'] = str(plot_cache / 'matplotlibrc')\n(plot_cache / 'matplotlibrc').write_text('font.family: DejaVu Sans\\nmathtext.fontset: dejavusans\\n')\nimport matplotlib\nfont_source = (Path(matplotlib.__file__).parent / 'font_manager.py').read_text()\ncache_format = re.search(r'__version__\\s*=\\s*(\\d+)', font_source)\nif cache_format is None or int(cache_format.group(1)) != 330:\n    raise RuntimeError('Use the supplied Matplotlib dependency pin for the isolated font setup.')\nfont_entries = [dict(__class__='FontEntry', fname=f'fonts/ttf/{filename}', name='DejaVu Sans',\n                     style=style, variant='normal', weight=weight, stretch='normal', size='scalable')\n                for filename, style, weight in [('DejaVuSans.ttf', 'normal', 400),\n                    ('DejaVuSans-Bold.ttf', 'normal', 700), ('DejaVuSans-Oblique.ttf', 'oblique', 400),\n                    ('DejaVuSans-BoldOblique.ttf', 'oblique', 700)]]\n(plot_cache / 'fontlist-v330.json').write_text(json.dumps(dict(__class__='FontManager',\n    _version=330, _FontManager__default_weight='normal', default_size=None,\n    defaultFamily={'ttf': 'DejaVu Sans', 'afm': 'Helvetica'}, afmlist=[], ttflist=font_entries)))\nimport matplotlib.font_manager as font_manager\nfont_manager.fontManager = font_manager.json_load(plot_cache / 'fontlist-v330.json')\nfont_manager.findfont = font_manager.fontManager.findfont\nfont_manager.get_font_names = font_manager.fontManager.get_font_names\ndef bundled_fonts_only(fontpaths=None, fontext='ttf'):\n    return [str(Path(matplotlib.get_data_path()) / entry['fname']) for entry in font_entries] if fontext == 'ttf' else []\nfont_manager.findSystemFonts = bundled_fonts_only\nlogging.getLogger('matplotlib.font_manager').setLevel(logging.ERROR)\nimport torch\nimport matplotlib.pyplot as plt\nfrom IPython.display import display, Markdown\n\n# Direct module imports also work when optimizer has no __init__.py exports.\nfrom models.nn_state import Model\nfrom optimizer.factory import generateOptimizer\nfrom optimizer.continuation_policy.grad_policy import GradPolicy\nfrom optimizer.continuation_plots import draw_ci_vs_p, draw_p_vs_epoch\nfrom utils.algebra import applyChannel_toPure\nfrom utils.channels import getDepolKraus, getTwoPKraus, getIndepKraus, getGADKraus\nfrom utils.entropies import coherentInformation\n\n",
+  "helpers": "def computeCI(model):\n    config = model.problemConfig\n    p, channel = config['p'], config['channelType']\n    if channel == 'Depol':\n        kraus = getDepolKraus(p)\n    elif channel == 'TwoPauli':\n        kraus = getTwoPKraus(p)\n    elif channel == 'IndepXZ':\n        kraus = getIndepKraus(p)\n    elif channel == 'GAD':\n        kraus = getGADKraus(config['N'], p)\n    else:\n        raise ValueError(f'Unknown channel: {channel}')\n    return coherentInformation(applyChannel_toPure(model.getState(), kraus, config['n']))\n\n\ndef atomic_json(path, value):\n    path.parent.mkdir(parents=True, exist_ok=True)\n    temporary = path.with_name(path.name + '.tmp')\n    temporary.write_text(json.dumps(value, indent=2, sort_keys=True, allow_nan=False) + '\\n')\n    os.replace(temporary, path)\n\n\ndef pack(model):\n    return torch.cat([p.detach().cpu().reshape(-1) for p in model.getParams()]).clone()\n\n\ndef source_hashes():\n    # Only these explicitly used source files are read. No environment inventory.\n    names = ['models/nn_state.py', 'utils/channels.py', 'utils/algebra.py',\n             'utils/entropies.py', 'optimizer/factory.py', 'optimizer/optimizer.py',\n             'optimizer/bee_optimizer.py', 'optimizer/adam_optimizer.py',\n             'optimizer/adam_config.py', 'optimizer/continuation_policy/grad_policy.py',\n             'optimizer/continuation_policy/policy.py', 'optimizer/continuation_plots.py',\n             'opt_results/requirements-threshold.txt']\n    hashes = {name: hashlib.sha256((REPO / name).read_bytes()).hexdigest() for name in names}\n    notebook = REPO / 'opt_results/threshold_run.ipynb'\n    if notebook.is_file():\n        cells = json.loads(notebook.read_text())['cells']\n        source = '\\n'.join(''.join(c['source']) for c in cells\n                           if c['cell_type'] == 'code'\n                           and 'configuration' not in c.get('metadata', {}).get('tags', []))\n        hashes['threshold_run.ipynb code'] = hashlib.sha256(source.encode()).hexdigest()\n    return hashes\n\n\ndef study_config():\n    return dict(cases=CASES, n_range=N_RANGE, seeds=SEEDS, problem=PROBLEM,\n                bee=BEE, adam=ADAM, policy=POLICY, epoch_caps=EPOCH_CAPS,\n                time_weights=TIME_WEIGHTS, bee_time_fraction=BEE_TIME_FRACTION,\n                training_budget_fraction=TRAINING_BUDGET_FRACTION,\n                total_hours=TOTAL_HOURS, ci_margin=CI_MARGIN,\n                summary_every=SUMMARY_EVERY, threads=THREADS,\n                live_status_seconds=LIVE_STATUS_SECONDS, live_plot_seconds=LIVE_PLOT_SECONDS,\n                sources=source_hashes(), runner_revision=1)\n\n\ndef prepare_study():\n    if any(n not in range(1, 6) for n in N_RANGE) or not N_RANGE:\n        raise ValueError('This notebook is configured only for n=1..5.')\n    if not SEEDS or len(set(SEEDS)) != len(SEEDS):\n        raise ValueError('Supply distinct, fixed seeds.')\n    if TOTAL_HOURS <= 0 or SUMMARY_EVERY < 1:\n        raise ValueError('The time budget and summary interval must be positive.')\n    config = study_config()\n    fingerprint = hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()\n    manifest = STUDY_ROOT / 'study.json'\n    if manifest.exists():\n        if json.loads(manifest.read_text())['fingerprint'] != fingerprint:\n            raise RuntimeError('Settings/source changed: choose a new STUDY_LABEL to preserve old results.')\n    else:\n        atomic_json(manifest, dict(fingerprint=fingerprint, configuration=config,\n                    checkpoint_semantics='largest observed parameter with CI > ci_margin; lower bound'))\n    torch.set_num_threads(THREADS)\n    torch.use_deterministic_algorithms(True)\n    return fingerprint\n\n\ndef load_best(directory, fingerprint):\n    path = directory / 'best.pt'\n    if not path.exists():\n        return None\n    saved = torch.load(path, map_location='cpu', weights_only=True)\n    if saved['fingerprint'] != fingerprint:\n        raise RuntimeError('Checkpoint belongs to different study settings.')\n    return saved\n\n\ndef rank(candidate):\n    return (-math.inf, -math.inf) if candidate is None else (candidate['p'], candidate['ci'])\n\n\ndef save_best(directory, candidate):\n    directory.mkdir(parents=True, exist_ok=True)\n    temporary = directory / 'best.pt.tmp'\n    torch.save(candidate, temporary)\n    os.replace(temporary, directory / 'best.pt')\n    atomic_json(directory / 'best.json', {k: v for k, v in candidate.items() if k != 'flat_parameters'})\n\n\ndef consider(best, winner, directory, model, flat, p, ci, phase, epoch, seed, fingerprint):\n    if ci <= CI_MARGIN or (p, ci) <= rank(best):\n        return best, winner\n    config = deepcopy(model.problemConfig)\n    config['p'] = float(p)\n    candidate = dict(flat_parameters=flat.detach().cpu().clone(), problemConfig=config,\n                     parameter_names=list(model.parameterNames),\n                     parameter_shapes=[list(t.shape) for t in model.getParams()],\n                     p=float(p), ci=float(ci), phase=phase, epoch=int(epoch), seed=int(seed),\n                     fingerprint=fingerprint)\n    if rank(candidate) > rank(winner):\n        # Verification is only needed when replacing the single winning model.\n        probe = Model(config)\n        probe.setParams(candidate['flat_parameters'])\n        with torch.no_grad():\n            verified = float(computeCI(probe))\n        if not math.isfinite(verified) or abs(verified-ci) > 1e-8 or verified <= CI_MARGIN:\n            raise RuntimeError('Candidate CI did not reproduce; refusing to publish a threshold.')\n        candidate['ci'] = verified\n        save_best(directory, candidate)\n        winner = candidate\n        del probe\n    return candidate, winner\n\n\ndef prune_population_history(optimizer):\n    # Numerical state (_sites, Adam moments, RNG) and policy summaries stay intact.\n    # No plotter is attached while training, so it does not retain copies either.\n    optimizer.history.clear()\n    if hasattr(optimizer, 'refreshHistory'):\n        optimizer.refreshHistory.clear()\n    initial = getattr(optimizer, 'initialState', None)\n    if initial is not None:\n        optimizer.initialState = {k: v for k, v in initial.items()\n                                  if isinstance(v, (int, float, str)) or v is None}\n\n\ndef save_trace(path, records):\n    # Fixed field order and gzip timestamp make repeated identical traces identical.\n    fields = ['phase', 'epoch', 'local_epoch', 'event', 'objective_version', 'p',\n              'best_objective', 'dci_dp', 'objective', 'population_mean', 'population_std']\n    stream = io.StringIO(newline='')\n    writer = csv.DictWriter(stream, fieldnames=fields)\n    writer.writeheader()\n    writer.writerows(records)\n    temporary = path.with_name(path.name + '.tmp')\n    compressed = io.BytesIO()\n    with gzip.GzipFile(filename='', mode='wb', fileobj=compressed, mtime=0) as archive:\n        archive.write(stream.getvalue().encode())\n    temporary.write_bytes(compressed.getvalue())\n    os.replace(temporary, path)\n\n\ndef read_trace(path):\n    with gzip.open(path, 'rt', newline='') as stream:\n        records = list(csv.DictReader(stream))\n    for row in records:\n        for key in ('epoch', 'local_epoch', 'objective_version'):\n            row[key] = int(row[key])\n        for key in ('p', 'best_objective', 'dci_dp', 'objective', 'population_mean', 'population_std'):\n            row[key] = None if row[key] == '' else float(row[key])\n    return records\n\n\ndef plot_run(records, case, n, seed, path):\n    fig, axes = plt.subplots(3, 1, figsize=(9, 10), constrained_layout=True)\n    for phase, color in (('Bee', '#0072B2'), ('Adam', '#D55E00')):\n        points = [r for r in records if r['phase'] == phase]\n        if points:\n            axes[0].plot([r['epoch'] for r in points], [r['best_objective'] for r in points],\n                         color=color, linewidth=1.2, label=phase)\n    axes[0].axhline(0, color='#202a35', linewidth=0.8)\n    axes[0].axhline(CI_MARGIN, color='#666666', linewidth=0.7, linestyle=':')\n    axes[0].set(xlabel='Completed weight updates (Bee \u2192 Adam)', ylabel='Best CI (bits)',\n                title=f\"{case['key']}, n={n}, seed={seed}\")\n    axes[0].legend()\n    # Reuse the repository's continuation drawing functions, without populations.\n    draw_ci_vs_p(axes[1], records)\n    draw_p_vs_epoch(axes[2], records)\n    symbol = 'gamma' if case['channel'] == 'GAD' else 'p'\n    axes[1].set(xlabel=symbol, title=f'Best CI versus {symbol}')\n    axes[1].set_yscale('symlog', linthresh=1e-6)\n    axes[2].set(ylabel=symbol, title=f'{symbol} continuation schedule')\n    if case['channel'] == 'GAD':\n        for axis in axes[1:]:\n            legend = axis.get_legend()\n            if legend is not None:\n                for label in legend.get_texts():\n                    label.set_text(re.sub(r'\\bp\\b', 'gamma', label.get_text()))\n    for axis in axes:\n        axis.grid(alpha=0.18)\n    fig.savefig(path, dpi=140, metadata={'Software': None})\n    plt.close(fig)\n\n\n_live_job = None\n_live_started = None\n_live_last_status = 0.0\n_live_last_plot = 0.0\n_live_revision = 0\n_live_lines = []\n_live_status = {}\n\n\ndef write_progress_page(status):\n    def number(value):\n        return '\u2014' if value is None else f'{value:.10g}' if isinstance(value, float) else str(value)\n    labels = [('state', 'Status'), ('attempt', 'Attempt'), ('total_attempts', 'Scheduled attempts'),\n              ('case', 'Channel setting'), ('n', 'Channel uses n'), ('seed', 'Seed'),\n              ('phase', 'Optimizer'), ('epoch', 'Phase updates'), ('parameter_name', 'Continued parameter'),\n              ('p', 'Current parameter'), ('current_ci', 'Current model CI (bits)'),\n              ('best_ci', 'Best CI at current parameter (bits)'),\n              ('threshold_p', 'Highest saved parameter with positive CI'),\n              ('threshold_ci', 'CI of that saved state (bits)'), ('elapsed_minutes', 'Elapsed minutes')]\n    table = ''.join(f'<tr><th>{label}</th><td>{html.escape(number(status.get(key)))}</td></tr>' for key,label in labels)\n    summaries = ''.join(f'<h3>{channel}</h3><img loading=\"lazy\" src=\"{channel}_threshold_vs_n.png?v={_live_revision}\">'\n                        for channel in ('Depol','TwoPauli','IndepXZ','GAD')\n                        if (STUDY_ROOT/f'{channel}_threshold_vs_n.png').exists())\n    page = ('<!doctype html><meta charset=\"utf-8\"><meta http-equiv=\"refresh\" content=\"15\">'\n        '<title>Threshold optimization \u2014 live progress</title><style>'\n        'body{font:16px system-ui;max-width:1100px;margin:2em auto;padding:0 1em;color:#182434}'\n        'table{border-collapse:collapse}th,td{padding:.35em 1em;border-bottom:1px solid #ddd;text-align:left}'\n        'img{max-width:100%;height:auto}pre{padding:1em;background:#f3f6fa;overflow:auto}</style>'\n        '<h1>Threshold optimization \u2014 live progress</h1><p>Refreshes every 15 seconds. '\n        'Status is written about every 10 seconds; the current plot about every 30 seconds and at phase changes.</p>'\n        f'<table>{table}</table><h2>Current attempt</h2><img src=\"live_convergence.png?v={_live_revision}\">'\n        '<h2>Recent CI log</h2><pre>'+html.escape('\\n'.join(_live_lines))+'</pre>'\n        '<p><a href=\"training.log\">Full compact CI log</a> \u00b7 <a href=\"plots.html\">Completed run plots</a> \u00b7 '\n        '<a href=\"thresholds.csv\">Threshold table</a></p><h2>Thresholds versus n</h2>'+summaries+\n        '<p>Each threshold is an observed positive-CI lower bound; the saved-state margin is 1e-7 bits.</p>')\n    temporary = STUDY_ROOT/'progress.html.tmp'\n    temporary.write_text(page)\n    os.replace(temporary, STUDY_ROOT/'progress.html')\n\n\ndef publish_progress(optimizer, case, n, seed, records, winner, force=False):\n    global _live_last_status, _live_last_plot, _live_revision, _live_status\n    if _live_job is None:\n        return  # Unit checks and isolated helper calls never start a study monitor.\n    now = time.monotonic()\n    if not force and now-_live_last_status < LIVE_STATUS_SECONDS:\n        return\n    _live_last_status = now\n    _live_status = dict(state='running', **_live_job, case=case['key'], n=n, seed=seed,\n        phase=optimizer.optimConfig['optimizerType'], epoch=optimizer.epoch,\n        parameter_name='gamma' if case['channel']=='GAD' else 'p', p=float(optimizer.currentP),\n        current_ci=float(optimizer.currentValue), best_ci=float(optimizer.bestValue),\n        threshold_p=None if winner is None else winner['p'],\n        threshold_ci=None if winner is None else winner['ci'],\n        elapsed_minutes=(now-_live_started)/60)\n    line = (f\"[{_live_job['attempt']}/{_live_job['total_attempts']}] {case['key']} n={n} seed={seed} \"\n            f\"{_live_status['phase']} epoch={optimizer.epoch} {_live_status['parameter_name']}={optimizer.currentP:.10g} \"\n            f\"CI={optimizer.currentValue:.10g} bestCI={optimizer.bestValue:.10g} \"\n            f\"savedThreshold={_live_status['threshold_p']}\")\n    _live_lines.append(line)\n    del _live_lines[:-12]\n    with (STUDY_ROOT/'training.log').open('a') as log:\n        log.write(line+'\\n')\n    print(line, flush=True)\n    trace = STUDY_ROOT/case['key']/f'n{n}'/f'seed{seed}'/'trace.csv.gz'\n    save_trace(trace, records)\n    if force or now-_live_last_plot >= LIVE_PLOT_SECONDS:\n        temporary = STUDY_ROOT/'live_convergence.tmp.png'\n        plot_run(records, case, n, seed, temporary)\n        os.replace(temporary, STUDY_ROOT/'live_convergence.png')\n        _live_last_plot = time.monotonic()\n        _live_revision += 1\n    atomic_json(STUDY_ROOT/'progress.json', _live_status)\n    write_progress_page(_live_status)\n\n",
+  "objective": "# TODO rename as SCORE, think about purity penalty\ndef computeCI(model):\n    \"\"\"Apply the depolarizing channel to the model's state and compute CI.\"\"\"\n    psi_RA = model.getState()\n    kraus = getDepolKraus(model.problemConfig[\"p\"])\n    rho_RB = applyChannel_toPure(psi_RA, kraus, model.problemConfig[\"n\"])\n    return coherentInformation(rho_RB)",
+  "exports": "def save_best(directory, candidate):\n    directory.mkdir(parents=True, exist_ok=True)\n    temporary = directory / 'best.pt.tmp'\n    torch.save(candidate, temporary)\n    os.replace(temporary, directory / 'best.pt')\n    atomic_json(directory / 'best.json', {k: v for k, v in candidate.items() if k not in ('flat_parameters', 'nn_state')})\n\ndef consider(best, winner, directory, model, flat, p, ci, phase, epoch, seed, fingerprint):\n    at_target = STUDY_KIND == 'ci' and p >= model.problemConfig['target_p']\n    if not math.isfinite(ci) or (ci <= CI_MARGIN and (not at_target)) or (p, ci) <= rank(best):\n        return (best, winner)\n    config = deepcopy(model.problemConfig)\n    config['p'] = float(p)\n    candidate = dict(flat_parameters=flat.detach().cpu().clone(), problemConfig=config, parameter_names=list(model.parameterNames), parameter_shapes=[list(t.shape) for t in model.getParams()], p=float(p), ci=float(ci), phase=phase, epoch=int(epoch), seed=int(seed), at_target=at_target, fingerprint=fingerprint)\n    if rank(candidate) > rank(winner):\n        probe = Model(config)\n        probe.setParams(candidate['flat_parameters'])\n        with torch.no_grad():\n            verified = float(computeCI(probe))\n            state = probe.getState().detach().cpu().clone()\n        if not math.isfinite(verified) or abs(verified - ci) > 1e-08 or (verified <= CI_MARGIN and (not at_target)):\n            raise RuntimeError('Checkpoint CI failed independent reconstruction.')\n        candidate.update(ci=verified, nn_state=state)\n        save_best(directory, candidate)\n        winner = candidate\n    return (candidate, winner)\n\ndef plot_run(records, case, n, seed, path):\n    if not records:\n        return\n    positive = [r for r in records if r['best_objective'] > CI_MARGIN]\n    high = max(positive, key=lambda r: (r['p'], r['best_objective']), default=None)\n    at_target = [r for r in records if r['p'] >= case['cap']]\n    cap_best = max(at_target, key=lambda r: r['best_objective'], default=None)\n    fig, axes = plt.subplots(4, 1, figsize=(10, 12), constrained_layout=True, gridspec_kw={'height_ratios': [2, 1, 2, 2]})\n    for phase, color in (('Bee', '#0072B2'), ('Adam', '#D55E00')):\n        points = [r for r in records if r['phase'] == phase]\n        if points:\n            for axis in axes[:2]:\n                axis.plot([r['epoch'] for r in points], [r['best_objective'] for r in points], color=color, linewidth=1.1, label=phase)\n    for axis in axes[:2]:\n        axis.axhline(0, color='#283747', linewidth=0.7)\n        axis.axhline(POLICY['target_ci'], color='#777777', linewidth=0.7, linestyle=':')\n        axis.set_ylabel('Best CI (bits)')\n    axes[0].legend()\n    axes[1].set_ylim(-1e-05, 1e-05)\n    axes[1].set(title='CI near zero', xlabel='Completed weight updates')\n    draw_ci_vs_p(axes[2], records)\n    draw_p_vs_epoch(axes[3], [dict(r, best_objective=0.0 if r['best_objective'] <= CI_MARGIN else r['best_objective']) for r in records])\n    symbol = 'gamma' if case['channel'] == 'GAD' else 'p'\n    axes[2].set(xlabel=symbol, title=f'Best CI versus {symbol}')\n    axes[2].set_yscale('symlog', linthresh=1e-06)\n    axes[3].set(ylabel=symbol, title=f'{symbol} continuation schedule')\n    labels = [f\"{PROFILE_LABEL}; {case['key']}, n={n}, seed={seed}\"]\n    labels.append('No saved positive CI yet' if high is None else f\"Highest positive {symbol} = {high['p']:.10g}; CI there = {high['best_objective']:.9g} bits\")\n    if STUDY_KIND == 'ci':\n        labels.append(f\"Target {symbol} = {case['cap']:.10g}; best CI at target = \" + ('not reached' if cap_best is None else f\"{cap_best['best_objective']:.9g} bits\"))\n    fig.suptitle('\\n'.join(labels), fontsize=12, fontweight='bold')\n    if high is not None:\n        axes[3].plot(high['epoch'], high['p'], '*', color='#c07800', markersize=12)\n        axes[2].annotate(f\"{symbol}={high['p']:.8f}\\nCI={high['best_objective']:.6g}\", (high['p'], high['best_objective']), xytext=(-8, 18), textcoords='offset points', ha='right', fontsize=9, bbox=dict(facecolor='white', alpha=0.9, edgecolor='#c7d5e2'))\n    for axis in axes:\n        axis.grid(alpha=0.18)\n    fig.savefig(path, dpi=140, metadata={'Software': None})\n    plt.close(fig)",
+  "expected_sources": {
+    "models/nn_state.py": "887dfc7f5c332c608ab19729a771d31777632b96b43e017204ac3f2c775051cf",
+    "opt_results/requirements-threshold.txt": "0759ba096be6a0e108d7c782e56c169e2015724947d2fc9299064e0836ed013c",
+    "optimizer/adam_config.py": "44ebf6f77acd5a996062a8b6459b0b8d6c6db9f4032a25bd17890957f3d1f639",
+    "optimizer/adam_optimizer.py": "40166959b25d09ceff43b3b2b07e471fab7c4bdfbd32261015685303109e0b27",
+    "optimizer/bee_optimizer.py": "e148418a0729d5690b0e711b95df02d198c87ba195bc75faf37555ab6bda2e89",
+    "optimizer/continuation_plots.py": "f0d033aae993ab248583cf3a00700771514dff772ef0288109316f9943fb6ba4",
+    "optimizer/continuation_policy/grad_policy.py": "1bffb6c7ea0ed6b2abcb3c093e59e0564a1c9c03c8316b15ccb5d006c9564b43",
+    "optimizer/continuation_policy/policy.py": "1da32f967e034e45a4319bbc7552f47d1d2de5114d9ebda613209b44cd120637",
+    "optimizer/factory.py": "ddbfda9b7aeefe56321c3f762fdac062cdf7a830f7218c960f0952a4ea79049a",
+    "optimizer/optimizer.py": "f50d993970f9803845b42bcba4d3a4880ce1e18ee2beafd4405783154cb5dbf1",
+    "playground_continuation_cell": "120c73abede3f23b05595b7a4175805fea0c49486cd8945ccbcdb58da136c968",
+    "playground_objective_cell": "16d9e0e50b7715a692584018131474f40e31746deb6f39f44558fbabfa9be9ec",
+    "replay_entrypoint": "eb9bb7369f64b2d5528c10e7f0777be0a270f83919f9fe6a572d118c09710568",
+    "threshold_run.ipynb code": "d51440c7a7f97e24f396b8b872fcdb4c9c33efdb776d6cbe3ae13478840219a8",
+    "utils/algebra.py": "4b047dfc566128ef9530b9730a0302b8da3e6b3bbd92d526ac0aec2e500ba249",
+    "utils/channels.py": "abb8c18477e3c45056a761cc9bd3e5f97839143238d04791959a3747c84681c8",
+    "utils/entropies.py": "20cf9677e4bce779b4442b9bdbb6a459799c6489eaae58943d0cbe030a0f37a8"
+  },
+  "workers": 2,
+  "previous_cohort": "../exploration_balance",
+  "historical_results": [
+    {
+      "case": {
+        "cap": 0.065,
+        "channel": "Depol",
+        "key": "Depol",
+        "start": 0.063,
+        "step": 0.001
+      },
+      "elapsed_seconds": 936.294531708998,
+      "fingerprint": "98a35758e6f99c1611a94a5be1f12c2c9e99d22b62db7f92c07d57e7d270fdd1",
+      "initial_population_ci": -0.0011239916771175196,
+      "n": 5,
+      "phases": {
+        "Bee": {
+          "CI_evaluations": 115710,
+          "effective_growth_window": 2.8242953648100014e-09,
+          "epochs": 1000,
+          "final_ci": 1.0024024099664075e-06,
+          "final_p": 0.06345170735254504,
+          "mean_completed_window_wait": 12.512820512820513,
+          "p_gradient_evaluations": 1000,
+          "p_step_count": 78,
+          "stop_reason": "Playground fixed update count"
+        }
+      },
+      "pre_training_refresh": false,
+      "seed": 7,
+      "threshold_ci": 1.0024024099664075e-06,
+      "threshold_p": 0.06345170735254504,
+      "recorded_playground_p_approx": 0.0634517,
+      "delta_from_recorded_approx_p": 7.352545045025138e-09,
+      "reproduced_recorded_threshold_region": true,
+      "first_target_epoch": 127,
+      "optimizer_ci_calls_to_target": 14866,
+      "seconds_to_target": null,
+      "positive_active_fraction": null,
+      "optimizer_ci_calls": 116710,
+      "state": "complete",
+      "reused": true,
+      "profile": "baseline",
+      "profile_label": "Original: G30, local10/15, tolerance50",
+      "folder": "../playground_exact_replay/Depol/n5/seed7"
+    },
+    {
+      "candidates_per_update": 115,
+      "case": {
+        "cap": 0.065,
+        "channel": "Depol",
+        "key": "Depol",
+        "start": 0.063,
+        "step": 0.001
+      },
+      "elapsed_seconds": 907.6860222910036,
+      "final_positive_sites": 1,
+      "fingerprint": "35f9e788f1893c9181d98d52b2cecdeb6e7af78ded005e8b9cb1f472dd29137b",
+      "first_target_epoch": null,
+      "last_positive_active_epoch": 1000,
+      "n": 5,
+      "optimizer_ci_calls": 117169,
+      "optimizer_ci_calls_to_target": null,
+      "phases": {
+        "Bee": {
+          "CI_evaluations": 116169,
+          "effective_growth_window": 4.304672100000002e-09,
+          "epochs": 1000,
+          "final_ci": 1.0014851339334996e-06,
+          "final_p": 0.06337640663057383,
+          "mean_completed_window_wait": 7.713178294573644,
+          "p_gradient_evaluations": 1000,
+          "p_step_count": 129,
+          "stop_reason": "fixed update count"
+        }
+      },
+      "positive_active_fraction": 0.977,
+      "pre_training_refresh": false,
+      "profile": "baseline",
+      "profile_label": "Original: G30, local10/15, tolerance50",
+      "restarts_total": 0,
+      "seconds_to_target": null,
+      "seed": 17,
+      "target_p": 0.06345,
+      "threshold_ci": 1.0014851339334996e-06,
+      "threshold_p": 0.06337640663057383,
+      "warmup_epochs": 0,
+      "state": "complete",
+      "reused": false,
+      "folder": "../exploration_balance/baseline/Depol/n5/seed17"
+    },
+    {
+      "candidates_per_update": 115,
+      "case": {
+        "cap": 0.065,
+        "channel": "Depol",
+        "key": "Depol",
+        "start": 0.063,
+        "step": 0.001
+      },
+      "elapsed_seconds": 915.1093164580016,
+      "final_positive_sites": 1,
+      "fingerprint": "35f9e788f1893c9181d98d52b2cecdeb6e7af78ded005e8b9cb1f472dd29137b",
+      "first_target_epoch": 438,
+      "last_positive_active_epoch": 1000,
+      "n": 5,
+      "optimizer_ci_calls": 117457,
+      "optimizer_ci_calls_to_target": 51455,
+      "phases": {
+        "Bee": {
+          "CI_evaluations": 116457,
+          "effective_growth_window": 3.1381059609000013e-09,
+          "epochs": 1000,
+          "final_ci": 1.0004999695389927e-06,
+          "final_p": 0.06345160443809703,
+          "mean_completed_window_wait": 6.198757763975156,
+          "p_gradient_evaluations": 1000,
+          "p_step_count": 161,
+          "stop_reason": "fixed update count"
+        }
+      },
+      "positive_active_fraction": 0.898,
+      "pre_training_refresh": false,
+      "profile": "baseline",
+      "profile_label": "Original: G30, local10/15, tolerance50",
+      "restarts_total": 7,
+      "seconds_to_target": 399.54919200000586,
+      "seed": 29,
+      "target_p": 0.06345,
+      "threshold_ci": 1.0004999695389927e-06,
+      "threshold_p": 0.06345160443809703,
+      "warmup_epochs": 0,
+      "state": "complete",
+      "reused": false,
+      "folder": "../exploration_balance/baseline/Depol/n5/seed29"
+    },
+    {
+      "candidates_per_update": 90,
+      "case": {
+        "cap": 0.065,
+        "channel": "Depol",
+        "key": "Depol",
+        "start": 0.063,
+        "step": 0.001
+      },
+      "elapsed_seconds": 724.3227927500011,
+      "final_positive_sites": 1,
+      "fingerprint": "67ee16219b020eecd006595ddb875c9c39a296c2de79562438a07f096eaef894",
+      "first_target_epoch": 85,
+      "last_positive_active_epoch": 1000,
+      "n": 5,
+      "optimizer_ci_calls": 92457,
+      "optimizer_ci_calls_to_target": 7833,
+      "phases": {
+        "Bee": {
+          "CI_evaluations": 91457,
+          "effective_growth_window": 3.1381059609000013e-09,
+          "epochs": 1000,
+          "final_ci": 1.0006079014246438e-06,
+          "final_p": 0.06345130773555735,
+          "mean_completed_window_wait": 6.180124223602484,
+          "p_gradient_evaluations": 1000,
+          "p_step_count": 161,
+          "stop_reason": "fixed update count"
+        }
+      },
+      "positive_active_fraction": 0.985,
+      "pre_training_refresh": false,
+      "profile": "g40_t100",
+      "profile_label": "G40, local6/8, tolerance100",
+      "restarts_total": 0,
+      "seconds_to_target": 62.27778749999925,
+      "seed": 7,
+      "target_p": 0.06345,
+      "threshold_ci": 1.0006079014246438e-06,
+      "threshold_p": 0.06345130773555735,
+      "warmup_epochs": 0,
+      "state": "complete",
+      "reused": false,
+      "folder": "../exploration_balance/g40_t100/Depol/n5/seed7"
+    },
+    {
+      "candidates_per_update": 90,
+      "case": {
+        "cap": 0.065,
+        "channel": "Depol",
+        "key": "Depol",
+        "start": 0.063,
+        "step": 0.001
+      },
+      "elapsed_seconds": 719.3125355000011,
+      "final_positive_sites": 1,
+      "fingerprint": "67ee16219b020eecd006595ddb875c9c39a296c2de79562438a07f096eaef894",
+      "first_target_epoch": null,
+      "last_positive_active_epoch": 1000,
+      "n": 5,
+      "optimizer_ci_calls": 92565,
+      "optimizer_ci_calls_to_target": null,
+      "phases": {
+        "Bee": {
+          "CI_evaluations": 91565,
+          "effective_growth_window": 5.904900000000001e-09,
+          "epochs": 1000,
+          "final_ci": 9.999999992515995e-07,
+          "final_p": 0.06337628160134275,
+          "mean_completed_window_wait": 5.773255813953488,
+          "p_gradient_evaluations": 1000,
+          "p_step_count": 173,
+          "stop_reason": "fixed update count"
+        }
+      },
+      "positive_active_fraction": 0.927,
+      "pre_training_refresh": false,
+      "profile": "g40_t100",
+      "profile_label": "G40, local6/8, tolerance100",
+      "restarts_total": 0,
+      "seconds_to_target": null,
+      "seed": 17,
+      "target_p": 0.06345,
+      "threshold_ci": 9.999999992515995e-07,
+      "threshold_p": 0.06337628160134275,
+      "warmup_epochs": 0,
+      "state": "complete",
+      "reused": false,
+      "folder": "../exploration_balance/g40_t100/Depol/n5/seed17"
+    },
+    {
+      "candidates_per_update": 90,
+      "case": {
+        "cap": 0.065,
+        "channel": "Depol",
+        "key": "Depol",
+        "start": 0.063,
+        "step": 0.001
+      },
+      "elapsed_seconds": 713.9424260000014,
+      "final_positive_sites": 1,
+      "fingerprint": "67ee16219b020eecd006595ddb875c9c39a296c2de79562438a07f096eaef894",
+      "first_target_epoch": null,
+      "last_positive_active_epoch": 1000,
+      "n": 5,
+      "optimizer_ci_calls": 91368,
+      "optimizer_ci_calls_to_target": null,
+      "phases": {
+        "Bee": {
+          "CI_evaluations": 90368,
+          "effective_growth_window": 3.8742048900000014e-09,
+          "epochs": 1000,
+          "final_ci": 1.0021380032476657e-06,
+          "final_p": 0.06337647409928335,
+          "mean_completed_window_wait": 23.85,
+          "p_gradient_evaluations": 1000,
+          "p_step_count": 40,
+          "stop_reason": "fixed update count"
+        }
+      },
+      "positive_active_fraction": 0.847,
+      "pre_training_refresh": false,
+      "profile": "g40_t100",
+      "profile_label": "G40, local6/8, tolerance100",
+      "restarts_total": 4,
+      "seconds_to_target": null,
+      "seed": 29,
+      "target_p": 0.06345,
+      "threshold_ci": 1.0021380032476657e-06,
+      "threshold_p": 0.06337647409928335,
+      "warmup_epochs": 0,
+      "state": "complete",
+      "reused": false,
+      "folder": "../exploration_balance/g40_t100/Depol/n5/seed29"
+    }
+  ]
+}

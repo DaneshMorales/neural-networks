@@ -1,0 +1,14 @@
+{
+  "best_ci": 9.999999996956888e-07,
+  "case": "GAD_N0.1",
+  "current_ci": 9.999999996956888e-07,
+  "elapsed_minutes": 0.9186109402833001,
+  "epoch": 2000,
+  "family": "current_RBM",
+  "n": 3,
+  "p": 0.44021654981553354,
+  "seed": 155921,
+  "stage": "continuation",
+  "state": "target_not_reached",
+  "target_p": 0.44035
+}

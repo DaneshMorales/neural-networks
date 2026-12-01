@@ -1,0 +1,23 @@
+{
+  "state": "finished",
+  "phase": "complete",
+  "jobs": {
+    "g40_t100:7": "complete",
+    "g50_t100:7": "complete",
+    "g40_t200:7": "complete",
+    "g50_t200:7": "complete",
+    "baseline:17": "complete",
+    "g40_t100:17": "complete",
+    "g40_t100:29": "complete",
+    "baseline:29": "complete",
+    "g40_t200:17": "complete",
+    "g50_t100:17": "complete",
+    "g40_t200:29": "complete",
+    "g50_t100:29": "complete",
+    "g50_t200:17": "complete",
+    "g50_t200:29": "complete"
+  },
+  "errors": [],
+  "completed_attempts": 15,
+  "scheduled_attempts": 15
+}

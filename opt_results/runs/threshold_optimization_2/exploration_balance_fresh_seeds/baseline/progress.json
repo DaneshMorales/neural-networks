@@ -1,0 +1,17 @@
+{
+  "attempt": 5,
+  "best_ci": 9.999999996956888e-07,
+  "case": "Depol",
+  "current_ci": 9.999999996956888e-07,
+  "elapsed_minutes": 15.212293318049948,
+  "epoch": 1000,
+  "n": 5,
+  "p": 0.06337624224811968,
+  "parameter_name": "p",
+  "phase": "Bee",
+  "seed": 206369,
+  "state": "finished",
+  "threshold_ci": 9.999999996956888e-07,
+  "threshold_p": 0.06337624224811968,
+  "total_attempts": 5
+}

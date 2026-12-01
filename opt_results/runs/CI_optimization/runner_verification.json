@@ -1,0 +1,8 @@
+{
+  "cap_transition": true,
+  "fixed_p_budgets": true,
+  "independent_checkpoints": true,
+  "target_not_reached": true,
+  "reproducible_traces_and_states": true,
+  "plot_visual_review": true
+}

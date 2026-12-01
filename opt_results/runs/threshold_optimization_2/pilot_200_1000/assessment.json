@@ -1,0 +1,17 @@
+{
+  "channel": "Depol",
+  "n": 5,
+  "seed": 7,
+  "bee_updates": 200,
+  "adam_updates": 1000,
+  "bee_final_p": 0.06329032640602138,
+  "bee_final_ci": 2.5571031208038164e-06,
+  "final_p": 0.06337387030846364,
+  "final_ci": 1.0000000010279564e-06,
+  "previous_three_seed_best_p": 0.06283956680123605,
+  "playground_saved_p_approx": 0.0634517,
+  "elapsed_minutes": 3.889458137499969,
+  "best_checkpoint_bytes": 4135,
+  "trace_bytes": 40823,
+  "full_sweep_started": false
+}

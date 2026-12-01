@@ -1,0 +1,19 @@
+{
+  "state": "finished",
+  "phase": "complete",
+  "jobs": {
+    "baseline:104729": "complete",
+    "g40_t100:104729": "complete",
+    "g40_t100:130363": "complete",
+    "baseline:130363": "complete",
+    "g40_t100:155921": "complete",
+    "baseline:155921": "complete",
+    "g40_t100:181081": "complete",
+    "baseline:181081": "complete",
+    "g40_t100:206369": "complete",
+    "baseline:206369": "complete"
+  },
+  "errors": [],
+  "completed_attempts": 10,
+  "scheduled_attempts": 10
+}

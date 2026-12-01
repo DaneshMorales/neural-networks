@@ -1,0 +1,12 @@
+[2/6] GAD_N0.5 n=1 seed=130363 Bee epoch=1 gamma=0.371 CI=0.01153008379 bestCI=0.01153008379 savedThreshold=0.371
+[2/6] GAD_N0.5 n=1 seed=130363 Bee epoch=230 gamma=0.388 CI=0.007138135445 bestCI=0.007138135445 savedThreshold=0.388
+[2/6] GAD_N0.5 n=1 seed=130363 Bee epoch=474 gamma=0.389 CI=0.005200128373 bestCI=0.005200128373 savedThreshold=0.389
+[2/6] GAD_N0.5 n=1 seed=130363 Bee epoch=718 gamma=0.389 CI=0.005199887906 bestCI=0.005200128373 savedThreshold=0.389
+[2/6] GAD_N0.5 n=1 seed=130363 Bee epoch=960 gamma=0.389 CI=0.005200128373 bestCI=0.005200128373 savedThreshold=0.389
+[2/6] GAD_N0.5 n=1 seed=130363 Bee epoch=1205 gamma=0.389 CI=0.005199888155 bestCI=0.005200128373 savedThreshold=0.389
+[2/6] GAD_N0.5 n=1 seed=130363 Bee epoch=1449 gamma=0.389 CI=0.00519988824 bestCI=0.005200128373 savedThreshold=0.389
+[2/6] GAD_N0.5 n=1 seed=130363 Bee epoch=1691 gamma=0.389 CI=0.005199888318 bestCI=0.005200128373 savedThreshold=0.389
+[2/6] GAD_N0.5 n=1 seed=130363 Bee epoch=1911 gamma=0.389 CI=0.005199888383 bestCI=0.005200128373 savedThreshold=0.389
+[2/6] GAD_N0.5 n=1 seed=130363 Bee epoch=2000 gamma=0.389 CI=0.005199888407 bestCI=0.005200128373 savedThreshold=0.389
+[2/6] GAD_N0.5 n=1 seed=130363 Adam epoch=1 gamma=0.389 CI=0.005200078225 bestCI=0.005200128373 savedThreshold=0.389
+[2/6] GAD_N0.5 n=1 seed=130363 Adam epoch=1000 gamma=0.389 CI=0.005200128373 bestCI=0.005200128373 savedThreshold=0.389

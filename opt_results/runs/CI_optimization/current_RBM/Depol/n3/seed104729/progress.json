@@ -1,0 +1,14 @@
+{
+  "best_ci": 0.0031789992193442806,
+  "case": "Depol",
+  "current_ci": 0.0031789992193442806,
+  "elapsed_minutes": 0.9303765631998734,
+  "epoch": 1000,
+  "family": "current_RBM",
+  "n": 3,
+  "p": 0.063075,
+  "seed": 104729,
+  "stage": "Adam",
+  "state": "finished",
+  "target_p": 0.063075
+}

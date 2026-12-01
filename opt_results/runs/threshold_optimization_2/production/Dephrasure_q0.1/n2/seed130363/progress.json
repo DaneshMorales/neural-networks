@@ -1,0 +1,17 @@
+{
+  "attempt": 2,
+  "best_ci": 1.0000002902410543e-06,
+  "case": "Dephrasure_q0.1",
+  "current_ci": 1.0000002766963334e-06,
+  "elapsed_minutes": 0.8339770993166894,
+  "epoch": 1000,
+  "n": 2,
+  "p": 0.32747519856961843,
+  "parameter_name": "p",
+  "phase": "Adam",
+  "seed": 130363,
+  "state": "finished",
+  "threshold_ci": 1.0000002902410543e-06,
+  "threshold_p": 0.32747519856961843,
+  "total_attempts": 6
+}

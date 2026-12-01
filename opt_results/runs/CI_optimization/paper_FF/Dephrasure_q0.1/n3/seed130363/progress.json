@@ -1,0 +1,16 @@
+{
+  "best_ci": 0.0002798309432650026,
+  "case": "Dephrasure_q0.1",
+  "current_ci": 0.0001700533595792031,
+  "elapsed_minutes": 6.29820335346667,
+  "epoch": 2091,
+  "error_type": "FloatingPointError",
+  "family": "paper_FF",
+  "message": "objective produced nonfinite parameter gradients.",
+  "n": 3,
+  "p": 0.32,
+  "seed": 130363,
+  "stage": "fixed_p_Bee",
+  "state": "failed",
+  "target_p": 0.32
+}

@@ -1,0 +1,15 @@
+continuation epoch=1 p=0.156 CI=0.0002557425892 bestCI=0.0002557425892
+continuation epoch=55 p=0.16 CI=4.292699515e-05 bestCI=4.292699515e-05
+fixed_p_Bee epoch=56 p=0.16 CI=4.292699515e-05 bestCI=4.292699515e-05
+fixed_p_Bee epoch=290 p=0.16 CI=4.292989284e-05 bestCI=4.292989284e-05
+fixed_p_Bee epoch=526 p=0.16 CI=4.292989284e-05 bestCI=4.292989284e-05
+fixed_p_Bee epoch=764 p=0.16 CI=4.292989284e-05 bestCI=4.292989284e-05
+fixed_p_Bee epoch=1000 p=0.16 CI=4.292989284e-05 bestCI=4.292989285e-05
+fixed_p_Bee epoch=1234 p=0.16 CI=4.292989284e-05 bestCI=4.292989285e-05
+fixed_p_Bee epoch=1467 p=0.16 CI=4.292989284e-05 bestCI=4.292989285e-05
+fixed_p_Bee epoch=1700 p=0.16 CI=4.292989284e-05 bestCI=4.292989285e-05
+fixed_p_Bee epoch=1933 p=0.16 CI=4.292989284e-05 bestCI=4.292989285e-05
+fixed_p_Bee epoch=2055 p=0.16 CI=4.292989283e-05 bestCI=4.292989285e-05
+Adam epoch=1 p=0.16 CI=-0.005904848509 bestCI=4.292989285e-05
+Adam epoch=1000 p=0.16 CI=0 bestCI=4.292989285e-05
+Adam epoch=1000 p=0.16 CI=0 bestCI=4.292989285e-05

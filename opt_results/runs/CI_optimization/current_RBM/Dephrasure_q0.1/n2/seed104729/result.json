@@ -1,0 +1,20 @@
+{
+  "adam_updates": 1000,
+  "case": "Dephrasure_q0.1",
+  "channel": "Dephrasure",
+  "ci_at_target": 0.000194690205269632,
+  "ci_per_use": 9.7345102634816e-05,
+  "continuation_updates": 5,
+  "elapsed_seconds": 40.08811000001151,
+  "family": "current_RBM",
+  "final_ci": 0.000194690205269632,
+  "final_p": 0.32,
+  "fingerprint": "4983ee1b2c7f0aacd97b6fd26837bb59129fa8b0060163c8a78d63ddda2d0005",
+  "fixed_p_bee_updates": 2000,
+  "n": 2,
+  "paper_ci_per_use": 9.9204e-05,
+  "seed": 104729,
+  "state": "finished",
+  "target_p": 0.32,
+  "target_reached": true
+}

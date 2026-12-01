@@ -1,0 +1,369 @@
+{
+  "checkpoint_semantics": "highest positive-CI parameter",
+  "configuration": {
+    "adam": {
+      "amsgrad": true,
+      "backprop_through_updates": false,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "lr": 0.001,
+      "optimizerType": "Adam",
+      "weight_decay": 0.0
+    },
+    "bee": {
+      "init_spread": 2.0,
+      "initial_ngh": 0.2,
+      "max_param_value": 20.0,
+      "min_param_value": -20.0,
+      "n_elite_sites": 1,
+      "n_foragers_elite": 8,
+      "n_foragers_site": 6,
+      "n_scouts": 40,
+      "n_sites": 8,
+      "optimizerType": "Bee",
+      "shrink_factor": 0.05,
+      "stagnation_limit": 100
+    },
+    "cases": [
+      {
+        "cap": 0.065,
+        "channel": "Depol",
+        "key": "Depol",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.063,
+        "step": 0.001
+      },
+      {
+        "cap": 0.5,
+        "channel": "TwoPauli",
+        "key": "TwoPauli",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.113,
+        "step": 0.001
+      },
+      {
+        "cap": 0.5,
+        "channel": "IndepXZ",
+        "key": "IndepXZ",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.11,
+        "step": 0.001
+      },
+      {
+        "N": 0.0,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.0",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.37,
+        "step": 0.001
+      },
+      {
+        "N": 0.1,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.1",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.37,
+        "step": 0.001
+      },
+      {
+        "N": 0.2,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.2",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.37,
+        "step": 0.001
+      },
+      {
+        "N": 0.3,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.3",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.37,
+        "step": 0.001
+      },
+      {
+        "N": 0.4,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.4",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.37,
+        "step": 0.001
+      },
+      {
+        "N": 0.5,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.5",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.37,
+        "step": 0.001
+      },
+      {
+        "N": 0.6,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.6",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.37,
+        "step": 0.001
+      },
+      {
+        "N": 0.7,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.7",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.37,
+        "step": 0.001
+      },
+      {
+        "N": 0.8,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.8",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.37,
+        "step": 0.001
+      },
+      {
+        "N": 0.9,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N0.9",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.37,
+        "step": 0.001
+      },
+      {
+        "N": 1.0,
+        "cap": 0.999,
+        "channel": "GAD",
+        "key": "GAD_N1.0",
+        "n_values": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "start": 0.37,
+        "step": 0.001
+      },
+      {
+        "cap": 0.5,
+        "channel": "Dephrasure",
+        "key": "Dephrasure_q0.1",
+        "n_values": [
+          2,
+          3,
+          4
+        ],
+        "q": 0.1,
+        "start": 0.315,
+        "step": 0.001
+      },
+      {
+        "cap": 0.5,
+        "channel": "Dephrasure",
+        "key": "Dephrasure_q0.2",
+        "n_values": [
+          2,
+          3,
+          4
+        ],
+        "q": 0.2,
+        "start": 0.235,
+        "step": 0.001
+      },
+      {
+        "cap": 0.5,
+        "channel": "Dephrasure",
+        "key": "Dephrasure_q0.3",
+        "n_values": [
+          2,
+          3,
+          4
+        ],
+        "q": 0.3,
+        "start": 0.155,
+        "step": 0.001
+      },
+      {
+        "cap": 0.5,
+        "channel": "Dephrasure",
+        "key": "Dephrasure_q0.4",
+        "n_values": [
+          2,
+          3,
+          4
+        ],
+        "q": 0.4,
+        "start": 0.075,
+        "step": 0.001
+      }
+    ],
+    "ci_margin": 1e-07,
+    "live_plot_seconds": 30,
+    "live_status_seconds": 5,
+    "n_range": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "policy": {
+      "decay_patience": 50,
+      "dynamic_window_decay": true,
+      "growth_threshold": 1e-08,
+      "min_ci": 1e-08,
+      "min_growth_threshold": null,
+      "target_ci": 1e-06,
+      "window_decay": 0.9
+    },
+    "problem": {
+      "basisType": "raw",
+      "dA": 2,
+      "dR": 2,
+      "encoding": "d-ary",
+      "m": 1,
+      "modelSpec": {
+        "nh": 12
+      },
+      "modelType": "RBM"
+    },
+    "rules": {
+      "adam_updates": 1000,
+      "bee_max_updates": 2000,
+      "extra_seeds": [
+        181081,
+        206369,
+        7
+      ],
+      "initial_seeds": [
+        104729,
+        130363,
+        155921
+      ],
+      "retry_policy": "After the initial seeds, add three seeds once if no positive CI or best p is below the recorded reference by more than tolerance. No early stopping.",
+      "retry_tolerance": 2e-06
+    },
+    "runner_revision": 2,
+    "seeds": [
+      104729,
+      130363,
+      155921,
+      181081,
+      206369,
+      7
+    ],
+    "sources": {
+      "models/nn_state.py": "887dfc7f5c332c608ab19729a771d31777632b96b43e017204ac3f2c775051cf",
+      "opt_results/requirements-threshold.txt": "0759ba096be6a0e108d7c782e56c169e2015724947d2fc9299064e0836ed013c",
+      "optimizer/adam_config.py": "44ebf6f77acd5a996062a8b6459b0b8d6c6db9f4032a25bd17890957f3d1f639",
+      "optimizer/adam_optimizer.py": "40166959b25d09ceff43b3b2b07e471fab7c4bdfbd32261015685303109e0b27",
+      "optimizer/bee_optimizer.py": "e148418a0729d5690b0e711b95df02d198c87ba195bc75faf37555ab6bda2e89",
+      "optimizer/continuation_plots.py": "f0d033aae993ab248583cf3a00700771514dff772ef0288109316f9943fb6ba4",
+      "optimizer/continuation_policy/grad_policy.py": "1bffb6c7ea0ed6b2abcb3c093e59e0564a1c9c03c8316b15ccb5d006c9564b43",
+      "optimizer/continuation_policy/policy.py": "1da32f967e034e45a4319bbc7552f47d1d2de5114d9ebda613209b44cd120637",
+      "optimizer/factory.py": "ddbfda9b7aeefe56321c3f762fdac062cdf7a830f7218c960f0952a4ea79049a",
+      "optimizer/optimizer.py": "f50d993970f9803845b42bcba4d3a4880ce1e18ee2beafd4405783154cb5dbf1",
+      "production_snapshot": "d3baf4f54e9613f2e10d1bcb29d74d8cc06605b33114da64cddc54533a175691",
+      "production_worker": "9e45f4046fd24fadff37ebd29a24034e9954926d06a1b179fdc37a6c8a988a48",
+      "threshold_run.ipynb code": "d51440c7a7f97e24f396b8b872fcdb4c9c33efdb776d6cbe3ae13478840219a8",
+      "utils/algebra.py": "4b047dfc566128ef9530b9730a0302b8da3e6b3bbd92d526ac0aec2e500ba249",
+      "utils/channels.py": "ad5fca3fdf395f6501bf0a64a54e5e8f94dc4026e55fd41ddc7abfa1503da0d0",
+      "utils/entropies.py": "20cf9677e4bce779b4442b9bdbb6a459799c6489eaae58943d0cbe030a0f37a8"
+    },
+    "study_kind": "threshold",
+    "summary_every": 5,
+    "threads": 1,
+    "warmup_epochs": 0
+  },
+  "fingerprint": "1f90dba1765f20736027054fb151c2c1a79456a5d7238b4b29bedd54855e897a"
+}

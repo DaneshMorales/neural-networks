@@ -1,0 +1,14 @@
+{
+  "best_ci": 0.0002917779388045272,
+  "case": "Dephrasure_q0.1",
+  "current_ci": 0.0002917779388045272,
+  "elapsed_minutes": 1.3896158486168133,
+  "epoch": 1000,
+  "family": "current_RBM",
+  "n": 3,
+  "p": 0.32,
+  "seed": 130363,
+  "stage": "Adam",
+  "state": "finished",
+  "target_p": 0.32
+}

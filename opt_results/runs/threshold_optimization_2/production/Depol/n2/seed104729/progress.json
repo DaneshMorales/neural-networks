@@ -1,0 +1,17 @@
+{
+  "attempt": 1,
+  "best_ci": 1.0018528646682512e-06,
+  "case": "Depol",
+  "current_ci": 1.0018528646682512e-06,
+  "elapsed_minutes": 0.7628701034666544,
+  "epoch": 1000,
+  "n": 2,
+  "p": 0.06309645065200631,
+  "parameter_name": "p",
+  "phase": "Adam",
+  "seed": 104729,
+  "state": "finished",
+  "threshold_ci": 1.0018528646682512e-06,
+  "threshold_p": 0.06309645065200631,
+  "total_attempts": 6
+}

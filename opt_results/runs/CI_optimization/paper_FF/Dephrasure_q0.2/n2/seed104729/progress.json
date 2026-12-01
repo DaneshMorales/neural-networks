@@ -1,0 +1,14 @@
+{
+  "best_ci": 1.3689384149140338e-05,
+  "case": "Dephrasure_q0.2",
+  "current_ci": 1.368938413714993e-05,
+  "elapsed_minutes": 0.7746905673666333,
+  "epoch": 1000,
+  "family": "paper_FF",
+  "n": 2,
+  "p": 0.24,
+  "seed": 104729,
+  "stage": "Adam",
+  "state": "finished",
+  "target_p": 0.24
+}

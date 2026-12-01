@@ -1,0 +1,17 @@
+{
+  "attempt": 3,
+  "best_ci": 1.0002768657813021e-06,
+  "case": "GAD_N0.1",
+  "current_ci": 1.0002768657813021e-06,
+  "elapsed_minutes": 25.221450824316708,
+  "epoch": 1000,
+  "n": 5,
+  "p": 0.4402173730221482,
+  "parameter_name": "gamma",
+  "phase": "Adam",
+  "seed": 155921,
+  "state": "finished",
+  "threshold_ci": 1.0002768657813021e-06,
+  "threshold_p": 0.4402173730221482,
+  "total_attempts": 6
+}
