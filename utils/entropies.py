@@ -40,16 +40,14 @@ def coherentInformation(rho_RB : torch.Tensor) -> torch.Tensor:
     return vonNeumannEntropy(rho_B) - vonNeumannEntropy(rho_RB2)
 
 
-def ci_rate(psi_RA: torch.Tensor, kraus: torch.Tensor, n_qubits_sys: int | None = None) -> torch.Tensor:
+def ci_rate(psi_RA: torch.Tensor, kraus: torch.Tensor) -> torch.Tensor:
     """Compute coherent information per channel use.
 
     Args:
-        psi_RA: Normalized state with reference rows and 2**n system columns.
-        kraus: Single-use qubit channel operators of shape [k, 2, 2].
-        n_qubits_sys: Optional count for compatibility with existing callers.
-            When supplied, it must match the count inferred from the system width.
+        psi_RA: Normalized quantum pure state [2**m, 2**n]
+        kraus: Single qubit Kraus operators of shape [k, 2, 2].
     Returns:
-        A scalar tensor equal to (S(B) - S(RB)) / n.
+        A scalar equal to (S(B) - S(RB)) / n.
     """
 
     system_dim = psi_RA.shape[1] ## Extract 2**n
