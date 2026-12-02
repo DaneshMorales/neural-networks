@@ -1,15 +1,10 @@
 # Generated runs stay local. Track the compact results used in the report.
 /training_results/*
-!/training_results/FF_Results_Summary.md
-!/training_results/FF_Results_Summary.tex
-!/training_results/FF_Results_Summary.pdf
 !/training_results/FF_Seed_Statistics.csv
 !/training_results/FF_Depol_GAD_comparison.csv
 !/training_results/FF_Followup_comparison.csv
 !/training_results/FF_Best_Rate_By_Epoch.csv.gz
 
-!/training_results/FF_Depol_Encoding_Heatmap.md
-!/training_results/FF_Depol_Encoding_Heatmap.png
 !/training_results/FF_Depol_Encoding_comparison.csv
 !/training_results/FF_Depol_Encoding_seeds.csv
 !/training_results/FF_Depol_Encoding_epochs.csv.gz
