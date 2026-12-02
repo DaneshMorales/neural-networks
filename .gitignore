@@ -1,0 +1,20 @@
+# Generated runs stay local. Track the compact results used in the report.
+/training_results/*
+!/training_results/FF_Results_Summary.md
+!/training_results/FF_Results_Summary.tex
+!/training_results/FF_Results_Summary.pdf
+!/training_results/FF_Seed_Statistics.csv
+!/training_results/FF_Depol_GAD_comparison.csv
+!/training_results/FF_Followup_comparison.csv
+!/training_results/FF_Best_Rate_By_Epoch.csv.gz
+
+/garbage/
+/tuning_logs/
+/opt_results/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.pytest_cache/
+.venv/
+.vscode/

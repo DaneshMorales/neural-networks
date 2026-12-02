@@ -1,0 +1,6 @@
+torch==2.0.1
+numpy==1.26.4
+qucumber==1.3.3
+tqdm==4.70.1
+matplotlib==3.11.2
+ipykernel==7.4.0
