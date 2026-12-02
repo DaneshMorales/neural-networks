@@ -1,6 +1,8 @@
 # Quantum codes from feed-forward neural networks
 
-AMATH 649 final project, Fall 2026. The experiment notebooks train feed-forward neural states to maximize coherent information per use of the depolarizing and generalized amplitude-damping channels. Across 21,439 saved runs, the experiments measured both the best code found and how often a random seed recovered it. [Results summary](training_results/FF_Results_Summary.md) · [Full report (PDF)](training_results/FF_Results_Summary.pdf)
+AMATH 649 final project, Fall 2026. The experiment notebooks train feed-forward neural states to maximize coherent information per use of the depolarizing and generalized amplitude-damping channels. Across the initial 21,439 saved runs, the experiments measured both the best code found and how often a random seed recovered it. [Results summary](training_results/FF_Results_Summary.md) · [Full report (PDF)](training_results/FF_Results_Summary.pdf)
+
+The completed Depol encoding comparison adds 200 random-seed runs, bringing the total to **21,639**. It includes success counts for all 16 combinations of encoding, readout, and block length. [Completed heatmap and sweep statistics](training_results/FF_Depol_Encoding_Heatmap.md) · [Additional epoch curves](training_results/FF_Depol_Encoding_epochs.csv.gz)
 
 ## Reproduce a result
 
@@ -13,6 +15,7 @@ AMATH 649 final project, Fall 2026. The experiment notebooks train feed-forward 
 | [Course notebook](AMATH_649_Final_Project.ipynb) | Quantum-channel definitions and the project introduction |
 | [Depolarizing and GAD experiments](FF_Depol_GAD_Experiments.ipynb) | Main sweeps over network sizes, encodings, readouts, and optimizers |
 | [Fresh-seed comparisons](FF_Followup_Experiments.ipynb) | Seeds 21–40 for five-use GAD and six-use depolarizing noise |
+| [Depolarizing encoding comparisons](FF_Depol_Encoding_Experiments.ipynb) | Seven additional sweeps with their measured hit rates and verified codewords |
 
 ## Read the saved data
 

@@ -38,3 +38,7 @@ At **N = 0.2**, the follow-up compared symmetric and raw 12×12 networks on seed
 The earlier runs contributed 521 saved runs, the main comparison 20,838, and the fresh-seed comparison 80. The 582 listed sweeps include four partial sweeps and one unstarted sweep. Repeated seed numbers in separate sweeps stay separate. The totals exclude 94 index entries without a matching saved run.
 
 The CSV lists each sweep’s minimum, quartiles, median, mean, maximum, sample standard deviation, target hits, winning seed and epoch, and path to its saved summary. All results and benchmark values in this summary come from `training_results`. [Full statistics (CSV)](FF_Seed_Statistics.csv) · [Report (PDF)](FF_Results_Summary.pdf) · [LaTeX source](FF_Results_Summary.tex)
+
+## Depolarizing encoding comparison
+
+A further 200 random-seed runs fill the seven previously untested encoding and readout combinations at three through six uses. The combined dataset has 21,639 saved runs. The table reports target hits and the winning configuration for every cell. [Completed heatmap and sweep statistics](FF_Depol_Encoding_Heatmap.md) · [Reproducible notebook](../FF_Depol_Encoding_Experiments.ipynb)
