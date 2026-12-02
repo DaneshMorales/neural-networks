@@ -2,7 +2,7 @@
 
 AMATH 649 final project, Fall 2026. The experiment notebooks train feed-forward neural states to maximize coherent information per use of the depolarizing and generalized amplitude-damping channels. Across the initial 21,439 saved runs, the experiments measured both the best code found and how often a random seed recovered it. [Sweep statistics](training_results/FF_Seed_Statistics.csv)
 
-The completed Depol encoding comparison adds 200 random-seed runs, bringing the total to **21,639**. Together the sweeps cover all 16 combinations of encoding, readout, and block length. [Seven additional sweeps](training_results/FF_Depol_Encoding_comparison.csv) · [Per-seed results](training_results/FF_Depol_Encoding_seeds.csv) · [Additional epoch curves](training_results/FF_Depol_Encoding_epochs.csv.gz)
+The completed Depol encoding comparison adds 200 random-seed runs, bringing the total to **21,639**. Together the sweeps cover all 16 combinations of encoding, readout, and block length. [Seven additional sweeps](training_results/FF_Depol_Encoding_comparison.csv) · [Per-seed results](training_results/FF_Depol_Encoding_seeds.csv) · [Additional epoch curves](training_results/FF_Depol_Encoding_epochs.csv)
 
 ## Reproduce a result
 
@@ -21,7 +21,7 @@ The completed Depol encoding comparison adds 200 random-seed runs, bringing the 
 
 The statistics CSV has one row per sweep. It records the architecture and hyperparameters, minimum, quartiles, median, mean, maximum, sample standard deviation, target hits, and winning seed and epoch. Rates are in bits per channel use. The path to a winning checkpoint or run summary refers to the full local archive. [Sweep statistics](training_results/FF_Seed_Statistics.csv)
 
-To plot a convergence curve, select a `sweep_id` and `seed` in the compressed epoch CSV. The `sweep_id` matches `id` in the statistics CSV. The file records epoch zero, every increase in the best-so-far rate, and the final epoch. Plot `best_rate_bits_per_use` against `epoch` as a step curve and hold each value until the next recorded epoch. This reconstructs all 3,387,689 saved best-so-far epoch observations across the 21,439 runs. [Epoch curves (gzip CSV)](training_results/FF_Best_Rate_By_Epoch.csv.gz)
+To plot a convergence curve, select a `sweep_id` and `seed` in the epoch CSV. The `sweep_id` matches `id` in the statistics CSV. The file records epoch zero, every increase in the best-so-far rate, and the final epoch. Plot `best_rate_bits_per_use` against `epoch` as a step curve and hold each value until the next recorded epoch. This reconstructs all 3,387,689 saved best-so-far epoch observations across the 21,439 runs. [Epoch curves (CSV)](training_results/FF_Best_Rate_By_Epoch.csv)
 
 The comparison files include the benchmark values used for the paper comparisons. [Main comparison](training_results/FF_Depol_GAD_comparison.csv) · [Follow-up comparison](training_results/FF_Followup_comparison.csv)
 
