@@ -435,19 +435,6 @@ class PSOOptimizer(Optimizer):
         self.pso.best_known_global_param_groups = global_groups
         self.pso.best_known_global_loss_value = -best_value
 
-    def _pack_parameters(self):
-        """Copy the live weights to one flat Torch vector, retaining no graph."""
-        return torch.cat([parameter.detach().reshape(-1) for parameter in self.parameters])
-
-    def _check_parameter_references(self):
-        """Reject external replacement/reordering or shape/dtype/device changes."""
-        current = list(self.model.getParams())
-        if (len(current) != len(self.parameters)
-                or any(a is not b or tuple(a.shape) != info['shape'] or a.dtype != self.dtype
-                       or a.device != self.device
-                       for a, b, info in zip(current, self.parameters, self.parameterInfo))):
-            raise RuntimeError('Model parameter structure changed; rebuild PSOOptimizer.')
-
     def _p_snapshot(self):
         """Copy configured p as scalar/tuple/None before continuation can change it."""
         value = getattr(self.model, 'problemConfig', {}).get('p')
@@ -458,40 +445,6 @@ class PSOOptimizer(Optimizer):
             return tuple(float(item.detach()) if isinstance(item, torch.Tensor)
                          else float(item) for item in value)
         return None if value is None else float(value)
-
-    @staticmethod
-    def _parameter_layout(model, parameters):
-        """Describe getParams() order using tensor names/shapes and flat ranges."""
-        names = getattr(model, 'parameterNames', None)
-        if names is None:
-            module = getattr(model, 'model', model)
-            named = ({id(p): name for name, p in module.named_parameters()}
-                     if isinstance(module, torch.nn.Module) else {})
-            names = [named.get(id(p), f'parameter_{i}') for i, p in enumerate(parameters)]
-        if len(names) != len(parameters):
-            raise ValueError('parameterNames must match getParams() order and count.')
-        result, start = [], 0
-        for name, parameter in zip(names, parameters):
-            stop = start + parameter.numel()
-            result.append(dict(name=name, shape=tuple(parameter.shape), start=start, stop=stop))
-            start = stop
-        return result
-
-    @staticmethod
-    def _validate_parameters(parameters):
-        """Require nonempty unique finite real leaf tensors with one dtype/device."""
-        if not parameters or len({id(p) for p in parameters}) != len(parameters):
-            raise ValueError('PSO requires nonempty, unique parameter references.')
-        for parameter in parameters:
-            if (not isinstance(parameter, torch.Tensor) or not parameter.is_floating_point()
-                    or parameter.layout != torch.strided or not parameter.is_leaf):
-                raise TypeError('PSO parameters must be real floating, strided leaf tensors.')
-            if parameter.numel() == 0 or not torch.isfinite(parameter).all():
-                raise ValueError('PSO parameter tensors must be nonempty and finite.')
-            if parameter.device.type not in ('cpu', 'cuda'):
-                raise ValueError('PSO currently supports CPU and CUDA parameter tensors.')
-            if parameter.dtype != parameters[0].dtype or parameter.device != parameters[0].device:
-                raise ValueError('PSO parameters must share dtype and device.')
 
     @classmethod
     def _validate_config(cls, config):

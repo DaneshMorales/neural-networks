@@ -637,8 +637,11 @@ class BeePlotter(GraphingPolicy):
         return low-padding, high+padding
 
     def _site_color(self, site_id):
-        """Stable identity color shared by main trajectories and candle panels."""
+        """Use stable site colors; gray marks unretained initial scouts (ID -1)."""
         if site_id not in self.siteColors:
+            if site_id < 0:
+                self.siteColors[site_id] = (.5, .5, .5)
+                return self.siteColors[site_id]
             from colorsys import hsv_to_rgb
             # A golden-angle hue avoids exact palette repeats after ten births.
             hue = (.58 + site_id * .618033988749895) % 1

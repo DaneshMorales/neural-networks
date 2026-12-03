@@ -5,6 +5,8 @@ import unittest
 from unittest.mock import MagicMock, patch
 
 import matplotlib.pyplot as plt
+from bees_algorithm.algorithm import Sampler
+import numpy as np
 import torch
 
 from optimizer import BeePlotter, generateOptimizer
@@ -159,7 +161,7 @@ class BeePlotterTests(unittest.TestCase):
         latest = plotter._latest_rows()
         scatter = next(c for c in plotter.axes['ci'].collections if c.get_label() == '_candidate_points')
         self.assertEqual(optimizer.totalEvaluations, calls)
-        self.assertEqual(latest[0]['candidate_site_ids'].numel(), 3)
+        self.assertEqual(latest[0]['candidate_site_ids'].numel(), 10)
         raw = optimizer.refreshHistory[-1]['evaluations']
         mask = torch.tensor([kind != 'incumbent' for kind in raw['kinds']])
         torch.testing.assert_close(latest[-1]['candidate_site_ids'], raw['site_ids'][mask])
@@ -211,8 +213,8 @@ class BeePlotterTests(unittest.TestCase):
         plotter = BeePlotter(update_every=1, candle_every=1, display=False)
         optimizer = self.make(plotter, n_sites=1, n_elite_sites=0, n_foragers_site=1,
                               n_scouts=1, initial_ngh=0, min_param_value=-1, max_param_value=1)
-        with patch.object(optimizer, '_random', side_effect=[torch.tensor([[.5]], dtype=torch.float64),
-                                                             torch.tensor([[.9]], dtype=torch.float64)]):
+        optimizer.refreshObjective()
+        with patch.object(Sampler, 'sample', side_effect=[np.array([[.3]]), np.array([[.8]])]):
             optimizer.step()
         self.assertEqual(optimizer.siteIds.tolist(), [1])
         self.assertEqual(plotter.visibleSites, [0])
@@ -221,8 +223,7 @@ class BeePlotterTests(unittest.TestCase):
         self.assertEqual(plotter.siteLineages, {0: [0, 1]})
         self.assertEqual(plotter.lineageEvents[0]['kind'], 'scout_replacement')
         self.assertFalse(any(e['kind'] == 'restart' for e in plotter.lineageEvents))
-        with patch.object(optimizer, '_random', side_effect=[torch.tensor([[.5]], dtype=torch.float64),
-                                                             torch.tensor([[.1]], dtype=torch.float64)]):
+        with patch.object(Sampler, 'sample', side_effect=[np.array([[.8]]), np.array([[-.8]])]):
             optimizer.step()
         self.assertEqual(plotter.candleArtists[0]['site_ids'], [0, 1])
         self.assertEqual(plotter.candleArtists[0]['epochs'], [1, 2])
@@ -277,7 +278,7 @@ class BeePlotterTests(unittest.TestCase):
         self.assertEqual(plotter.ciDensity.shape, (4, 60))
         torch.testing.assert_close(plotter.ciDensity.sum(dim=1), torch.ones(4, dtype=torch.float64))
         rows = [optimizer.initialState, *optimizer.history]
-        self.assertEqual([r['candidate_objectives'].numel() for r in plotter.records], [3, 10, 10, 10])
+        self.assertEqual([r['candidate_objectives'].numel() for r in plotter.records], [10, 10, 10, 10])
         self.assertIn('restart', rows[2]['evaluations']['kinds'])
         for i, row in enumerate(rows):
             values = row['evaluations']['objectives']
@@ -469,16 +470,17 @@ class BeePlotterTests(unittest.TestCase):
         rng = torch.get_rng_state().clone()
         a.train(3, showProgress=False)
         b.train(3, showProgress=False)
-        self.assertEqual(len(calls), 33)
+        self.assertEqual(len(calls), 40)
         torch.testing.assert_close(a.positions, b.positions)
-        torch.testing.assert_close(a._generator.get_state(), b._generator.get_state())
+        self.assertEqual(a.bees._sampler.rng.bit_generator.state,
+                         b.bees._sampler.rng.bit_generator.state)
         torch.testing.assert_close(torch.get_rng_state(), rng)
         self.assertEqual(a.bestValue, b.bestValue)
         plotter.selectParameters(tensor='bias')
         plotter.selectSites([0])
         plotter.selectSites()
         plotter.setParameterPage(0)
-        self.assertEqual(len(calls), 33)
+        self.assertEqual(len(calls), 40)
 
     def test_plot_data_are_independent_cpu_copies(self):
         plotter = BeePlotter(display=False)
@@ -541,7 +543,7 @@ class BeePlotterTests(unittest.TestCase):
         plotter = BeePlotter(parameters_per_page=None, display=False)
         optimizer = self.make(plotter, model, function=ci)
         optimizer.train(2, showProgress=False)
-        self.assertEqual(len(calls), 23)
+        self.assertEqual(len(calls), 30)
         axis = plotter.axes['weight_bands']
         self.assertEqual(len(axis.collections), 128)
         self.assertEqual(axis.images[0].get_array().shape, (128, 3))
@@ -551,7 +553,7 @@ class BeePlotterTests(unittest.TestCase):
                 self.assertIn(f"{index} · {info['name']} [{index-info['start']}]", labels)
         self.assertEqual(len(plotter.axes['site_candles']), 3)
         plotter.selectSites([0])
-        self.assertEqual(len(calls), 23)
+        self.assertEqual(len(calls), 30)
 
     def test_panel_toggles_skip_unneeded_copies(self):
         plotter = BeePlotter(weight_bands=False, site_candles=False, display=False)
@@ -607,7 +609,8 @@ class BeePlotterTests(unittest.TestCase):
         self.assertEqual(plotter.ciDensity.shape, (0, 60))
         replacement.train(1, showProgress=False)
         self.assertEqual([r['epoch'] for r in plotter.records], [0, 1])
-        self.assertEqual(plotter.records[0]['candidate_objectives'].numel(), 2)
+        self.assertEqual(plotter.records[0]['candidate_objectives'].numel(),
+                         replacement.bees.parameters.evaluations_per_iteration)
 
     def test_failed_update_keeps_last_successful_display(self):
         plotter = BeePlotter(update_every=20, display=False)
