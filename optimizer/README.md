@@ -66,8 +66,12 @@ OptimizerConfig = {
 
 Hyperparameters sit alongside `optimizerType`, not inside a nested dictionary.
 These schemas give parameter defaults and meanings. All three backends validate
-configs and fill defaults. Adam uses native `torch.optim.Adam`; Bee and PSO
-implement their updates directly in Torch.
+configs and fill defaults. Adam uses native `torch.optim.Adam`; PSO delegates
+movement and personal/global best updates to `torch_pso.ParticleSwarmOptimizer`
+(tested with [torch-pso 1.2.1](https://pypi.org/project/torch-pso/1.2.1/)).
+Bee implements its updates directly in Torch.
+Install the PSO dependency in the notebook's Python environment with
+`python -m pip install torch-pso==1.2.1`.
 
 ```text
 AdamHyperparams = {
@@ -692,8 +696,9 @@ Optimizer(model, optimConfig, *, objective=None,
         initialState : scored sites before the first search, initially None
         refreshHistory : separate successful refresh snapshots, initially []
         totalEvaluations : objective calls in committed events, initially 0
-    PSOOptimizer  : owns the Torch swarm; exposes:
-        positions/velocities/personalBestPositions : [N, D] tensors on model device
+    PSOOptimizer  : wraps torch_pso; exposes:
+        pso : native ParticleSwarmOptimizer, attached to the model's parameters
+        positions/velocities/personalBestPositions : independent [N, D] readouts on model device
         particleValues/personalBestValues : [N] CPU float64 scores, initially None
         bestPosition/bestValue : best-so-far flat weights/score, initially weights/None
         currentValue/currentP : best current-particle score and its detached p
@@ -856,8 +861,9 @@ config/buffers/external state are outside rollback. Do not mutate optimizer-owne
 bestPosition/config or replace model parameter references during a run; rebuild
 with updateOptimConfig() when changing hyperparameters.
 
-PSO uses synchronous global-best updates. Every particle moves using the SAME
-previous global best:
+PSO calls `pso.step(closure)` with `loss=-CI`. The library updates particles
+sequentially: a later particle can use an improved global best found earlier
+in the same epoch. The library computes:
 
 ```text
 velocity = inertia*velocity
@@ -866,9 +872,13 @@ velocity = inertia*velocity
 position = position + velocity
 ```
 
-The two random terms are independent per particle/coordinate. Apply the speed
-cap and weight-bound rules above. First step scores N initial particles before
-moving and N particles afterward; later steps score only the N moved particles.
+The two random terms are independent per particle/coordinate. Before scoring
+each native move, the wrapper applies the speed cap and weight-bound rules
+above; torch_pso itself only uses bounds during initialization. The wrapper
+also preserves starting-model inclusion, init_spread, and the private RNG.
+Seeds reproduce this library implementation; they do not reproduce trajectories
+from the former handwritten implementation. First step scores N initial particles
+before moving and N particles afterward; later steps score only the N moved particles.
 Personal/global bests change only on strict improvement. The live model is the
 best current member; bestModel may retain a better candidate from an earlier
 step. Construction and train(0) do not evaluate the objective.
@@ -898,12 +908,14 @@ with event='initial' before the first move. Every snapshot owns its data, so lat
 steps cannot rewrite earlier records. Full weight/velocity/personal-best histories
 require storage proportional to epochs*N*D; recording is independent of plotting.
 
-On a PSO evaluation/arithmetic/snapshot failure, restore live weights and the local
-RNG; do not commit swarm caches, bestModel, initialState, epoch, or history. Fix
+On a PSO evaluation/arithmetic/snapshot failure, restore native particle/memory
+state, live weights, and the local RNG; do not commit swarm caches, bestModel,
+initialState, epoch, or history. Fix
 the objective and retry. Objective-side mutations to buffers/config/external state
 are outside this rollback. External parameter replacement/reordering/shape/dtype/
-device changes raise RuntimeError before scoring. Do not edit optimizer-owned
-swarm tensors or reseed it by modifying the live weights; rebuild when needed.
+device changes raise RuntimeError before scoring. Published swarm readouts are
+copies; editing them does not move native particles. Do not edit native state
+or reseed it by modifying the live weights; rebuild when needed.
 
 ### `step()` — shared lifecycle
 
@@ -961,8 +973,10 @@ On failure the cached best/version stay unchanged; fix or restore the objective
 and refresh again before continuing. Parameter structure must remain fixed.
 
 PSO scores all N current positions, N personal-best positions, and the incumbent
-in the current model context (2*N+1 calls). Reselect memories with strict
-improvement, preserving them on ties. Keep positions, velocities, particle IDs,
+in the current model context (2*N+1 calls). Reselect native memories with strict
+improvement, preserving them on ties. Normal updates leave memory selection to
+the library; refresh rescores those memories when p changes.
+Keep positions, velocities, particle IDs,
 epoch, initialState, and training history; leave the live model at the best
 current particle. Commit all caches/currentValue/currentP and increment
 objectiveVersion only after success. Append one event='refresh' record to the

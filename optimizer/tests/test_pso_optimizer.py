@@ -1,10 +1,11 @@
-"""PSO dynamics, reproducibility, population history, objective changes, and RBM CI."""
+"""Native PSO delegation, reproducibility, history, objective changes, and RBM CI."""
 from copy import deepcopy
 import importlib.util
 import unittest
 from unittest.mock import patch
 
 import torch
+from torch_pso import ParticleSwarmOptimizer
 
 from optimizer import PSOOptimizer, generateOptimizer
 
@@ -157,38 +158,47 @@ class PSOTests(unittest.TestCase):
         self.assertIsInstance(random_seeded.seed, int)
         torch.testing.assert_close(torch.get_rng_state(), global_state, rtol=0, atol=0)
 
-    def test_velocity_equation_uses_previous_global_and_personal_memories(self):
-        optimizer = generateOptimizer(ToyModel(target=0.75),
-                                      dict(optimizerType='PSO', num_particles=2, seed=7,
-                                           inertial_weight=0.5, cognitive_coefficient=1,
-                                           social_coefficient=2, min_param_value=-2, max_param_value=2),
-                                      objective=objective)
-        optimizer.positions = torch.tensor([[-0.5], [0.5]], dtype=torch.float64)
-        optimizer.personalBestPositions = torch.tensor([[0.0], [0.75]], dtype=torch.float64)
-        optimizer.bestPosition = torch.tensor([0.75], dtype=torch.float64)
+    def test_step_delegates_to_native_library_and_matches_its_particle_updates(self):
+        """Match a direct library step with identical state and random draws."""
+        optimizer = self.make(ToyModel(value=0.2, width=2), init_spread=0.01)
+        self.assertIsInstance(optimizer.pso, ParticleSwarmOptimizer)
         optimizer.refreshObjective()
-        optimizer.velocities = torch.tensor([[0.2], [-0.2]], dtype=torch.float64)
-        personal_random = torch.tensor([[0.4], [0.8]], dtype=torch.float64)
-        social_random = torch.tensor([[0.2], [0.6]], dtype=torch.float64)
-        # First: .5*.2 + .4*(0-(-.5)) + 2*.2*(.75-(-.5)) = .8.
-        # Second: .5*(-.2) + .8*(.75-.5) + 2*.6*(.75-.5) = .4.
-        with patch.object(optimizer, '_random', side_effect=[personal_random, social_random]):
+        reference_model, particles, global_groups = deepcopy((
+            optimizer.model, optimizer.pso.particles,
+            optimizer.pso.best_known_global_param_groups))
+
+        # Equal native states and random draws must produce equal movement/memories.
+        with torch.random.fork_rng(devices=[]):
+            reference_pso = ParticleSwarmOptimizer(
+                reference_model.getParams(), num_particles=len(particles))
+            reference_pso.particles = particles
+            reference_pso.best_known_global_param_groups = global_groups
+            reference_pso.best_known_global_loss_value = optimizer.pso.best_known_global_loss_value
+            torch.set_rng_state(optimizer._generator.get_state())
+            reference_pso.step(lambda: -float(objective(reference_model)))
+        with patch.object(optimizer.pso, 'step', wraps=optimizer.pso.step) as native_step:
             optimizer.step()
-        torch.testing.assert_close(optimizer.velocities, torch.tensor([[0.8], [0.4]], dtype=torch.float64))
-        torch.testing.assert_close(optimizer.positions, torch.tensor([[0.3], [0.9]], dtype=torch.float64))
-        torch.testing.assert_close(optimizer.personalBestPositions, torch.tensor([[0.3], [0.75]], dtype=torch.float64))
-        self.assertEqual(optimizer.bestValue, 0)
-        self.assertAlmostEqual(optimizer.model.getState().item(), 0.9)
+        native_step.assert_called_once()
+        for actual, expected in zip(optimizer.pso.particles, reference_pso.particles):
+            for field in ('position', 'velocity', 'best_known_position'):
+                torch.testing.assert_close(optimizer._flatten_groups(getattr(actual, field)),
+                                           optimizer._flatten_groups(getattr(expected, field)), rtol=0, atol=0)
+            self.assertEqual(actual.best_known_loss_value, expected.best_known_loss_value)
+        self.assertEqual(optimizer.bestValue, -float(reference_pso.best_known_global_loss_value))
+        torch.testing.assert_close(optimizer.bestPosition,
+                                   optimizer._flatten_groups(reference_pso.best_known_global_param_groups))
 
     def test_boundary_clipping_zeros_only_coordinates_that_cross(self):
         optimizer = generateOptimizer(ToyModel(0), dict(optimizerType='PSO', num_particles=2,
                                       seed=7, inertial_weight=1, cognitive_coefficient=0,
                                       social_coefficient=0, min_param_value=-1, max_param_value=1,
                                       max_velocity=0.3), objective=objective)
-        optimizer.positions = torch.tensor([[0.9], [-0.1]], dtype=torch.float64)
-        optimizer.personalBestPositions = optimizer.positions.clone()
+        for particle, value, velocity in zip(optimizer.pso.particles, [0.9, -0.1], [10., -10.]):
+            position = torch.tensor([value], dtype=torch.float64)
+            particle.position = optimizer._groups_at(position)
+            particle.best_known_position = optimizer._groups_at(position)
+            particle.velocity[0]['params'][0].fill_(velocity)
         optimizer.refreshObjective()
-        optimizer.velocities = torch.tensor([[10.0], [-10.0]], dtype=torch.float64)
         optimizer.step()
         torch.testing.assert_close(optimizer.positions, torch.tensor([[1.0], [-0.4]], dtype=torch.float64))
         torch.testing.assert_close(optimizer.velocities, torch.tensor([[0.0], [-0.3]], dtype=torch.float64))
@@ -210,7 +220,7 @@ class PSOTests(unittest.TestCase):
                                       dict(optimizerType='PSO', num_particles=1, seed=7,
                                            inertial_weight=1, cognitive_coefficient=0,
                                            social_coefficient=0), objective=objective)
-        optimizer.velocities.fill_(1)
+        optimizer.pso.particles[0].velocity[0]['params'][0].fill_(1)
         record = optimizer.step()
         self.assertEqual(optimizer.bestValue, 0)
         self.assertEqual(record['objective_before'], 0)
@@ -357,8 +367,9 @@ class PSOTests(unittest.TestCase):
         torch.testing.assert_close(optimizer._pack_parameters(), original)
         torch.testing.assert_close(optimizer._generator.get_state(), rng)
         optimizer.objective = objective
-        optimizer.velocities.fill_(torch.finfo(torch.float64).max)
-        optimizer.optimConfig['inertial_weight'] = 2  # Force arithmetic overflow for this test.
+        for particle in optimizer.pso.particles:
+            particle.velocity[0]['params'][0].fill_(torch.finfo(torch.float64).max)
+            particle.inertial_weight = 2  # Force overflow inside the native algorithm.
         with self.assertRaises(FloatingPointError):
             optimizer.step()
         self.assertEqual(optimizer.epoch, 1)

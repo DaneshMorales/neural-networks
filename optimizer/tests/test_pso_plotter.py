@@ -45,7 +45,7 @@ class PSOPlotterTests(unittest.TestCase):
         plotter = PSOPlotter(particle_trajectories=True, display=False)
         optimizer = self.make(plotter, ToyModel(0.3, target=0.3), num_particles=1,
                               inertial_weight=1, cognitive_coefficient=0, social_coefficient=0)
-        optimizer.velocities.fill_(1)
+        optimizer.pso.particles[0].velocity[0]['params'][0].fill_(1)
         optimizer.train(2, showProgress=False)
         self.assertGreater(float(plotter.ciBinEdges[-1]), 0)
         torch.testing.assert_close(plotter.ciDensity.sum(dim=1), torch.ones(3, dtype=torch.float64))
@@ -212,7 +212,7 @@ class PSOPlotterTests(unittest.TestCase):
         plotter = PSOPlotter(best_weight_background=True, display=False)
         optimizer = self.make(plotter, ToyModel(0.3, target=0.3), num_particles=1,
                               inertial_weight=1, cognitive_coefficient=0, social_coefficient=0)
-        optimizer.velocities.fill_(1)
+        optimizer.pso.particles[0].velocity[0]['params'][0].fill_(1)
         optimizer.train(2, showProgress=False)
         image = plotter.axes['weight_bands'].images[0]
         torch.testing.assert_close(torch.from_numpy(image.get_array().data.copy()),
