@@ -9,7 +9,7 @@ def vonNeumannEntropy(rho : torch.Tensor) -> torch.Tensor:
     """
         computes the von Neumann entropy of a density matrix.
 
-        Arguement:
+        Argument:
             rho     : torch.Tensor of shape [dA, dA]
                       Assumes Hermiotian and PSD
         
@@ -27,7 +27,7 @@ def coherentInformation(rho_RB : torch.Tensor) -> torch.Tensor:
         computes the coherent information S(B) - S(RB) of the bipartide input
          on RB. Treates the second system as the reciever system.
 
-        Arguement: 
+        Argument: 
             rho_RB : torch.Tensor of shape [dR, dR, dB, dB]
                         Bipartide density matrix on RB
         
@@ -43,7 +43,7 @@ def coherentInformation(rho_RB : torch.Tensor) -> torch.Tensor:
 def ci_rate(psi_RA, kraus: torch.Tensor | None = None) -> torch.Tensor:
     """Compute coherent information in bits per channel use.
 
-    Args:
+    Arguments:
         psi_RA: Normalized quantum pure state [2**m, 2**n]
         kraus: Single qubit Kraus operators of shape [k, 2, 2].
     Returns:
