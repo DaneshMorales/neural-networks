@@ -3,6 +3,8 @@
 !/training_results/results.csv
 !/training_results/supporting_data/
 !/training_results/supporting_data/best_rate_by_epoch.csv
+!/training_results/supporting_data/best_rate_by_epoch_scaled_gad.csv
+!/training_results/supporting_data/gad_zhu_comparison.csv
 !/training_results/supporting_data/sweep_statistics.csv
 !/training_results/best_checkpoints/
 !/training_results/best_checkpoints/winners.csv
