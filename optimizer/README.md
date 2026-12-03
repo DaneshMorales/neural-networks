@@ -66,8 +66,15 @@ OptimizerConfig = {
 
 Hyperparameters sit alongside `optimizerType`, not inside a nested dictionary.
 These schemas give parameter defaults and meanings. All three backends validate
-configs and fill defaults. Adam uses native `torch.optim.Adam`; Bee and PSO
-implement their updates directly in Torch.
+configs and fill defaults. Adam uses native `torch.optim.Adam`; PSO delegates
+movement and personal/global best updates to `torch_pso.ParticleSwarmOptimizer`
+(tested with [torch-pso 1.2.1](https://pypi.org/project/torch-pso/1.2.1/)).
+Bee delegates its search to `bees_algorithm.BeesAlgorithm`, tested with
+[bees-algorithm 2.0.0](https://pypi.org/project/bees-algorithm/2.0.0/).
+Install it in the notebook's Python environment with
+`python -m pip install bees-algorithm==2.0.0`.
+Install the PSO dependency in the notebook's Python environment with
+`python -m pip install torch-pso==1.2.1`.
 
 ```text
 AdamHyperparams = {
@@ -94,8 +101,8 @@ BeeHyperparams = {
     initial_ngh = 1.0 : float,           # Initial neighborhood width / bound width; [0, 1].
     min_param_value = -10 : float,       # Inclusive lower bound on every parameter.
     max_param_value = 10 : float,        # Inclusive upper bound; > lower bound.
-    init_spread = None : float | None,   # Initial-site half-width around model; >= 0.
-    seed = None : int | None             # Private Torch RNG seed; 0 <= value < 2**64.
+    init_spread = None : float | None,   # Initial-scout half-width around model; >= 0.
+    seed = None : int | None             # Private native NumPy RNG seed; 0 <= value < 2**64.
 }
 
 PSOHyperparams = {
@@ -176,11 +183,19 @@ The objective must be deterministic/read-only and return a finite real scalar
 (floating zero-dimensional Torch tensor or Python real number, excluding bool).
 No backward or backpropagation through PSO updates is performed.
 
-Bee settings use Python ints for counts/seeds and finite real scalars for other
-numbers; bools, tensors, arrays, and unknown fields are rejected. Wrong types raise
-`TypeError`; invalid ranges raise `ValueError`. Bounds apply to every selected
-weight and bias and must contain the starting model. The model/parameter/objective
-requirements listed above for PSO also apply to Bee. No NumPy conversion occurs.
+Bee's count/recruitment/shrinking fields are validated by `BeesParameters` in
+strict mode; invalid native settings raise `ValidationError` (a `ValueError`).
+The wrapper validates its scalar bounds, `initial_ngh`, `init_spread`, seed, and
+unknown keys with `TypeError`/`ValueError`. Bounds cover every weight and bias
+and must contain the supplied model. The model/objective requirements above
+for PSO also apply to Bee.
+Scalar bounds and `initial_ngh` are repeated over parameter coordinates to
+construct the native `SearchSpace`; `seed` goes to `BeesAlgorithm`.
+
+The library searches in NumPy. Each objective batch converts its positions
+directly to Torch on the model's dtype/device, calls `model.setParams(position)`,
+and evaluates `objective(model)`. Model parameters are not converted to NumPy
+and back on each trial. The initial model is exported once to seed an initial scout.
 
 Bee parameter behavior:
 
@@ -193,14 +208,14 @@ Bee parameter behavior:
 | `initial_ngh` | Fractional width of a new site's neighborhood. Its absolute radius is `initial_ngh * (upper-lower) / 2`. With bounds `[-10,10]`, `0.01` gives independent offsets in `[-0.1,0.1]` for every parameter. Candidates are then clipped to bounds. |
 | `shrink_factor` | On failure, `radius *= 1-shrink_factor`: `0` keeps it fixed; `0.2` removes 20%; `1` reduces it to zero. A strict improvement resets the failure count but keeps the shrunken radius. |
 | `stagnation_limit` | After this many consecutive failed local searches, the NEXT search restarts the site. Ties count as failures. A restart spends that site's recruit budget on global candidates, retains their best, assigns a new site ID, and resets radius/failures. `0` means every site search is a global restart. |
-| `init_spread` | Initial sites only: `None` samples the full bounds; `s` samples `model +/- s` intersected with bounds. Site 0 always equals the supplied model. `0` duplicates its parameters across initial sites; later searches can still move. |
-| `seed` | Reproduces this optimizer's candidate draws without consuming the global Torch RNG. `None` chooses a fresh seed, readable as `optimizer.seed`. |
+| `init_spread` | Initial scouts only: `None` uses full bounds; `s` uses `model +/- s` intersected with bounds. The first scout equals the supplied model. The library selects the best `n_sites` scouts, so retained site 0 need not be that model. `0` duplicates the model across initial scouts; later searches can still move. |
+| `seed` | Reproduces native candidate draws without consuming global NumPy or Torch RNG streams. `None` selects a fresh seed exposed as `optimizer.seed`. Old seeds do not reproduce the former handwritten search. |
 
 `initial_ngh` and `init_spread` are separate: the former sets local-search radius;
-the latter sets the initial distribution of site centers. For fixed settings,
+the latter sets the initial scout distribution. For fixed settings,
 each update evaluates `n_scouts + n_elite_sites*n_foragers_elite +
 (n_sites-n_elite_sites)*n_foragers_site` candidates. Defaults cost 65 CI calls;
-the first update adds 5 calls for the initial sites. Restarts reuse recruit
+the first update adds 65 calls for native initialization (130 total). Restarts reuse recruit
 budgets. More recruits and more scouts both increase per-epoch work.
 
 ## Adam usage
@@ -678,8 +693,9 @@ Optimizer(model, optimConfig, *, objective=None,
         currentP         : p used for currentValue, copied without its graph
         objectiveVersion : objective-refresh counter, initially 0
         lastGradients    : gradients of the last successful update, or None
-    BeeOptimizer  : owns retained sites and all evaluated candidate records:
-        positions : independent [S, D] tensor on the model device
+    BeeOptimizer  : wraps bees_algorithm and records evaluated candidates:
+        bees : native BeesAlgorithm, initially None; constructed on first evaluation
+        positions : independent [S, D] tensor on model device, initially None
         siteValues : independent [S] CPU float64 scores, initially None
         siteIds : independent [S] CPU int64 identities; row order is CI rank
         neighborhoodRadii : independent [S] CPU float64 absolute half-widths
@@ -692,8 +708,9 @@ Optimizer(model, optimConfig, *, objective=None,
         initialState : scored sites before the first search, initially None
         refreshHistory : separate successful refresh snapshots, initially []
         totalEvaluations : objective calls in committed events, initially 0
-    PSOOptimizer  : owns the Torch swarm; exposes:
-        positions/velocities/personalBestPositions : [N, D] tensors on model device
+    PSOOptimizer  : wraps torch_pso; exposes:
+        pso : native ParticleSwarmOptimizer, attached to the model's parameters
+        positions/velocities/personalBestPositions : independent [N, D] readouts on model device
         particleValues/personalBestValues : [N] CPU float64 scores, initially None
         bestPosition/bestValue : best-so-far flat weights/score, initially weights/None
         currentValue/currentP : best current-particle score and its detached p
@@ -789,12 +806,20 @@ leave weights or moments advanced: no automatic rollback. Rebuild from
 getBestModel()/updateOptimConfig if recovery is needed. External replacement or
 reordering of parameter references raises RuntimeError before updating.
 
-Bee searches each ranked site's neighborhood, or restarts it when its failure
+Bee calls `bees.step()` once per optimizer update. The library searches each
+ranked site's neighborhood, or restarts it when its failure
 count has reached `stagnation_limit`. It then combines the resulting site centers
 with fresh global scouts, stable-sorts by decreasing CI, and retains `n_sites`.
 Forager improvements preserve site identity; restarts/scouts create new IDs.
 Ties keep an existing center/incumbent; equal-ranked candidates retain their
 previous order, with retained centers ahead of regular scouts.
+
+The wrapper's two observation hooks call the native local/global searches
+unchanged and retain their results for site IDs and restart ancestry. They do
+not implement recruitment, sampling, shrinking, abandonment, or selection.
+The objective callback records every evaluated candidate, including discarded
+scouts and restart trials. The adapter uses 2.0.0's native site fields for
+geometry, identity tracking, and continuation rescoring.
 
 `_step()` explicitly maintains an independent bestModel from initialization and
 all subsequent search results. Abandonment may lower the best CURRENT site score;
@@ -827,7 +852,8 @@ Every evaluated candidate, including discarded candidates:
         kinds : tuple[str, ...],
         site_ids [T], parent_site_ids [T]
     }
-    kind=initial  : initial sites, each with its own ID; parent=-1
+    kind=initial  : all initial scouts; retained sites get IDs 0..S-1;
+                    unretained initial scouts use ID=-1; parent=-1
     kind=forager  : local trial; site ID and parent ID equal the retained site's ID
     kind=restart  : global trial replacing an abandoned site; new site ID, OLD parent ID
                    (all trials in one restart group share the replacement ID)
@@ -849,15 +875,19 @@ not duplicated in the update record's evaluations. Following a successful refres
 before training, initialState uses cached scores and has T=0. `totalEvaluations`
 includes successful refresh calls; failed attempts publish no records/counters.
 History is in memory: the optimizer performs no automatic disk writes.
+Unretained initial scouts are gray in the CI plots. They remain included in
+the population distribution and candidate-weight statistics.
 
-Bee evaluation/snapshot failures restore live weights and the private RNG and
+Bee evaluation/snapshot failures restore native search state, live weights, and
+the private NumPy RNG, and
 leave sites, IDs, bestModel, epoch, and logs unchanged. Objective-side changes to
 config/buffers/external state are outside rollback. Do not mutate optimizer-owned
 bestPosition/config or replace model parameter references during a run; rebuild
 with updateOptimConfig() when changing hyperparameters.
 
-PSO uses synchronous global-best updates. Every particle moves using the SAME
-previous global best:
+PSO calls `pso.step(closure)` with `loss=-CI`. The library updates particles
+sequentially: a later particle can use an improved global best found earlier
+in the same epoch. The library computes:
 
 ```text
 velocity = inertia*velocity
@@ -866,9 +896,13 @@ velocity = inertia*velocity
 position = position + velocity
 ```
 
-The two random terms are independent per particle/coordinate. Apply the speed
-cap and weight-bound rules above. First step scores N initial particles before
-moving and N particles afterward; later steps score only the N moved particles.
+The two random terms are independent per particle/coordinate. Before scoring
+each native move, the wrapper applies the speed cap and weight-bound rules
+above; torch_pso itself only uses bounds during initialization. The wrapper
+also preserves starting-model inclusion, init_spread, and the private RNG.
+Seeds reproduce this library implementation; they do not reproduce trajectories
+from the former handwritten implementation. First step scores N initial particles
+before moving and N particles afterward; later steps score only the N moved particles.
 Personal/global bests change only on strict improvement. The live model is the
 best current member; bestModel may retain a better candidate from an earlier
 step. Construction and train(0) do not evaluate the objective.
@@ -898,12 +932,14 @@ with event='initial' before the first move. Every snapshot owns its data, so lat
 steps cannot rewrite earlier records. Full weight/velocity/personal-best histories
 require storage proportional to epochs*N*D; recording is independent of plotting.
 
-On a PSO evaluation/arithmetic/snapshot failure, restore live weights and the local
-RNG; do not commit swarm caches, bestModel, initialState, epoch, or history. Fix
+On a PSO evaluation/arithmetic/snapshot failure, restore native particle/memory
+state, live weights, and the local RNG; do not commit swarm caches, bestModel,
+initialState, epoch, or history. Fix
 the objective and retry. Objective-side mutations to buffers/config/external state
 are outside this rollback. External parameter replacement/reordering/shape/dtype/
-device changes raise RuntimeError before scoring. Do not edit optimizer-owned
-swarm tensors or reseed it by modifying the live weights; rebuild when needed.
+device changes raise RuntimeError before scoring. Published swarm readouts are
+copies; editing them does not move native particles. Do not edit native state
+or reseed it by modifying the live weights; rebuild when needed.
 
 ### `step()` — shared lifecycle
 
@@ -961,8 +997,10 @@ On failure the cached best/version stay unchanged; fix or restore the objective
 and refresh again before continuing. Parameter structure must remain fixed.
 
 PSO scores all N current positions, N personal-best positions, and the incumbent
-in the current model context (2*N+1 calls). Reselect memories with strict
-improvement, preserving them on ties. Keep positions, velocities, particle IDs,
+in the current model context (2*N+1 calls). Reselect native memories with strict
+improvement, preserving them on ties. Normal updates leave memory selection to
+the library; refresh rescores those memories when p changes.
+Keep positions, velocities, particle IDs,
 epoch, initialState, and training history; leave the live model at the best
 current particle. Commit all caches/currentValue/currentP and increment
 objectiveVersion only after success. Append one event='refresh' record to the
@@ -978,9 +1016,13 @@ Preserve each site's position, ID, radius, and failure count, along with RNG,
 epoch, initialState, and training history. Rank changes can change elite status.
 Leave the live model at the best new-context site; increment objectiveVersion and
 append one separate refreshHistory record with every rescore and the new p.
-Also works before the first step. Failed rescoring/copying restores live weights
+Before the first step, refresh initializes the library at current p using one
+native scout budget; later training uses those cached scores. After
+initialization, refresh updates the native score memories and uses the library's
+ranking without performing a search step. Failed rescoring/copying restores live weights
 and leaves caches, counters, incumbent, and logs unchanged; fix/restore and refresh
-successfully before resuming. No RNG draws, backward, policies, or search occurs.
+successfully before resuming. For an existing population, refresh makes no RNG
+draws, backward calls, policy calls, or search steps.
 
 ### `detachUpdateGraph()` — Adam
 

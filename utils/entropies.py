@@ -1,5 +1,5 @@
 import torch
-from algebra import *
+from .algebra import *
 
 
 def vonNeumannEntropy(rho: torch.Tensor) -> torch.Tensor:
