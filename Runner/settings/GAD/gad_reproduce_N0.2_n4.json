@@ -1,0 +1,72 @@
+{
+  "profile": "R1",
+  "problemConfig": {
+    "m": 1,
+    "n": 4,
+    "dR": 2,
+    "dA": 2,
+    "basisType": "raw",
+    "encoding": "d-ary",
+    "modelType": "RBM",
+    "modelSpec": {
+      "nh": 12
+    },
+    "channelType": "GAD",
+    "N": 0.2,
+    "p": 0.41488
+  },
+  "beeConfig": {
+    "optimizerType": "Bee",
+    "n_sites": 8,
+    "n_elite_sites": 1,
+    "n_scouts": 40,
+    "n_foragers_site": 6,
+    "n_foragers_elite": 8,
+    "initial_ngh": 0.2,
+    "init_spread": 2.0,
+    "shrink_factor": 0.05,
+    "min_param_value": -20.0,
+    "max_param_value": 20.0,
+    "stagnation_limit": 100
+  },
+  "adamConfig": {
+    "optimizerType": "Adam",
+    "amsgrad": true,
+    "backprop_through_updates": false,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "eps": 1e-08
+  },
+  "epochs": {
+    "Bee": 2000,
+    "Adam": 1000
+  },
+  "continuationConfig": null,
+  "seeds": [
+    104729,
+    130363,
+    155921
+  ],
+  "paper": {
+    "channelType": "GAD",
+    "n": 4,
+    "N": 0.2,
+    "p": 0.41488,
+    "instruction_page": 34,
+    "paper_location": "arXiv v2 Table 4, p. 35 [S1].",
+    "RBM": {
+      "ci": null,
+      "ci_per_use": null,
+      "match_tolerance": null
+    },
+    "FF": {
+      "ci": 0.0056528,
+      "ci_per_use": 0.0014132,
+      "match_tolerance": 5e-08
+    }
+  }
+}
