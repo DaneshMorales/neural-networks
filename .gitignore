@@ -1,13 +1,15 @@
-# Generated runs stay local. Track the compact results used in the report.
-/training_results/*
-!/training_results/FF_Seed_Statistics.csv
-!/training_results/FF_Depol_GAD_comparison.csv
-!/training_results/FF_Followup_comparison.csv
-!/training_results/FF_Best_Rate_By_Epoch.csv
-
-!/training_results/FF_Depol_Encoding_comparison.csv
-!/training_results/FF_Depol_Encoding_seeds.csv
-!/training_results/FF_Depol_Encoding_epochs.csv
+# Keep native recorder archives local. Share the submission tables and winning networks.
+/training_results/**
+!/training_results/results.csv
+!/training_results/supporting_data/
+!/training_results/supporting_data/best_rate_by_epoch.csv
+!/training_results/supporting_data/sweep_statistics.csv
+!/training_results/best_checkpoints/
+!/training_results/best_checkpoints/winners.csv
+!/training_results/best_checkpoints/Depol/
+!/training_results/best_checkpoints/Depol/*.pt
+!/training_results/best_checkpoints/GAD/
+!/training_results/best_checkpoints/GAD/*.pt
 
 /garbage/
 /tuning_logs/
