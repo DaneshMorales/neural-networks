@@ -7,25 +7,28 @@ from qucumber.nn_states import ComplexWaveFunction, PositiveWaveFunction
 
 from utils.algebra import inputLabels
 from utils import ff_state
+from utils.channels import KRAUS_FUNCTIONS, kraus_name
 
 class Model():
     """Construct a neural quantum state from a problem configuration.
 
     The current constructor supports QuCumber RBM and FF models in the raw and
-    Schmidt bases. Parameter operations are generic: a future model type supplies
-    its own self.params.
+    Schmidt bases. FF also supports the symmetric basis. Parameter operations
+    are generic: a future model type supplies its own self.params.
 
     Attributes:
-        problemConfig: Deep copy of the input config; RBM modelSpec contains nh.
+        problemConfig: Independent config; RBM modelSpec contains nh, and FF
+            layer activations use names. kraus_at_p is callable when supplied.
+            Use getConfig() for the serializable construction config.
         labels: Encoded basis labels of shape [dR**m, dA**n, encoding_width].
             This is the raw basis. Schmidt labels have shape [dA**n, encoding_width],
             with one label per matching reference and system string. Symmetric FF
             labels store the reference bits and the system Hamming weight.
         model: Underlying neural model (a QuCumber ComplexWaveFunction for raw RBM,
             a PositiveWaveFunction for Schmidt RBM, or a feed-forward network for FF).
-        nv: RBM visible-node count, equal to encoding_width.
-        params: Actual parameter objects, in amplitude-then-phase network order.
-            Within each network, order follows that network's parameters().
+        nv: Label width: RBM visible-node count or FF input width.
+        params: Actual parameter objects: amplitude-then-phase order for raw
+            RBM, or module.parameters() order for FF and Schmidt RBM.
         num_parameters: Total scalar parameter count computed at construction.
         parameterModules: Torch module roots for graph-preserving replacement.
         parameterNames: Names aligned with params, used for gradient plot labels.
@@ -43,18 +46,41 @@ class Model():
             encoding: "d-ary" | "one-hot" | "bitstring",
             p: float | tuple[float, ...],         # Channel error parameter(s).
             channelType: "Depol" | "TwoPauli" | "IndepXZ" | "GAD" | ...,
+            kraus_at_p: Callable | str,           # Optional registered constructor.
+            objective_units: "bits" | "bits/use", # Runner setting; defaults to bits.
             modelType: "FF" | "RBM",
-            modelSpec: Any,                       # FF layers or RBM hidden count.
+            modelSpec: dict,                      # RBM hidden count or FF layers.
         }
 
-        Currently supports raw and Schmidt RBM, with modelSpec={"nh": positive_int}.
+        RBM modelSpec is {"nh": positive_int}; raw and Schmidt are supported.
         Legacy nh is accepted when modelSpec is absent/None. Equal counts are
         accepted; conflicting counts raise ValueError. A missing, boolean, float,
         or nonpositive selected count raises ValueError; only Python int is accepted.
-        The config is deep-copied. This class does not construct the channel.
+        FF modelSpec is {
+            "hidden_layers": [(width, activation), ...],
+            "readout": "polar" | "cartesian",  # Raw/symmetric; default polar.
+            "seed": int | None,                # Optional initialization seed.
+        }
+        Widths are positive integers. Activations accept registered strings or
+        factories: Cosine, torch.nn.Tanh, ReLU, Sigmoid, Identity. See
+        utils.ff_state.ACTIVATIONS for adding a zero-argument module factory.
+        JSON uses [width, "Cosine"] pairs. Empty hidden_layers gives a linear
+        readout. Schmidt FF requires m=n, dR=dA and readout="log-real" or None.
+        A bare list of layer pairs remains accepted as the legacy modelSpec.
+
+        The config is deep-copied. FF activations are stored as registered names.
+        Optional kraus_at_p accepts a function or its registered name, and is
+        callable on the live model. getConfig() exports names for JSON/checkpoint
+        loading. Built-in channel functions live in utils.channels.KRAUS_FUNCTIONS.
+        This class does not construct the channel or select objective units;
+        ci_rate(model) returns bits/use, while Runner also supports block bits.
         """
         self.problemConfig = deepcopy(problemConfig)
         problemConfig = self.problemConfig
+        if problemConfig.get('kraus_at_p') is not None:
+            problemConfig['kraus_at_p'] = KRAUS_FUNCTIONS[
+                kraus_name(problemConfig['kraus_at_p'])
+            ]
         basis = problemConfig.get('basisType', 'raw')
         m, n = problemConfig['m'], problemConfig['n']
         dR, dA = problemConfig.get('dR', 2), problemConfig.get('dA', 2)
@@ -110,8 +136,16 @@ class Model():
             spec = problemConfig['modelSpec']
             if isinstance(spec, (list, tuple)):
                 spec = {'hidden_layers': spec}
+            spec = {
+                **spec,
+                'hidden_layers': [
+                    (width, ff_state.activation_name(activation))
+                    for width, activation in spec['hidden_layers']
+                ],
+            }
             self.nv = self.labels.shape[-1]
             self.model = ff_state.make_ff(self.nv, state_structure=basis, **spec)
+            self.problemConfig['modelSpec'] = {**spec, 'readout': self.model.readout}
             self.parameterModules = [self.model]
             self.params = list(self.model.parameters())
             self.parameterNames = [name for name, _ in self.model.named_parameters()]
@@ -144,6 +178,19 @@ class Model():
 
         else:
             raise ValueError("modelType must be 'RBM' or 'FF'.")
+
+    def getConfig(self) -> dict:
+        """Return an independent construction config with registered function names.
+
+        Use this config for JSON or tensor-only checkpoints. Activations already
+        use names; kraus_at_p is converted from its live callable to a registered
+        name. Ordinary numeric/string config fields are preserved. Model weights
+        are separate and must be saved from getParams().
+        """
+        config = deepcopy(self.problemConfig)
+        if config.get('kraus_at_p') is not None:
+            config['kraus_at_p'] = kraus_name(config['kraus_at_p'])
+        return config
 
     def getParams(self):
         """Return self.params itself, containing live parameter references.

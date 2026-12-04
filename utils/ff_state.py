@@ -36,13 +36,21 @@ def ff_labels(
     m, n = n_qubits_ref, n_qubits_sys
 
     if n < 1 or m < 0:
-        raise ValueError("Use at least one system qubit and a nonnegative reference count.")
+        raise ValueError(
+            "Use at least one system qubit and a nonnegative reference count."
+        )
     if state_structure not in ("raw", "symmetric", "schmidt"):
         raise ValueError("Choose raw, symmetric, or schmidt.")
     if state_structure == "schmidt" and m != n:
-        raise ValueError("Schmidt labels require equal numbers of reference and system qubits.")
+        raise ValueError(
+            "Schmidt labels require equal numbers of reference and system qubits."
+        )
 
-    if not isinstance(encoding, str) or encoding not in ("bitstring", "one-hot", "d-ary"):
+    if not isinstance(encoding, str) or encoding not in (
+        "bitstring",
+        "one-hot",
+        "d-ary",
+    ):
         raise ValueError("Choose bitstring, one-hot, or d-ary.")
 
     if state_structure == "raw":
@@ -74,9 +82,38 @@ def ff_labels(
 
 
 class Cosine(nn.Module):
+    """Apply cosine elementwise, preserving the input shape and Torch gradients."""
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         """Cosine activation function used in the paper"""
         return torch.cos(x)
+
+
+ACTIVATIONS = {
+    "Cosine": Cosine,
+    "Tanh": nn.Tanh,
+    "ReLU": nn.ReLU,
+    "Sigmoid": nn.Sigmoid,
+    "Identity": nn.Identity,
+}
+
+
+def activation_name(activation: str | Callable[[], nn.Module]) -> str:
+    """Return the registered activation name used in JSON and model checkpoints.
+
+    Accept a name in ACTIVATIONS or its zero-argument module factory, such as
+    Cosine or nn.Tanh. Register another factory in ACTIVATIONS before using it
+    through Model, and register it again before loading in a fresh process.
+    Unregistered names/factories raise ValueError before training starts.
+    """
+    if isinstance(activation, str) and activation in ACTIVATIONS:
+        return activation
+    for name, factory in ACTIVATIONS.items():
+        if activation is factory:
+            return name
+    raise ValueError(
+        f"Unknown activation {activation!r}; register it in ACTIVATIONS."
+    )
 
 
 class FeedForwardState(nn.Sequential):
@@ -135,16 +172,24 @@ class SchmidtFeedForwardState(FeedForwardState):
         return cplx.make_complex(real, torch.zeros_like(real))
 
 
-def make_ff(n_inputs: int,
-            hidden_layers: list[tuple[int, Callable[[], nn.Module]]],
-            readout: str | None = None,
-            seed: int | None = None,
-            *, state_structure: str | None = None) -> FeedForwardState:
+def make_ff(
+    n_inputs: int,
+    hidden_layers: list[tuple[int, str | Callable[[], nn.Module]]],
+    readout: str | None = None,
+    seed: int | None = None,
+    *,
+    state_structure: str | None = None,
+) -> FeedForwardState:
     """Build a feed-forward network that maps each basis label to amplitude parameters.
 
     Args:
         n_inputs: Length of one label (labels.shape[-1]).
-        hidden_layers: One (width, activation) pair per hidden layer, in order.
+        hidden_layers: Ordered (positive integer width, activation) pairs.
+            Use a zero-argument module factory, such as Cosine or nn.Tanh, or a
+            registered string: "Cosine", "Tanh", "ReLU", "Sigmoid", "Identity".
+            JSON represents each pair as [width, "ActivationName"]. An empty
+            list builds a linear readout without hidden layers. Direct calls
+            still accept custom factories without requiring registration.
         readout: "cartesian" or "polar" (default) for raw and symmetric states.
             Schmidt states use "log-real".
         seed: Optional random seed for initializing the network.
@@ -161,7 +206,9 @@ def make_ff(n_inputs: int,
 
     if state_structure in ("raw", "symmetric"):
         if readout not in (None, "cartesian", "polar"):
-            raise ValueError("Raw and symmetric states use cartesian or polar readout.")
+            raise ValueError(
+                "Raw and symmetric states use cartesian or polar readout."
+            )
         model = FeedForwardState()
         model.readout = "polar" if readout is None else readout
         n_outputs = 2
@@ -179,8 +226,15 @@ def make_ff(n_inputs: int,
 
     previous_width = n_inputs
     for width, activation in hidden_layers:
+        if width < 1:
+            raise ValueError("Hidden layer widths must be positive integers.")
+        factory = (
+            ACTIVATIONS[activation_name(activation)]
+            if isinstance(activation, str)
+            else activation
+        )
         model.append(nn.Linear(previous_width, width, dtype=torch.float64))
-        model.append(activation())
+        model.append(factory())
         previous_width = width
     model.append(nn.Linear(previous_width, n_outputs, dtype=torch.float64))
     return model.double()
@@ -206,19 +260,23 @@ def getState(model: FeedForwardState, labels: torch.Tensor) -> torch.Tensor:
     return amplitudes / torch.linalg.vector_norm(amplitudes)
 
 
-def initialize_nn_state(n_qubits_sys: int,
-                        n_qubits_ref: int,
-                        hidden_layers: list[tuple[int, Callable[[], nn.Module]]],
-                        readout: str | None = None,
-                        seed: int | None = None,
-                        *, state_structure: str = "raw",
-                        encoding: str = "bitstring") -> tuple[FeedForwardState, torch.Tensor, torch.Tensor]:
+def initialize_nn_state(
+    n_qubits_sys: int,
+    n_qubits_ref: int,
+    hidden_layers: list[tuple[int, str | Callable[[], nn.Module]]],
+    readout: str | None = None,
+    seed: int | None = None,
+    *,
+    state_structure: str = "raw",
+    encoding: str = "bitstring",
+) -> tuple[FeedForwardState, torch.Tensor, torch.Tensor]:
     """Initialize a feed-forward network and its normalized state.
 
     Args:
         n_qubits_sys: Number n of system qubits.
         n_qubits_ref: Number m of reference qubits.
-        hidden_layers: List of (width, activation) pairs.
+        hidden_layers: List of (width, activation) pairs, using the names or
+            zero-argument module factories accepted by make_ff.
         readout: Output coordinates. Defaults to "polar" or, for Schmidt, "log-real".
         seed: Optional seed for random initialization.
         state_structure: "raw", "symmetric", or "schmidt".
@@ -228,12 +286,25 @@ def initialize_nn_state(n_qubits_sys: int,
         labels: torch.Tensor [2**m, 2**n, label_length], or [2**n, label_length] for Schmidt.
         psi_RA: Initial normalized quantum state [2**m, 2**n].
     """
-    labels = ff_labels(n_qubits_sys, n_qubits_ref, state_structure=state_structure, encoding=encoding)
-    model = make_ff(labels.shape[-1], hidden_layers, readout, seed, state_structure=state_structure)
+    labels = ff_labels(
+        n_qubits_sys,
+        n_qubits_ref,
+        state_structure=state_structure,
+        encoding=encoding,
+    )
+    model = make_ff(
+        labels.shape[-1],
+        hidden_layers,
+        readout,
+        seed,
+        state_structure=state_structure,
+    )
     return model, labels, getState(model, labels)
 
 
-def _normalized_log_state(model: FeedForwardState, labels: torch.Tensor) -> torch.Tensor:
+def _normalized_log_state(
+    model: FeedForwardState, labels: torch.Tensor
+) -> torch.Tensor:
     """Normalize polar or Schmidt amplitudes without exponentiating a large common offset."""
     outputs = model(labels)
     log_magnitude = outputs[..., 0]
@@ -241,7 +312,9 @@ def _normalized_log_state(model: FeedForwardState, labels: torch.Tensor) -> torc
     magnitude = torch.exp(log_magnitude - log_magnitude.max())
     if model.readout == "log-real":
         coefficients = magnitude / torch.linalg.vector_norm(magnitude)
-        return torch.diag(torch.complex(coefficients, torch.zeros_like(coefficients)))
+        return torch.diag(
+            torch.complex(coefficients, torch.zeros_like(coefficients))
+        )
 
     amplitudes = torch.polar(magnitude, outputs[..., 1])
     return amplitudes / torch.linalg.vector_norm(amplitudes)

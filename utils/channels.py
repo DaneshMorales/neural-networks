@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 import torch
 if __package__:
     from .algebra import *
@@ -252,3 +254,55 @@ def getDephrasureKraus(
 
     weights = torch.stack(((1 - q) * (1 - p), (1 - q) * p, q, q))
     return operators * weights.sqrt()[:, None, None]
+
+
+KRAUS_FUNCTIONS = {
+    "getDepolKraus": getDepolKraus,
+    "getTwoPKraus": getTwoPKraus,
+    "getIndepKraus": getIndepKraus,
+    "getGADKraus": getGADKraus,
+    "getDephrasureKraus": getDephrasureKraus,
+}
+CHANNEL_KRAUS = {
+    "Depol": getDepolKraus,
+    "TwoPauli": getTwoPKraus,
+    "IndepXZ": getIndepKraus,
+    "GAD": getGADKraus,
+    "Dephrasure": getDephrasureKraus,
+}
+
+
+def kraus_name(factory: str | Callable) -> str:
+    """Return a registered channel-constructor name for a portable config.
+
+    Accept a KRAUS_FUNCTIONS name or the function itself. Register custom
+    p-only callables in that dictionary before construction and loading.
+    Unregistered values raise ValueError rather than saving Python objects.
+    """
+    if isinstance(factory, str) and factory in KRAUS_FUNCTIONS:
+        return factory
+    for name, function in KRAUS_FUNCTIONS.items():
+        if factory is function:
+            return name
+    raise ValueError(f"Unknown Kraus constructor {factory!r}; register it in KRAUS_FUNCTIONS.")
+
+
+def getChannelKraus(config: dict) -> torch.Tensor:
+    """Build the current channel from a model's problemConfig, preserving p's graph.
+
+    config supplies channelType and scalar p (float or Torch tensor). GAD also
+    supplies fixed N; Dephrasure supplies fixed q. Optional kraus_at_p overrides
+    channelType with a registered function name or a callable. The built-in
+    GAD/Dephrasure constructors receive (N, p)/(q, p); other callables receive p.
+    Return single-use Kraus matrices [operators, output dimension, input dimension].
+    """
+    factory = config.get("kraus_at_p")
+    if factory is None:
+        factory = CHANNEL_KRAUS[config["channelType"]]
+    elif isinstance(factory, str):
+        factory = KRAUS_FUNCTIONS[kraus_name(factory)]
+    if factory is getGADKraus:
+        return factory(config["N"], config["p"])
+    if factory is getDephrasureKraus:
+        return factory(config["q"], config["p"])
+    return factory(config["p"])

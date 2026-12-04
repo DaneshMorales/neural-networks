@@ -69,7 +69,8 @@ class RunnerTests(unittest.TestCase):
 
     def run_small(self, config, *, live=False):
         """Train two updates per stage in a temporary directory; capture stages."""
-        config['problemConfig']['modelSpec']['nh'] = 2
+        if config['problemConfig']['modelType'] == 'RBM':
+            config['problemConfig']['modelSpec']['nh'] = 2
         config['epochs'] = {'Bee': 2, 'Adam': 2}
         config['seeds'] = [7]
         config['beeConfig'].update(
@@ -107,7 +108,9 @@ class RunnerTests(unittest.TestCase):
             json.loads(path.read_text())
             for path in (RUNNER / 'settings').rglob('*.json')
         ]
-        main = [config for config in configs if config['profile'] != 'A1']
+        main = [
+            config for config in configs if config['profile'] in ('T0', 'R1')
+        ]
         self.assertEqual(len(main), 111)
         self.assertEqual(sum(len(config['seeds']) for config in main), 363)
         optional = [config for config in configs if config['profile'] == 'A1']
@@ -135,7 +138,7 @@ class RunnerTests(unittest.TestCase):
                 (0.5, 5),
             },
         )
-        for config in configs:
+        for config in main + optional:
             self.assertEqual(config['epochs'], {'Bee': 2000, 'Adam': 1000})
             self.assertEqual(
                 config['continuationConfig'] is not None,
@@ -144,7 +147,8 @@ class RunnerTests(unittest.TestCase):
         arrays = [
             value
             for key, value in self.namespace.items()
-            if '_configs_' in key and isinstance(value, list)
+            if key.endswith(('_configs_threshold', '_configs_reproduce'))
+            and isinstance(value, list)
         ]
         self.assertEqual(sum(map(len, arrays)), 111)
         for paths in arrays:
@@ -163,6 +167,45 @@ class RunnerTests(unittest.TestCase):
         missing = self.config('GAD/gad_reproduce_N0.3_n5.json')['paper']
         self.assertIsNone(missing['FF']['ci_per_use'])
         self.assertIsNotNone(missing['p'])
+
+    def test_ff_runs_both_stages_with_portable_checkpoint_and_rate_units(self):
+        """Exercise JSON activations, plots, rate histories and FF reconstruction."""
+        config = self.config('FF/ff_gad_example.json')
+        folder, summaries, stages = self.run_small(config)
+        for optimizer, summary in zip(stages, summaries):
+            stage_folder = folder / summary['folder']
+            model = self.namespace['load_best_model'](
+                stage_folder / 'best_model.pt'
+            )
+            self.assertEqual(model.problemConfig['modelType'], 'FF')
+            self.assertEqual(tuple(model.getState().shape), (8, 4))
+            self.assertEqual(
+                model.problemConfig['modelSpec']['hidden_layers'][0],
+                (6, 'Cosine'),
+            )
+            self.assertEqual(summary['objective_units'], 'bits/use')
+            self.assertAlmostEqual(
+                summary['our_CI_per_use'], summary['our_CI'] / 2
+            )
+            self.assertAlmostEqual(
+                float(optimizer.objective(model)),
+                summary['our_CI_per_use'],
+                places=10,
+            )
+            payload = json.loads(
+                gzip.decompress((stage_folder / 'history.json.gz').read_bytes())
+            )
+            self.assertEqual(payload['objective_units'], 'bits/use')
+            panel = (
+                'ci'
+                if optimizer.optimConfig['optimizerType'] == 'Bee'
+                else 'ci_vs_epoch'
+            )
+            self.assertEqual(
+                optimizer.graphingPolicy.axes[panel].get_ylabel(),
+                'CI (bits/use)',
+            )
+        self.assertEqual(stages[0].currentP, stages[1].history[0]['p'])
 
     def test_fixed_p_keeps_every_member_and_reloads_checkpoints(self):
         """Check all candidate scores survive, all coordinates go, and plots save."""

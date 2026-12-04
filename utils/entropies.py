@@ -2,6 +2,7 @@ from math import log2
 
 import torch
 from .algebra import *
+from .channels import getChannelKraus
 
 
 def vonNeumannEntropy(rho: torch.Tensor) -> torch.Tensor:
@@ -53,8 +54,10 @@ def ci_rate(psi_RA, kraus: torch.Tensor | None = None) -> torch.Tensor:
     """Compute coherent information in bits per channel use.
 
     Arguments:
-        psi_RA: Normalized quantum pure state [2**m, 2**n]
-        kraus: Single qubit Kraus operators of shape [k, 2, 2].
+        psi_RA: Normalized quantum pure state [2**m, 2**n], or a Model exposing
+            getState() and problemConfig. For a Model, getChannelKraus reads
+            channelType/p and optional N/q/kraus_at_p from its config.
+        kraus: Single-use Kraus operators [k, dB, 2], required for tensor input.
     Returns:
         A scalar equal to (S(B) - S(RB)) / n.
     """
@@ -65,7 +68,7 @@ def ci_rate(psi_RA, kraus: torch.Tensor | None = None) -> torch.Tensor:
             raise TypeError("Missing Kraus operators.")
         model = psi_RA
         config = model.problemConfig
-        kraus = config["kraus_at_p"](config["p"])
+        kraus = getChannelKraus(config)
         psi_RA = model.getState()
 
     system_dim = psi_RA.shape[1] ## Extract 2**n
