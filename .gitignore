@@ -1,0 +1,25 @@
+# Keep native recorder archives local. Share the submission tables and winning networks.
+/training_results/**
+!/training_results/results.csv
+!/training_results/supporting_data/
+!/training_results/supporting_data/best_rate_by_epoch.csv
+!/training_results/supporting_data/best_rate_by_epoch_scaled_gad.csv
+!/training_results/supporting_data/gad_zhu_comparison.csv
+!/training_results/supporting_data/sweep_statistics.csv
+!/training_results/best_checkpoints/
+!/training_results/best_checkpoints/winners.csv
+!/training_results/best_checkpoints/Depol/
+!/training_results/best_checkpoints/Depol/*.pt
+!/training_results/best_checkpoints/GAD/
+!/training_results/best_checkpoints/GAD/*.pt
+
+/garbage/
+/tuning_logs/
+/opt_results/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+.pytest_cache/
+.venv/
+.vscode/
