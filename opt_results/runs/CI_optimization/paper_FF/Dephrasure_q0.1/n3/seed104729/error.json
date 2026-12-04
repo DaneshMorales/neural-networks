@@ -1,4 +1,0 @@
-{
-  "error_type": "FloatingPointError",
-  "message": "objective produced nonfinite parameter gradients."
-}

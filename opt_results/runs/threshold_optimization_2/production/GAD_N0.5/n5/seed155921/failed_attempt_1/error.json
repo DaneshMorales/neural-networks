@@ -1,4 +1,0 @@
-{
-  "error_type": "_LinAlgError",
-  "message": "linalg.eigh: The algorithm failed to converge because the input matrix is ill-conditioned or has too many repeated eigenvalues (error code: 2209)."
-}

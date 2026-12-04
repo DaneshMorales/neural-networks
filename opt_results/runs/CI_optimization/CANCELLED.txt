@@ -1,7 +1,0 @@
-Cancelled at the user's instruction after unauthorized FF implementation.
-All numerical processes were terminated. Do not resume this cohort.
-FF implementation was removed from working and task Model copies.
-Original settings, source manifests, records and checkpoints remain historical evidence.
-The recorded source fingerprint describes the original execution, not the files after FF removal.
-RBM data was independently reconstructed using the restored RBM-only Model.
-Audit: /Users/Jack/Documents/Codex/2026-11-27/chec/output/CI_RBM_audit.md

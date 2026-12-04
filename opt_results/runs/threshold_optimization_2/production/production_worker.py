@@ -1,1 +1,0 @@
-/Users/Jack/Documents/GitHub/neural-networks/opt_results/runs/threshold_optimization_2/production/.source_snapshot/repository/opt_results/runs/threshold_optimization_2/production/production_worker.py
