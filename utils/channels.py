@@ -258,6 +258,7 @@ def getDephrasureKraus(
 
 KRAUS_FUNCTIONS = {
     "getDepolKraus": getDepolKraus,
+    "getDepolKraus_alt": depolarizingKraus,
     "getTwoPKraus": getTwoPKraus,
     "getIndepKraus": getIndepKraus,
     "getGADKraus": getGADKraus,
