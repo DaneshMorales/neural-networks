@@ -1,0 +1,73 @@
+{
+  "profile": "fixed",
+  "problemConfig": {
+    "n": 2,
+    "m": 3,
+    "dA": 2,
+    "dR": 2,
+    "basisType": "raw",
+    "encoding": "bitstring",
+    "channelType": "GAD",
+    "N": 0.3,
+    "p": 0.4,
+    "kraus_at_p": "getGADKraus",
+    "modelType": "FF",
+    "objective_units": "bits/use",
+    "modelSpec": {
+      "hidden_layers": [
+        [
+          6,
+          "Cosine"
+        ],
+        [
+          6,
+          "Tanh"
+        ],
+        [
+          6,
+          "Tanh"
+        ],
+        [
+          6,
+          "Tanh"
+        ]
+      ],
+      "readout": "polar",
+      "seed": null
+    }
+  },
+  "beeConfig": {
+    "optimizerType": "Bee",
+    "n_sites": 3,
+    "n_elite_sites": 1,
+    "n_scouts": 4,
+    "n_foragers_site": 2,
+    "n_foragers_elite": 3,
+    "initial_ngh": 0.2,
+    "init_spread": 2.0,
+    "shrink_factor": 0.05,
+    "min_param_value": -20.0,
+    "max_param_value": 20.0,
+    "stagnation_limit": 100
+  },
+  "adamConfig": {
+    "optimizerType": "Adam",
+    "amsgrad": true,
+    "backprop_through_updates": false,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "eps": 1e-08
+  },
+  "epochs": {
+    "Bee": 10,
+    "Adam": 10
+  },
+  "continuationConfig": null,
+  "seeds": [
+    7
+  ]
+}

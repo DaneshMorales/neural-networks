@@ -1,0 +1,82 @@
+{
+  "profile": "T0",
+  "problemConfig": {
+    "m": 1,
+    "n": 2,
+    "dR": 2,
+    "dA": 2,
+    "basisType": "raw",
+    "encoding": "d-ary",
+    "modelType": "RBM",
+    "modelSpec": {
+      "nh": 12
+    },
+    "channelType": "GAD",
+    "N": 1.0,
+    "p": 0.37
+  },
+  "beeConfig": {
+    "optimizerType": "Bee",
+    "n_sites": 8,
+    "n_elite_sites": 1,
+    "n_scouts": 40,
+    "n_foragers_site": 6,
+    "n_foragers_elite": 8,
+    "initial_ngh": 0.2,
+    "init_spread": 2.0,
+    "shrink_factor": 0.05,
+    "min_param_value": -20.0,
+    "max_param_value": 20.0,
+    "stagnation_limit": 100
+  },
+  "adamConfig": {
+    "optimizerType": "Adam",
+    "amsgrad": true,
+    "backprop_through_updates": false,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "eps": 1e-08
+  },
+  "epochs": {
+    "Bee": 2000,
+    "Adam": 1000
+  },
+  "continuationConfig": {
+    "decay_patience": 50,
+    "dynamic_window_decay": true,
+    "growth_threshold": 1e-08,
+    "min_ci": 1e-08,
+    "min_growth_threshold": null,
+    "target_ci": 1e-06,
+    "window_decay": 0.9,
+    "max_step": 0.001,
+    "max_p": 0.999
+  },
+  "seeds": [
+    104729,
+    130363,
+    155921
+  ],
+  "paper": {
+    "channelType": "GAD",
+    "n": 2,
+    "N": 1.0,
+    "p": null,
+    "instruction_page": 32,
+    "paper_location": null,
+    "RBM": {
+      "ci": null,
+      "ci_per_use": null,
+      "match_tolerance": null
+    },
+    "FF": {
+      "ci": null,
+      "ci_per_use": null,
+      "match_tolerance": null
+    }
+  }
+}
