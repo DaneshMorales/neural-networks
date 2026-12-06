@@ -42,9 +42,9 @@ This project became extremely
 
 # AI Disclosure
 
-We were assisted in AI in implementing many of the plotting and logging functionalities. Our repository combines many different optimizer usages, making it difficult and tedious for human to write and mantain the entire flow. 
+The students were assisted in AI in implementing many of the plotting and logging functionalities. Our repository combines many different optimizer usages, making it difficult and tedious for human to write and mantain the entire flow. 
 
-The authors wrote the essential numerical computations: CI computation, channel definitions, channel application, NN state index label generations, etc. Initial usages and proof of concept runs were written and tested by hand. Merging into one single runner, were helped by AI. The interface class design were done by the authors. 
+The students wrote the essential numerical computations: CI computation, channel definitions, channel application, NN state index label generations, etc. Initial usages and proof of concept runs were written and tested by hand. Merging into one single runner, were helped by AI. The interface class design were done by the authors. 
 AI was able to produce a faster coherent information computation for symmetric/Schmidt codewords, making it fast and computable to optimize for larger number of qubits, which made a noticeable different when working with 8 or more total qubits in our system.
 
 AI was also used to produce certain plots and diagrams in the presentation slides.
