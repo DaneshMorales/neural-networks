@@ -13,7 +13,7 @@ This project became extremely
 
 - Motivation and backgrounds are described in the [AMATH_649_Final_Project.ipynb](AMATH_649_Final_Project.ipynb) notebook. It contains snipetts of codes used by the full wrapper classes as demonstration tools. The notebook does not contain a full breakdown of all the code and results obtained in this project; it works mostly as a summary, which will also be complemented by the oral presentation. Any question regarding the different folders or files in this project can be answered by the students the day of the oral presentation.
 
-- The notebook [FF_Results_Filter.ipynb](FF_Results_Filter.ipynb) can be used to filter out the results of our FF NN training data runs by channel, optimizer, number of qubits, FF structure, etc. It reads from the data set[training_results/results.csv](training_results/results.csv).
+- The notebook [FF_Results_Filter.ipynb](FF_Results_Filter.ipynb) can be used to filter out the results of our FF NN training data runs by channel, optimizer, number of qubits, FF structure, etc. It reads from the data set[training_results/results.csv](training_results/results.csv). This data set includes the vast majority of the data collected by the students.
 
 - Optimization requires user to specify the problem setting, which includes channel type, number of reference and input qubits, noise parameter, and optimizer choice and their hyper-parmaters. To help maintain such diverse settings, a runner wrapper class is found in ```Runner\run.ipynb```, where such configurations can be specified and simply ran easily. See ```Runner/settings``` for examples of such configurations. 
 
@@ -46,3 +46,5 @@ We were assisted in AI in implementing many of the plotting and logging function
 
 The authors wrote the essential numerical computations: CI computation, channel definitions, channel application, NN state index label generations, etc. Initial usages and proof of concept runs were written and tested by hand. Merging into one single runner, were helped by AI. The interface class design were done by the authors. 
 AI was able to produce a faster coherent information computation for symmetric/Schmidt codewords, making it fast and computable to optimize for larger number of qubits, which made a noticeable different when working with 8 or more total qubits in our system.
+
+The students can explain with more detail the usage of
