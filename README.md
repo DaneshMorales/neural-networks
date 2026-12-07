@@ -7,11 +7,9 @@ The goal of this project was to apply concepts learned in class, particularly FF
 
 The paper's included code was written in C++ and Matlab; the students were in charge of writing the code from scratch in Python. Some Python functions used in this project were taken from a previous project, but they were written by Sungjai Lee. In some cases, the students relied on LLMs to assist them with coding functions, visualization tools and data collection. See the AI Disclosure Statement at the bottom for more detailed information.
 
-This project became extremely
-
 ## Start here
 
-- Motivation and backgrounds are described in the [AMATH_649_Final_Project.ipynb](AMATH_649_Final_Project.ipynb) notebook. It contains snipetts of codes used by the full wrapper classes as demonstration tools. The notebook does not contain a full breakdown of all the code and results obtained in this project; it works mostly as a summary, which will also be complemented by the oral presentation. Any question regarding the different folders or files in this project can be answered by the students the day of the oral presentation.
+- Motivation and backgrounds are described in the [AMATH_649_Final_Project.ipynb](AMATH_649_Final_Project.ipynb) notebook. It contains snipetts of codes used by the full wrapper classes as demonstration tools. The notebook does not contain a full breakdown of all the code and results obtained in this project; it works mostly as a summary, which will also be complemented by the oral presentation. This project became extremely long, and summarizing everything in a single jupyter notebook was virtually impossible. Any questions regarding the different folders or files in this project can be answered by the students the day of the oral presentation. 
 
 - The notebook [FF_Results_Filter.ipynb](FF_Results_Filter.ipynb) can be used to filter out the results of our FF NN training data runs by channel, optimizer, number of qubits, FF structure, etc. It reads from the data set[training_results/results.csv](training_results/results.csv). This data set includes the vast majority of the data collected by the students.
 
