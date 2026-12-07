@@ -13,6 +13,8 @@ The paper's included code was written in C++ and Matlab; the students were in ch
 
 - The notebook [FF_Results_Filter.ipynb](FF_Results_Filter.ipynb) can be used to filter out the results of our FF NN training data runs by channel, optimizer, number of qubits, FF structure, etc. It reads from the data set[training_results/results.csv](training_results/results.csv). This data set includes the vast majority of the data collected by the students.
 
+- - For more examples on config setting and different optimizer plotting and usages, see ```Playground.ipynb```
+
 - Optimization requires user to specify the problem setting, which includes channel type, number of reference and input qubits, noise parameter, and optimizer choice and their hyper-parmaters. To help maintain such diverse settings, a runner wrapper class is found in ```Runner\run.ipynb```, where such configurations can be specified and simply ran easily. See ```Runner/settings``` for examples of such configurations. 
 
 - ```Model``` class is a wrapper class combining NN states for both FF and RBM. 
