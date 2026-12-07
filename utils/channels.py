@@ -49,25 +49,21 @@ Z = torch.tensor([[1,  0],
                   [0, -1]], dtype=dtype)
 
 
-def depolarizingKraus(p : float) -> torch.Tensor:
+def depolarizingKraus(p) -> torch.Tensor:
     """
         computes the Kraus operators of the depolarizing channel of Eq. (12),
          rho -> (1 - p) rho + p tr(rho) I/2
               = (1 - 3p/4) rho + p/4 (X rho X + Y rho Y + Z rho Z).
 
         Argument:
-            p      : float
+            p      : 
                         Depolarizing parameter, between 0 and 4/3.
 
         Returns    : torch.Tensor [4, 2, 2]
                         Kraus operators of the channel.
     """
-    return torch.stack([
-        np.sqrt(1 - 3*p/4) * I,
-        np.sqrt(p/4) * X,
-        np.sqrt(p/4) * Y,
-        np.sqrt(p/4) * Z,
-    ])                                                  # [4, 2, 2]
+    p = torch.as_tensor(p, dtype=torch.float64)
+    return getPauliKraus(torch.stack((1 - 3*p/4, p/4, p/4, p/4)))                                            # [4, 2, 2]
 
 
 def applyDepolarizing(psi_RA : torch.Tensor,
@@ -266,6 +262,7 @@ KRAUS_FUNCTIONS = {
 }
 CHANNEL_KRAUS = {
     "Depol": getDepolKraus,
+    "Depol_alt": depolarizingKraus,
     "TwoPauli": getTwoPKraus,
     "IndepXZ": getIndepKraus,
     "GAD": getGADKraus,
